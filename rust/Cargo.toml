@@ -1,0 +1,12 @@
+[package]
+name = "coursecrusader-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust port of the Course Crusader prerequisite parser and catalog text utilities"
+repository = "https://github.com/BenjaminSRussell/Course_crusader"
+rust-version = "1.70"
+
+[dependencies]
+regex = "1"
+serde_json = "1"
