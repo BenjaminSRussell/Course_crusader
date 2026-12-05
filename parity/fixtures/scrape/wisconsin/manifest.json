@@ -1,0 +1,6 @@
+{
+ "https://guide.wisc.edu/courses/": "main.html",
+ "https://guide.wisc.edu/courses/comp_sci/": "cs.html",
+ "https://guide.wisc.edu/courses/math/": "math.html",
+ "https://guide.wisc.edu/courses/phys/": "phys.html"
+}

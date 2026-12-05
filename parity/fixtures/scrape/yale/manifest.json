@@ -1,0 +1,5 @@
+{
+ "https://catalog.yale.edu/courses/": "main.html",
+ "https://catalog.yale.edu/courses/cpsc/": "cpsc.html",
+ "https://catalog.yale.edu/courses/math/": "math.html"
+}

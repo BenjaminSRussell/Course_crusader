@@ -1,0 +1,5 @@
+*.pdf binary
+parity/** -text
+tests/fixtures/** -text
+src/*.json -text
+*.sh text eol=lf

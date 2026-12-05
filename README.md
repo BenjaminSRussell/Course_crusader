@@ -1,120 +1,91 @@
 # Course Crusader
 
-Unified university course-catalog scraper → JSONL/JSON/CSV, with optional SQLite import and scheduled refresh.
+Unified university course-catalog scraper → JSONL/JSON/CSV, with SQLite storage (FTS5 search),
+prerequisite graphs, Parquet export, PDF ingest, a small web explorer and scheduled refresh.
 
-## Install (clean venv)
+Written in Rust. (It was ported from a Python/Scrapy implementation; see [Parity](#parity-with-the-python-original).)
+
+## Install
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-# or: pip install -r requirements.txt
+cargo install --path .        # installs `coursecrusader` and `automated_refresh`
+# or build in place
+cargo build --release         # binaries in target/release/
 coursecrusader --help
 ```
+
+Requires Rust ≥ 1.85. SQLite is bundled; no system libraries are needed.
 
 ## Quickstart
 
 ```bash
-# List scrapers (stub vs live varies by school)
-coursecrusader list
-
-# Scrape one school (writes {school}_courses.jsonl by default)
-coursecrusader scrape --school uconn
+coursecrusader list                                   # scrapers (READY vs STUB)
+coursecrusader scrape --school uconn                  # writes uconn_courses.jsonl
 coursecrusader scrape -s uconn -f json -o data/uconn.json --limit 50
-
-# Search / DB helpers (see CLI --help for import-db and search if enabled)
+coursecrusader scrape -s uconn -d courses.db          # also upsert into SQLite
 coursecrusader --help
 ```
 
-Stub scrapers hit safe fixtures / httpbin-style endpoints; live catalogs hit real university sites — check scraper readiness before unattended runs.
+Stub scrapers emit a few built-in sample courses; live catalogs hit real university sites — check
+scraper readiness before unattended runs.
+
+### Testing without the network
+
+`scrape --fixtures DIR` serves pages from `DIR/manifest.json` (URL → saved HTML file) instead of the
+network; `--rewrite-origin http://127.0.0.1:PORT` sends the real HTTP requests to a local server.
+The test-suite only ever uses these (saved pages under `parity/fixtures/scrape/`), never live sites.
+
+## Politeness
+
+`robots.txt` is fetched and obeyed. Default delay is 1 s between
+requests (`--delay` overrides; some schools set their own, e.g. UConn 1.5 s). Responses are cached
+on disk for 24 h (`--cache-dir`, `--no-cache`).
 
 ## Automated refresh
 
 ```bash
-python scripts/automated_refresh.py --help
+automated_refresh --help           # installed next to `coursecrusader`
 # Example cron: scripts/crontab.example
-crontab scripts/crontab.example   # edit paths first
+crontab scripts/crontab.example    # edit paths first
 ```
 
-## Docs / schema
+## Commands
 
-- Package: `coursecrusader/` (CLI, scrapers, pipelines, database)
-- Cron example: [`scripts/crontab.example`](scripts/crontab.example)
-- Tests: `pytest`
+| Command | Purpose |
+|---|---|
+| `scrape` / `list` / `status [--write]` | run scrapers; show READY/STUB matrix (`docs/SCRAPER_STATUS.md`) |
+| `import-db`, `db-stats`, `export`, `merge`, `validate`, `refresh` | JSONL/JSON ⇄ SQLite, Parquet, incremental refresh |
+| `search`, `corequisite`, `offered`, `graph` | FTS5 search, exact corequisite/term queries, prerequisite graph (json/dot) |
+| `ingest-pdf` | PDF catalog → courses (`tests/fixtures/pdfs/sample_catalog.pdf`) |
+| `explore -d courses.db` | web UI + JSON API (`/api/search?q=…`, `/api/stats`) |
+| `schema` | print the JSON schema of a course |
+
+See [docs/CATALOG_SCHEMA.md](docs/CATALOG_SCHEMA.md) and [docs/PARQUET_EXPORT.md](docs/PARQUET_EXPORT.md).
+
+## Development
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test                 # unit, ported tests, parity suite, end-to-end
+cargo audit
+```
+
+### Parity with the Python original
+
+`parity/golden/*.json` were produced by running the original Python implementation
+(commit recorded in `parity/golden/MANIFEST.json`) over the scenarios in `parity/` — text/model
+vectors, prerequisite parsing, CLI sessions (stdout, exit codes, files, SQLite tables, Parquet),
+and scrapes of saved fixture pages through the real Scrapy pipelines and feed exporters.
+`tests/parity.rs` replays every scenario against the Rust binary/library and compares. The Python
+code was removed once this suite was green; the goldens and fixtures remain as the regression suite.
+
+### End-to-end
+
+`tests/e2e.rs` starts a local HTTP server (fixture pages + robots.txt), runs the real binaries
+against it, then drives scrape → SQLite → search/export/graph/validate → import-db → `explore`
+over HTTP, plus robots handling, the HTTP cache and `automated_refresh`.
 
 ## License
 
 MIT — see `LICENSE`.
-
-
-## Scraper readiness
-
-See [docs/SCRAPER_STATUS.md](docs/SCRAPER_STATUS.md) (regenerate with `coursecrusader status --write`). `coursecrusader list` shows READY vs STUB.
-
-## Politeness (#12)
-
-`ROBOTSTXT_OBEY=True` with Scrapy `RobotsTxtMiddleware`. Default `DOWNLOAD_DELAY=1.0`; schools override via scraper `custom_settings` (e.g. UConn `1.5`).
-`PolitenessLoggingMiddleware` logs robots skips and effective delay.
-
-## Data-visualizer handoff
-
-Export SQLite catalogs to Parquet:
-
-```bash
-pip install pyarrow
-coursecrusader export -d courses.db -o courses.parquet
-```
-
-See [docs/PARQUET_EXPORT.md](docs/PARQUET_EXPORT.md).
-
-## SQLite persistence (#9)
-
-Scrapes upsert into SQLite via `SqlitePipeline` (default `courses.db`):
-
-```bash
-coursecrusader scrape -s uconn -d courses.db
-COURSECRUSADER_DB_PATH=/tmp/courses.db coursecrusader scrape -s uconn
-```
-
-Re-scrapes upsert on `(university, course_id)` and append a `scrape_metadata` row.
-
-## Storage / dedupe (#3)
-
-SQLite catalog (`courses.db`) uses `UNIQUE(university, course_id)` so the same
-code at two schools stays two rows while re-scrapes upsert. See
-[docs/CATALOG_SCHEMA.md](docs/CATALOG_SCHEMA.md).
-
-## Incremental refresh (#6)
-
-```bash
-coursecrusader refresh -u UConn -i uconn_courses.jsonl -d courses.db
-```
-
-Uses a SHA-256 snapshot of the input file; unchanged content is skipped.
-
-## Querying the catalog (#4)
-
-```bash
-coursecrusader search "linear algebra" -d courses.db
-coursecrusader search "calculus" -u MIT
-coursecrusader explore -d courses.db   # FastAPI UI — pip install fastapi uvicorn
-```
-
-Search uses SQLite **FTS5** (ranked); falls back to LIKE if needed.
-
-## Prerequisite graphs (#5)
-
-```bash
-coursecrusader graph -c "CSE 2100" -u UConn -d courses.db
-coursecrusader graph -c "CSE 2100" -f dot > prereqs.dot
-```
-
-Rebuilds `course_edges` from `prerequisites_json` and reports cycles.
-
-## PDF catalog ingest (#10)
-
-```bash
-coursecrusader ingest-pdf -u UConn -f bulletin.pdf -d courses.db -o courses.jsonl
-```
-
-Fixture: `tests/fixtures/pdfs/sample_catalog.pdf`.
-

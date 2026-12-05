@@ -1,0 +1,3259 @@
+{
+ "info": {
+  "copy": [],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "--version"
+    ],
+    "exit": 0,
+    "stdout": "coursecrusader, version 0.1.0\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "list"
+    ],
+    "exit": 0,
+    "stdout": "Available University Scrapers:\r\n\r\n  key             status  university\r\n  --------------- ------  --------------------\r\n  asu             STUB    Arizona State University\r\n  berkeley        READY   University of California, Berkeley\r\n  boston_u        STUB    Boston University\r\n  brown           STUB    Brown University\r\n  caltech         STUB    California Institute of Technology\r\n  carnegie_mellon STUB    Carnegie Mellon University\r\n  case_western    READY   Case Western Reserve University\r\n  colorado        READY   University of Colorado Boulder\r\n  columbia        READY   Columbia University\r\n  cornell         READY   Cornell University\r\n  dartmouth       STUB    Dartmouth College\r\n  duke            STUB    Duke University\r\n  florida         READY   University of Florida\r\n  georgia_tech    STUB    Georgia Institute of Technology\r\n  harvard         READY   Harvard University\r\n  indiana         STUB    Indiana University Bloomington\r\n  maryland        STUB    University of Maryland College Park\r\n  minnesota       STUB    University of Minnesota Twin Cities\r\n  mit             READY   Massachusetts Institute of Technology\r\n  northwestern    STUB    Northwestern University\r\n  notre_dame      STUB    University of Notre Dame\r\n  nyu             STUB    New York University\r\n  ohio_state      STUB    Ohio State University\r\n  penn_state      READY   Pennsylvania State University\r\n  pitt            STUB    University of Pittsburgh\r\n  princeton       READY   Princeton University\r\n  purdue          STUB    Purdue University\r\n  rice            STUB    Rice University\r\n  rochester       STUB    University of Rochester\r\n  rutgers         STUB    Rutgers University\r\n  stanford        READY   Stanford University\r\n  tufts           STUB    Tufts University\r\n  ucd             READY   University of California Davis\r\n  uci             READY   University of California Irvine\r\n  ucla            STUB    University of California Los Angeles\r\n  uconn           READY   University of Connecticut\r\n  ucsb            STUB    University of California Santa Barbara\r\n  ucsd            READY   University of California San Diego\r\n  uiuc            STUB    University of Illinois Urbana-Champaign\r\n  umich           STUB    University of Michigan\r\n  unc             READY   University of North Carolina Chapel Hill\r\n  upenn           READY   University of Pennsylvania\r\n  usc             STUB    University of Southern California\r\n  utexas          STUB    University of Texas Austin\r\n  uva             STUB    University of Virginia\r\n  vanderbilt      STUB    Vanderbilt University\r\n  virginia_tech   STUB    Virginia Tech\r\n  washington      STUB    University of Washington\r\n  wisconsin       READY   University of Wisconsin Madison\r\n  yale            READY   Yale University\r\n\r\nTotal: 50 scrapers (19 READY, 31 STUB)\r\nUsage: coursecrusader scrape --school <name>\r\nDocs:  docs/SCRAPER_STATUS.md (coursecrusader status --write)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "status"
+    ],
+    "exit": 0,
+    "stdout": "19 READY / 31 STUB / 50 total\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "schema"
+    ],
+    "exit": 0,
+    "stdout": "📋 Course Catalog JSON Schema:\r\n\r\n{\r\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r\n  \"title\": \"Course\",\r\n  \"description\": \"Unified schema for university course catalog data\",\r\n  \"type\": \"object\",\r\n  \"required\": [\r\n    \"university\",\r\n    \"course_id\",\r\n    \"title\",\r\n    \"description\",\r\n    \"credits\",\r\n    \"level\",\r\n    \"department\"\r\n  ],\r\n  \"properties\": {\r\n    \"university\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"University/institution identifier (e.g., 'UConn', 'MIT')\"\r\n    },\r\n    \"course_id\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Course code/identifier (e.g., 'CSE 2100', 'CS 101')\",\r\n      \"pattern\": \"^[A-Z]{2,6}\\\\s*\\\\d{3,4}[A-Z]?$\"\r\n    },\r\n    \"title\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Course title\"\r\n    },\r\n    \"description\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Full course description\"\r\n    },\r\n    \"credits\": {\r\n      \"oneOf\": [\r\n        {\r\n          \"type\": \"number\"\r\n        },\r\n        {\r\n          \"type\": \"string\",\r\n          \"pattern\": \"^\\\\d+(-\\\\d+)?$\"\r\n        }\r\n      ],\r\n      \"description\": \"Credit hours (number or range like '3-4')\"\r\n    },\r\n    \"level\": {\r\n      \"type\": \"string\",\r\n      \"enum\": [\r\n        \"Undergraduate\",\r\n        \"Graduate\",\r\n        \"Professional\",\r\n        \"Unknown\"\r\n      ],\r\n      \"description\": \"Course level classification\"\r\n    },\r\n    \"department\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Department or academic unit offering the course\"\r\n    },\r\n    \"prerequisites\": {\r\n      \"type\": \"object\",\r\n      \"description\": \"Structured prerequisite requirements with logical operators\",\r\n      \"properties\": {\r\n        \"and\": {\r\n          \"type\": \"array\",\r\n          \"items\": {\r\n            \"oneOf\": [\r\n              {\r\n                \"type\": \"string\"\r\n              },\r\n              {\r\n                \"$ref\": \"#/properties/prerequisites\"\r\n              }\r\n            ]\r\n          }\r\n        },\r\n        \"or\": {\r\n          \"type\": \"array\",\r\n          \"items\": {\r\n            \"oneOf\": [\r\n              {\r\n                \"type\": \"string\"\r\n              },\r\n              {\r\n                \"$ref\": \"#/properties/prerequisites\"\r\n              }\r\n            ]\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"prerequisites_text\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Original prerequisite text as it appears in catalog\"\r\n    },\r\n    \"prerequisites_parsed\": {\r\n      \"type\": \"boolean\",\r\n      \"description\": \"Flag indicating if prerequisites were successfully parsed into structured form\"\r\n    },\r\n    \"corequisites\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"string\"\r\n      },\r\n      \"description\": \"Courses that must be taken concurrently\"\r\n    },\r\n    \"restrictions\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Enrollment restrictions (e.g., 'Junior standing required', 'Major only')\"\r\n    },\r\n    \"offerings\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"type\": \"string\",\r\n        \"enum\": [\r\n          \"Fall\",\r\n          \"Spring\",\r\n          \"Summer\",\r\n          \"Winter\",\r\n          \"Year-round\"\r\n        ]\r\n      },\r\n      \"description\": \"Semesters/terms when course is typically offered\"\r\n    },\r\n    \"catalog_url\": {\r\n      \"type\": \"string\",\r\n      \"format\": \"uri\",\r\n      \"description\": \"URL to the course's catalog page\"\r\n    },\r\n    \"last_updated\": {\r\n      \"type\": \"string\",\r\n      \"format\": \"date-time\",\r\n      \"description\": \"Timestamp when this data was last scraped\"\r\n    },\r\n    \"notes\": {\r\n      \"type\": \"string\",\r\n      \"description\": \"Additional notes or parsing uncertainties\"\r\n    }\r\n  }\r\n}\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {},
+  "db": {},
+  "parquet": {}
+ },
+ "import_and_query": {
+  "copy": [
+   "courses.jsonl"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "import-db",
+     "courses.jsonl",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing courses.jsonl into t.db...\r\n✅ Imported 24 courses into t.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "import-db",
+     "courses.jsonl",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing courses.jsonl into t.db...\r\n✅ Imported 24 courses into t.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n📊 Database Statistics:\r\n\r\n  Total courses: 24\r\n\r\n  By University:\r\n    Algo U: 12\r\n    UConn: 9\r\n    MIT: 3\r\n\r\n  By Level:\r\n    Graduate: 1\r\n    Undergraduate: 22\r\n    Unknown: 1\r\n\r\n  Prerequisite Parse Rate: 85.71%\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "t.db",
+     "-u",
+     "UConn"
+    ],
+    "exit": 0,
+    "stdout": "\r\n📊 Statistics for UConn:\r\n  Total courses: 9\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "t.db",
+     "--university",
+     "Nowhere"
+    ],
+    "exit": 0,
+    "stdout": "\r\n📊 Statistics for Nowhere:\r\n  Total courses: 0\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "algorithms",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 16 matching courses (showing 10):\r\n\r\n1. Algo U ALG 101: Algorithms Topic 0\r\n   A course about algorithms and more algorithms.\r\n\r\n2. Algo U ALG 102: Algorithms Topic 1\r\n   A course about algorithms and more algorithms.\r\n\r\n3. Algo U ALG 103: Algorithms Topic 2\r\n   A course about algorithms and more algorithms.\r\n\r\n4. Algo U ALG 104: Algorithms Topic 3\r\n   A course about algorithms and more algorithms.\r\n\r\n5. Algo U ALG 105: Algorithms Topic 4\r\n   A course about algorithms and more algorithms.\r\n\r\n6. Algo U ALG 106: Algorithms Topic 5\r\n   A course about algorithms and more algorithms.\r\n\r\n7. Algo U ALG 107: Algorithms Topic 6\r\n   A course about algorithms and more algorithms.\r\n\r\n8. Algo U ALG 108: Algorithms Topic 7\r\n   A course about algorithms and more algorithms.\r\n\r\n9. Algo U ALG 109: Algorithms Topic 8\r\n   A course about algorithms and more algorithms.\r\n\r\n10. Algo U ALG 110: Algorithms Topic 9\r\n   A course about algorithms and more algorithms.\r\n\r\n... and 6 more results\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "algorithms",
+     "-d",
+     "t.db",
+     "-l",
+     "5"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 16 matching courses (showing 5):\r\n\r\n1. Algo U ALG 101: Algorithms Topic 0\r\n   A course about algorithms and more algorithms.\r\n\r\n2. Algo U ALG 102: Algorithms Topic 1\r\n   A course about algorithms and more algorithms.\r\n\r\n3. Algo U ALG 103: Algorithms Topic 2\r\n   A course about algorithms and more algorithms.\r\n\r\n4. Algo U ALG 104: Algorithms Topic 3\r\n   A course about algorithms and more algorithms.\r\n\r\n5. Algo U ALG 105: Algorithms Topic 4\r\n   A course about algorithms and more algorithms.\r\n\r\n... and 11 more results\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "algorithms",
+     "-d",
+     "t.db",
+     "-u",
+     "MIT"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 1 matching courses (showing 1):\r\n\r\n1. MIT EECS 6006: Intro to Algorithms\r\n   Algorithms and complexity.\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "nonexistentterm",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "No courses found matching 'nonexistentterm'\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "café",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 1 matching courses (showing 1):\r\n\r\n1. UConn HIST 1000: Histoire du café\r\n   World history — survey of civilizations. éè\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "\"quoted\" structures",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "No courses found matching '\"quoted\" structures'\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "Data AND",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 1 matching courses (showing 1):\r\n\r\n1. UConn CSE 2100: Data Structures\r\n   Trees, graphs and hashing algorithms.\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "search",
+     "   ",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "No courses found matching '   '\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "corequisite",
+     "CSE 2100",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "Found 2 course(s) with corequisite CSE 2100:\r\n  MIT EECS 6006: Intro to Algorithms\r\n  UConn CSE 3500: Algorithms\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "corequisite",
+     "NOPE 1",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "No courses list 'NOPE 1' as a corequisite\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "corequisite",
+     "CSE 2100",
+     "-d",
+     "t.db",
+     "-u",
+     "MIT"
+    ],
+    "exit": 0,
+    "stdout": "Found 1 course(s) with corequisite CSE 2100:\r\n  MIT EECS 6006: Intro to Algorithms\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "offered",
+     "Fall",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "Found 2 course(s) offered in Fall:\r\n  UConn CSE 1010: Introduction to Computing\r\n  UConn CSE 2100: Data Structures\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "offered",
+     "Year-round",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "Found 1 course(s) offered in Year-round:\r\n  UConn CSE 5099: Independent Study\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "offered",
+     "Winter",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "No courses offered in 'Winter'\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "offered",
+     "Autumn",
+     "-d",
+     "t.db"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr_head": [
+     "Error: Invalid term 'Autumn'; expected one of ['Fall', 'Spring', 'Summer', 'Winter', 'Year-round']"
+    ]
+   },
+   {
+    "args": [
+     "graph",
+     "-c",
+     "CSE 3500",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "Rebuilt edges: 9 (cycles=1)\r\n  cycle: CYC 200 -> CYC 100 -> CYC 200\r\n{\r\n  \"course_id\": \"CSE 3500\",\r\n  \"edges\": [\r\n    {\r\n      \"from_course_id\": \"CSE 1010\",\r\n      \"to_course_id\": \"CSE 2100\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"CSE 2100\",\r\n      \"to_course_id\": \"CSE 3500\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"MATH 2210Q\",\r\n      \"to_course_id\": \"CSE 3500\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"MATH 2410Q\",\r\n      \"to_course_id\": \"CSE 3500\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"MATH 1131Q\",\r\n      \"to_course_id\": \"MATH 2210Q\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"MATH 1151Q\",\r\n      \"to_course_id\": \"MATH 2210Q\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    }\r\n  ]\r\n}\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "graph",
+     "-c",
+     "CSE 3500",
+     "-d",
+     "t.db",
+     "-f",
+     "dot"
+    ],
+    "exit": 0,
+    "stdout": "Rebuilt edges: 9 (cycles=1)\r\n  cycle: CYC 200 -> CYC 100 -> CYC 200\r\ndigraph prereqs {\r\n  \"CSE 1010\" -> \"CSE 2100\" [label=\"prerequisite\"];\r\n  \"CSE 2100\" -> \"CSE 3500\" [label=\"prerequisite\"];\r\n  \"MATH 2210Q\" -> \"CSE 3500\" [label=\"prerequisite\"];\r\n  \"MATH 2410Q\" -> \"CSE 3500\" [label=\"prerequisite\"];\r\n  \"MATH 1131Q\" -> \"MATH 2210Q\" [label=\"prerequisite\"];\r\n  \"MATH 1151Q\" -> \"MATH 2210Q\" [label=\"prerequisite\"];\r\n}\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "graph",
+     "-c",
+     "CYC 100",
+     "-d",
+     "t.db",
+     "-u",
+     "UConn"
+    ],
+    "exit": 0,
+    "stdout": "Rebuilt edges: 8 (cycles=1)\r\n  cycle: CYC 100 -> CYC 200 -> CYC 100\r\n{\r\n  \"course_id\": \"CYC 100\",\r\n  \"edges\": [\r\n    {\r\n      \"from_course_id\": \"CYC 100\",\r\n      \"to_course_id\": \"CYC 200\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    },\r\n    {\r\n      \"from_course_id\": \"CYC 200\",\r\n      \"to_course_id\": \"CYC 100\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    }\r\n  ]\r\n}\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "graph",
+     "-c",
+     "CSE 3500",
+     "-d",
+     "t.db",
+     "--no-rebuild",
+     "-u",
+     "MIT"
+    ],
+    "exit": 0,
+    "stdout": "{\r\n  \"course_id\": \"CSE 3500\",\r\n  \"edges\": []\r\n}\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "graph",
+     "-c",
+     "CSE 2100",
+     "-d",
+     "t.db",
+     "--no-rebuild"
+    ],
+    "exit": 0,
+    "stdout": "{\r\n  \"course_id\": \"CSE 2100\",\r\n  \"edges\": [\r\n    {\r\n      \"from_course_id\": \"CSE 1010\",\r\n      \"to_course_id\": \"CSE 2100\",\r\n      \"edge_type\": \"prerequisite\",\r\n      \"university\": \"UConn\"\r\n    }\r\n  ]\r\n}\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-f",
+     "json",
+     "-o",
+     "out.json"
+    ],
+    "exit": 0,
+    "stdout": "Wrote JSON export to out.json\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-f",
+     "json",
+     "-u",
+     "MIT",
+     "-o",
+     "mit.json"
+    ],
+    "exit": 0,
+    "stdout": "Wrote JSON export to mit.json\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {
+   "out.json": "[\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 101\",\n    \"title\": \"Algorithms Topic 0\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 102\",\n    \"title\": \"Algorithms Topic 1\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 103\",\n    \"title\": \"Algorithms Topic 2\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 104\",\n    \"title\": \"Algorithms Topic 3\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 105\",\n    \"title\": \"Algorithms Topic 4\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 106\",\n    \"title\": \"Algorithms Topic 5\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 107\",\n    \"title\": \"Algorithms Topic 6\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 108\",\n    \"title\": \"Algorithms Topic 7\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 109\",\n    \"title\": \"Algorithms Topic 8\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 110\",\n    \"title\": \"Algorithms Topic 9\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 111\",\n    \"title\": \"Algorithms Topic 10\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"Algo U\",\n    \"course_id\": \"ALG 112\",\n    \"title\": \"Algorithms Topic 11\",\n    \"description\": \"A course about algorithms and more algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"ALG\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"CSE 2100\",\n    \"title\": \"MIT Data Structures\",\n    \"description\": \"Different university, same id.\",\n    \"credits\": \"9\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"EECS 6006\",\n    \"title\": \"Intro to Algorithms\",\n    \"description\": \"Algorithms and complexity.\",\n    \"credits\": \"12\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": \"CSE 2100\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 2100\"\n      ]\n    },\n    \"corequisites\": [\n      \"CSE 2100\"\n    ]\n  },\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"EECS 7000\",\n    \"title\": \"Weird Level\",\n    \"description\": \"Level coerced.\",\n    \"credits\": \"3\",\n    \"level\": \"Unknown\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 1010\",\n    \"title\": \"Introduction to Computing\",\n    \"description\": \"Basics of programming and problem solving.\",\n    \"credits\": \"4\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"offerings\": [\n      \"Fall\",\n      \"Spring\"\n    ]\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 2100\",\n    \"title\": \"Data Structures\",\n    \"description\": \"Trees, graphs and hashing algorithms.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"prerequisites_text\": \"CSE 1010\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": \"https://catalog.uconn.edu/cse2100\",\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 1010\"\n      ]\n    },\n    \"corequisites\": [\n      \"MATH 2210Q\"\n    ],\n    \"offerings\": [\n      \"Fall\"\n    ]\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 3500\",\n    \"title\": \"Algorithms\",\n    \"description\": \"Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. \",\n    \"credits\": \"3.5\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"prerequisites_text\": \"CSE 2100 and (MATH 2210Q or MATH 2410Q)\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 2100\",\n        {\n          \"or\": [\n            \"MATH 2210Q\",\n            \"MATH 2410Q\"\n          ]\n        }\n      ]\n    },\n    \"corequisites\": [\n      \"CSE 2100\",\n      \"MATH 1131Q\"\n    ],\n    \"offerings\": [\n      \"Spring\",\n      \"Summer\"\n    ]\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 5099\",\n    \"title\": \"Independent Study\",\n    \"description\": \"Graduate research.\",\n    \"credits\": \"1-3\",\n    \"level\": \"Graduate\",\n    \"department\": \"CSE\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": \"note\",\n    \"offerings\": [\n      \"Year-round\"\n    ]\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CYC 100\",\n    \"title\": \"Cycle A\",\n    \"description\": \"Cycle test.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"CYC\",\n    \"prerequisites_text\": \"CYC 200\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CYC 200\"\n      ]\n    }\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CYC 200\",\n    \"title\": \"Cycle B\",\n    \"description\": \"Cycle test.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"CYC\",\n    \"prerequisites_text\": \"CYC 100\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CYC 100\"\n      ]\n    }\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"HIST 1000\",\n    \"title\": \"Histoire du café\",\n    \"description\": \"World history — survey of civilizations. éè\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"History\",\n    \"prerequisites_text\": \"None\",\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"MATH 1131Q\",\n    \"title\": \"Calculus I\",\n    \"description\": \"Limits and derivatives.\",\n    \"credits\": \"4\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"Mathematics\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": \"Majors only\",\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"MATH 2210Q\",\n    \"title\": \"Linear Algebra\",\n    \"description\": \"Matrices; algorithms for linear systems.\",\n    \"credits\": \"3\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"Mathematics\",\n    \"prerequisites_text\": \"MATH 1131Q or MATH 1151Q\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"or\": [\n        \"MATH 1131Q\",\n        \"MATH 1151Q\"\n      ]\n    }\n  }\n]",
+   "mit.json": "[\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"CSE 2100\",\n    \"title\": \"MIT Data Structures\",\n    \"description\": \"Different university, same id.\",\n    \"credits\": \"9\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  },\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"EECS 6006\",\n    \"title\": \"Intro to Algorithms\",\n    \"description\": \"Algorithms and complexity.\",\n    \"credits\": \"12\",\n    \"level\": \"Undergraduate\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": \"CSE 2100\",\n    \"prerequisites_parsed\": 1,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null,\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 2100\"\n      ]\n    },\n    \"corequisites\": [\n      \"CSE 2100\"\n    ]\n  },\n  {\n    \"university\": \"MIT\",\n    \"course_id\": \"EECS 7000\",\n    \"title\": \"Weird Level\",\n    \"description\": \"Level coerced.\",\n    \"credits\": \"3\",\n    \"level\": \"Unknown\",\n    \"department\": \"EECS\",\n    \"prerequisites_text\": null,\n    \"prerequisites_parsed\": 0,\n    \"restrictions\": null,\n    \"catalog_url\": null,\n    \"last_updated\": \"<TS>\",\n    \"notes\": null\n  }\n]"
+  },
+  "db": {
+   "t.db": {
+    "courses": [
+     {
+      "id": 13,
+      "university": "Algo U",
+      "course_id": "ALG 101",
+      "title": "Algorithms Topic 0",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 14,
+      "university": "Algo U",
+      "course_id": "ALG 102",
+      "title": "Algorithms Topic 1",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 15,
+      "university": "Algo U",
+      "course_id": "ALG 103",
+      "title": "Algorithms Topic 2",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 16,
+      "university": "Algo U",
+      "course_id": "ALG 104",
+      "title": "Algorithms Topic 3",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 17,
+      "university": "Algo U",
+      "course_id": "ALG 105",
+      "title": "Algorithms Topic 4",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 18,
+      "university": "Algo U",
+      "course_id": "ALG 106",
+      "title": "Algorithms Topic 5",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 19,
+      "university": "Algo U",
+      "course_id": "ALG 107",
+      "title": "Algorithms Topic 6",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 20,
+      "university": "Algo U",
+      "course_id": "ALG 108",
+      "title": "Algorithms Topic 7",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 21,
+      "university": "Algo U",
+      "course_id": "ALG 109",
+      "title": "Algorithms Topic 8",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 22,
+      "university": "Algo U",
+      "course_id": "ALG 110",
+      "title": "Algorithms Topic 9",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 23,
+      "university": "Algo U",
+      "course_id": "ALG 111",
+      "title": "Algorithms Topic 10",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 24,
+      "university": "Algo U",
+      "course_id": "ALG 112",
+      "title": "Algorithms Topic 11",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 11,
+      "university": "MIT",
+      "course_id": "CSE 2100",
+      "title": "MIT Data Structures",
+      "description": "Different university, same id.",
+      "credits": "9",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 10,
+      "university": "MIT",
+      "course_id": "EECS 6006",
+      "title": "Intro to Algorithms",
+      "description": "Algorithms and complexity.",
+      "credits": "12",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": "CSE 2100",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\"]",
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 12,
+      "university": "MIT",
+      "course_id": "EECS 7000",
+      "title": "Weird Level",
+      "description": "Level coerced.",
+      "credits": "3",
+      "level": "Unknown",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 1,
+      "university": "UConn",
+      "course_id": "CSE 1010",
+      "title": "Introduction to Computing",
+      "description": "Basics of programming and problem solving.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Fall\", \"Spring\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 2,
+      "university": "UConn",
+      "course_id": "CSE 2100",
+      "title": "Data Structures",
+      "description": "Trees, graphs and hashing algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 1010",
+      "prerequisites_json": "{\"and\": [\"CSE 1010\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"MATH 2210Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Fall\"]",
+      "catalog_url": "https://catalog.uconn.edu/cse2100",
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 3,
+      "university": "UConn",
+      "course_id": "CSE 3500",
+      "title": "Algorithms",
+      "description": "Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. ",
+      "credits": "3.5",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\", \"MATH 1131Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Spring\", \"Summer\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 4,
+      "university": "UConn",
+      "course_id": "CSE 5099",
+      "title": "Independent Study",
+      "description": "Graduate research.",
+      "credits": "1-3",
+      "level": "Graduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Year-round\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": "note"
+     },
+     {
+      "id": 8,
+      "university": "UConn",
+      "course_id": "CYC 100",
+      "title": "Cycle A",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 200",
+      "prerequisites_json": "{\"and\": [\"CYC 200\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 9,
+      "university": "UConn",
+      "course_id": "CYC 200",
+      "title": "Cycle B",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 100",
+      "prerequisites_json": "{\"and\": [\"CYC 100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 7,
+      "university": "UConn",
+      "course_id": "HIST 1000",
+      "title": "Histoire du café",
+      "description": "World history — survey of civilizations. éè",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "History",
+      "prerequisites_text": "None",
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 5,
+      "university": "UConn",
+      "course_id": "MATH 1131Q",
+      "title": "Calculus I",
+      "description": "Limits and derivatives.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": "Majors only",
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 6,
+      "university": "UConn",
+      "course_id": "MATH 2210Q",
+      "title": "Linear Algebra",
+      "description": "Matrices; algorithms for linear systems.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+      "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ],
+    "course_edges": [
+     {
+      "id": 18,
+      "university": "MIT",
+      "from_course_id": "CSE 2100",
+      "to_course_id": "EECS 6006",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 19,
+      "university": "UConn",
+      "from_course_id": "CSE 1010",
+      "to_course_id": "CSE 2100",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 20,
+      "university": "UConn",
+      "from_course_id": "CSE 2100",
+      "to_course_id": "CSE 3500",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 26,
+      "university": "UConn",
+      "from_course_id": "CYC 100",
+      "to_course_id": "CYC 200",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 25,
+      "university": "UConn",
+      "from_course_id": "CYC 200",
+      "to_course_id": "CYC 100",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 23,
+      "university": "UConn",
+      "from_course_id": "MATH 1131Q",
+      "to_course_id": "MATH 2210Q",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 24,
+      "university": "UConn",
+      "from_course_id": "MATH 1151Q",
+      "to_course_id": "MATH 2210Q",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 21,
+      "university": "UConn",
+      "from_course_id": "MATH 2210Q",
+      "to_course_id": "CSE 3500",
+      "edge_type": "prerequisite"
+     },
+     {
+      "id": 22,
+      "university": "UConn",
+      "from_course_id": "MATH 2410Q",
+      "to_course_id": "CSE 3500",
+      "edge_type": "prerequisite"
+     }
+    ],
+    "scrape_metadata": [],
+    "catalog_snapshots": [],
+    "institutions": [],
+    "source_urls": []
+   }
+  },
+  "parquet": {}
+ },
+ "import_json_variants": {
+  "copy": [
+   "courses.json",
+   "single.json",
+   "wrapped.json",
+   "notes.txt"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "import-db",
+     "courses.json",
+     "-d",
+     "j.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing courses.json into j.db...\r\n✅ Imported 6 courses into j.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "import-db",
+     "single.json",
+     "-d",
+     "j.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing single.json into j.db...\r\n✅ Imported 1 courses into j.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "import-db",
+     "notes.txt",
+     "-d",
+     "j.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing notes.txt into j.db...\r\n✅ Imported 0 courses into j.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "j.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n📊 Database Statistics:\r\n\r\n  Total courses: 6\r\n\r\n  By University:\r\n    UConn: 6\r\n\r\n  By Level:\r\n    Graduate: 1\r\n    Undergraduate: 5\r\n\r\n  Prerequisite Parse Rate: 100.0%\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {},
+  "db": {
+   "j.db": {
+    "courses": [
+     {
+      "id": 1,
+      "university": "UConn",
+      "course_id": "CSE 1010",
+      "title": "Introduction to Computing",
+      "description": "Basics of programming and problem solving.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Fall\", \"Spring\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 2,
+      "university": "UConn",
+      "course_id": "CSE 2100",
+      "title": "Data Structures",
+      "description": "Trees, graphs and hashing algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 1010",
+      "prerequisites_json": "{\"and\": [\"CSE 1010\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"MATH 2210Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Fall\"]",
+      "catalog_url": "https://catalog.uconn.edu/cse2100",
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 3,
+      "university": "UConn",
+      "course_id": "CSE 3500",
+      "title": "Algorithms",
+      "description": "Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. ",
+      "credits": "3.5",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\", \"MATH 1131Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Spring\", \"Summer\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 4,
+      "university": "UConn",
+      "course_id": "CSE 5099",
+      "title": "Independent Study",
+      "description": "Graduate research.",
+      "credits": "1-3",
+      "level": "Graduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Year-round\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": "note"
+     },
+     {
+      "id": 5,
+      "university": "UConn",
+      "course_id": "MATH 1131Q",
+      "title": "Calculus I",
+      "description": "Limits and derivatives.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": "Majors only",
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 6,
+      "university": "UConn",
+      "course_id": "MATH 2210Q",
+      "title": "Linear Algebra",
+      "description": "Matrices; algorithms for linear systems.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+      "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ]
+   }
+  },
+  "parquet": {}
+ },
+ "merge_validate": {
+  "copy": [
+   "a.jsonl",
+   "b.json",
+   "courses.jsonl",
+   "bad.json",
+   "empty.json",
+   "notes.txt",
+   "single.json"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "merge",
+     "a.jsonl",
+     "b.json",
+     "-o",
+     "m.json"
+    ],
+    "exit": 0,
+    "stdout": "🔗 Merging 2 files...\r\n\r\n  Reading: a.jsonl\r\n  Reading: b.json\r\n\r\n✅ Merged 4 courses to: m.json\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "merge",
+     "a.jsonl",
+     "b.json",
+     "single.json",
+     "-o",
+     "m.jsonl"
+    ],
+    "exit": 0,
+    "stdout": "🔗 Merging 3 files...\r\n\r\n  Reading: a.jsonl\r\n  Reading: b.json\r\n  Reading: single.json\r\n\r\n✅ Merged 5 courses to: m.jsonl\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "merge",
+     "a.jsonl",
+     "notes.txt",
+     "-o",
+     "m2.jsonl"
+    ],
+    "exit": 0,
+    "stdout": "🔗 Merging 2 files...\r\n\r\n  Reading: a.jsonl\r\n  Reading: notes.txt\r\n\r\n✅ Merged 2 courses to: m2.jsonl\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "merge",
+     "a.jsonl",
+     "-o",
+     "m.txt"
+    ],
+    "exit": 1,
+    "stdout": "🔗 Merging 1 files...\r\n\r\n  Reading: a.jsonl\r\n",
+    "stderr_head": [
+     "❌ Unsupported output format: .txt"
+    ]
+   },
+   {
+    "args": [
+     "validate",
+     "courses.jsonl"
+    ],
+    "exit": 0,
+    "stdout": "🔍 Validating: courses.jsonl\r\n\r\n📊 Validation Results:\r\n  Total courses: 24\r\n  Valid courses: 24\r\n  Invalid courses: 0\r\n  Success rate: 100.0%\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "validate",
+     "courses.jsonl",
+     "-l",
+     "3"
+    ],
+    "exit": 0,
+    "stdout": "🔍 Validating: courses.jsonl\r\n\r\n📊 Validation Results:\r\n  Total courses: 24\r\n  Valid courses: 3\r\n  Invalid courses: 0\r\n  Success rate: 12.5%\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "validate",
+     "bad.json"
+    ],
+    "exit": 0,
+    "stdout": "🔍 Validating: bad.json\r\n\r\n📊 Validation Results:\r\n  Total courses: 14\r\n  Valid courses: 3\r\n  Invalid courses: 11\r\n  Success rate: 21.4%\r\n\r\n⚠️  Validation Errors:\r\n\r\n  UConn INVALID 123:\r\n    - Invalid course_id format: INVALID 123\r\n\r\n   CSE 1000:\r\n    - Missing required field: university\r\n    - Missing required field: title\r\n\r\n  UConn CSE 1001:\r\n    - Missing required field: credits\r\n\r\n  UConn CSE 1002:\r\n    - Invalid credits format: abc\r\n\r\n  UConn CSE 1003:\r\n    - Missing required field: credits\r\n    - Credits must be number or string: None\r\n\r\n  UConn CSE 1004:\r\n    - Credits must be number or string: [3]\r\n\r\n  Course #7:\r\n    - Course.__init__() missing 5 required positional arguments: 'title', 'description', 'credits', 'level', and 'department'\r\n\r\n  Course #8:\r\n    - Course.__init__() got an unexpected keyword argument 'bogus'\r\n\r\n  UConn CSE 1009:\r\n    - Missing required field: department\r\n\r\n  UConn CS 1:\r\n    - Invalid course_id format: CS 1\r\n\r\n  ... and 1 more errors\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "validate",
+     "bad.json",
+     "--limit",
+     "5"
+    ],
+    "exit": 0,
+    "stdout": "🔍 Validating: bad.json\r\n\r\n📊 Validation Results:\r\n  Total courses: 14\r\n  Valid courses: 0\r\n  Invalid courses: 5\r\n  Success rate: 0.0%\r\n\r\n⚠️  Validation Errors:\r\n\r\n  UConn INVALID 123:\r\n    - Invalid course_id format: INVALID 123\r\n\r\n   CSE 1000:\r\n    - Missing required field: university\r\n    - Missing required field: title\r\n\r\n  UConn CSE 1001:\r\n    - Missing required field: credits\r\n\r\n  UConn CSE 1002:\r\n    - Invalid credits format: abc\r\n\r\n  UConn CSE 1003:\r\n    - Missing required field: credits\r\n    - Credits must be number or string: None\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "validate",
+     "single.json"
+    ],
+    "exit": 0,
+    "stdout": "🔍 Validating: single.json\r\n\r\n📊 Validation Results:\r\n  Total courses: 1\r\n  Valid courses: 1\r\n  Invalid courses: 0\r\n  Success rate: 100.0%\r\n\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "validate",
+     "empty.json"
+    ],
+    "exit": 1,
+    "stdout": "🔍 Validating: empty.json\r\n\r\n📊 Validation Results:\r\n  Total courses: 0\r\n  Valid courses: 0\r\n  Invalid courses: 0\r\n",
+    "stderr_head": [
+     "❌ Error reading file: division by zero"
+    ]
+   },
+   {
+    "args": [
+     "validate",
+     "notes.txt"
+    ],
+    "exit": 1,
+    "stdout": "🔍 Validating: notes.txt\r\n\r\n",
+    "stderr_head": [
+     "❌ Unsupported file format: .txt"
+    ]
+   }
+  ],
+  "files": {
+   "m.json": "[\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 1010\",\n    \"title\": \"Introduction to Computing\",\n    \"description\": \"Basics of programming and problem solving.\",\n    \"credits\": 4,\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"offerings\": [\n      \"Fall\",\n      \"Spring\"\n    ],\n    \"last_updated\": \"<TS>\"\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 2100\",\n    \"title\": \"Data Structures\",\n    \"description\": \"Trees, graphs and hashing algorithms.\",\n    \"credits\": 3,\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 1010\"\n      ]\n    },\n    \"prerequisites_text\": \"CSE 1010\",\n    \"prerequisites_parsed\": true,\n    \"corequisites\": [\n      \"MATH 2210Q\"\n    ],\n    \"offerings\": [\n      \"Fall\"\n    ],\n    \"catalog_url\": \"https://catalog.uconn.edu/cse2100\",\n    \"last_updated\": \"<TS>\"\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 3500\",\n    \"title\": \"Algorithms\",\n    \"description\": \"Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. \",\n    \"credits\": 3.5,\n    \"level\": \"Undergraduate\",\n    \"department\": \"CSE\",\n    \"prerequisites\": {\n      \"and\": [\n        \"CSE 2100\",\n        {\n          \"or\": [\n            \"MATH 2210Q\",\n            \"MATH 2410Q\"\n          ]\n        }\n      ]\n    },\n    \"prerequisites_text\": \"CSE 2100 and (MATH 2210Q or MATH 2410Q)\",\n    \"prerequisites_parsed\": true,\n    \"corequisites\": [\n      \"CSE 2100\",\n      \"MATH 1131Q\"\n    ],\n    \"offerings\": [\n      \"Spring\",\n      \"Summer\"\n    ],\n    \"last_updated\": \"<TS>\"\n  },\n  {\n    \"university\": \"UConn\",\n    \"course_id\": \"CSE 5099\",\n    \"title\": \"Independent Study\",\n    \"description\": \"Graduate research.\",\n    \"credits\": \"1-3\",\n    \"level\": \"Graduate\",\n    \"department\": \"CSE\",\n    \"offerings\": [\n      \"Year-round\"\n    ],\n    \"notes\": \"note\",\n    \"last_updated\": \"<TS>\"\n  }\n]",
+   "m.jsonl": "{\"university\": \"UConn\", \"course_id\": \"CSE 1010\", \"title\": \"Introduction to Computing\", \"description\": \"Basics of programming and problem solving.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"CSE\", \"offerings\": [\"Fall\", \"Spring\"], \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"CSE 2100\", \"title\": \"Data Structures\", \"description\": \"Trees, graphs and hashing algorithms.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"CSE\", \"prerequisites\": {\"and\": [\"CSE 1010\"]}, \"prerequisites_text\": \"CSE 1010\", \"prerequisites_parsed\": true, \"corequisites\": [\"MATH 2210Q\"], \"offerings\": [\"Fall\"], \"catalog_url\": \"https://catalog.uconn.edu/cse2100\", \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"CSE 3500\", \"title\": \"Algorithms\", \"description\": \"Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. \", \"credits\": 3.5, \"level\": \"Undergraduate\", \"department\": \"CSE\", \"prerequisites\": {\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}, \"prerequisites_text\": \"CSE 2100 and (MATH 2210Q or MATH 2410Q)\", \"prerequisites_parsed\": true, \"corequisites\": [\"CSE 2100\", \"MATH 1131Q\"], \"offerings\": [\"Spring\", \"Summer\"], \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"CSE 5099\", \"title\": \"Independent Study\", \"description\": \"Graduate research.\", \"credits\": \"1-3\", \"level\": \"Graduate\", \"department\": \"CSE\", \"offerings\": [\"Year-round\"], \"notes\": \"note\", \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"MATH 1131Q\", \"title\": \"Calculus I\", \"description\": \"Limits and derivatives.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"restrictions\": \"Majors only\", \"last_updated\": \"<TS>\"}\n",
+   "m2.jsonl": "{\"university\": \"UConn\", \"course_id\": \"CSE 1010\", \"title\": \"Introduction to Computing\", \"description\": \"Basics of programming and problem solving.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"CSE\", \"offerings\": [\"Fall\", \"Spring\"], \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"CSE 2100\", \"title\": \"Data Structures\", \"description\": \"Trees, graphs and hashing algorithms.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"CSE\", \"prerequisites\": {\"and\": [\"CSE 1010\"]}, \"prerequisites_text\": \"CSE 1010\", \"prerequisites_parsed\": true, \"corequisites\": [\"MATH 2210Q\"], \"offerings\": [\"Fall\"], \"catalog_url\": \"https://catalog.uconn.edu/cse2100\", \"last_updated\": \"<TS>\"}\n",
+   "m.txt": null
+  },
+  "db": {},
+  "parquet": {}
+ },
+ "refresh": {
+  "copy": [
+   "courses.json",
+   "wrapped.json"
+  ],
+  "mutate": {
+   "changed.json": [
+    "courses.json",
+    0,
+    "title",
+    "Changed Title"
+   ]
+  },
+  "steps": [
+   {
+    "args": [
+     "refresh",
+     "-d",
+     "r.db",
+     "-u",
+     "UConn",
+     "-i",
+     "courses.json"
+    ],
+    "exit": 0,
+    "stdout": "Refreshed UConn: +6 ~0 (total 6)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "refresh",
+     "-d",
+     "r.db",
+     "-u",
+     "UConn",
+     "-i",
+     "courses.json"
+    ],
+    "exit": 0,
+    "stdout": "Skipped UConn: snapshot unchanged (6 courses)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "refresh",
+     "-d",
+     "r.db",
+     "-u",
+     "UConn",
+     "-i",
+     "changed.json",
+     "--url",
+     "file://courses.json"
+    ],
+    "exit": 0,
+    "stdout": "Refreshed UConn: +0 ~6 (total 6)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "refresh",
+     "-d",
+     "r.db",
+     "-u",
+     "UConn",
+     "-i",
+     "changed.json",
+     "--url",
+     "file://courses.json"
+    ],
+    "exit": 0,
+    "stdout": "Skipped UConn: snapshot unchanged (6 courses)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "refresh",
+     "-d",
+     "r.db",
+     "-u",
+     "Other",
+     "-i",
+     "wrapped.json"
+    ],
+    "exit": 0,
+    "stdout": "Refreshed Other: +3 ~0 (total 3)\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "r.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n📊 Database Statistics:\r\n\r\n  Total courses: 9\r\n\r\n  By University:\r\n    UConn: 9\r\n\r\n  By Level:\r\n    Graduate: 1\r\n    Undergraduate: 8\r\n\r\n  Prerequisite Parse Rate: 83.33%\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {},
+  "db": {
+   "r.db": {
+    "courses": [
+     {
+      "id": 1,
+      "university": "UConn",
+      "course_id": "CSE 1010",
+      "title": "Changed Title",
+      "description": "Basics of programming and problem solving.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Fall\", \"Spring\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 2,
+      "university": "UConn",
+      "course_id": "CSE 2100",
+      "title": "Data Structures",
+      "description": "Trees, graphs and hashing algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 1010",
+      "prerequisites_json": "{\"and\": [\"CSE 1010\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"MATH 2210Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Fall\"]",
+      "catalog_url": "https://catalog.uconn.edu/cse2100",
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 3,
+      "university": "UConn",
+      "course_id": "CSE 3500",
+      "title": "Algorithms",
+      "description": "Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. ",
+      "credits": "3.5",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\", \"MATH 1131Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Spring\", \"Summer\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 4,
+      "university": "UConn",
+      "course_id": "CSE 5099",
+      "title": "Independent Study",
+      "description": "Graduate research.",
+      "credits": "1-3",
+      "level": "Graduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Year-round\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": "note"
+     },
+     {
+      "id": 14,
+      "university": "UConn",
+      "course_id": "CYC 100",
+      "title": "Cycle A",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 200",
+      "prerequisites_json": "{\"and\": [\"CYC 200\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 15,
+      "university": "UConn",
+      "course_id": "CYC 200",
+      "title": "Cycle B",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 100",
+      "prerequisites_json": "{\"and\": [\"CYC 100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 13,
+      "university": "UConn",
+      "course_id": "HIST 1000",
+      "title": "Histoire du café",
+      "description": "World history — survey of civilizations. éè",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "History",
+      "prerequisites_text": "None",
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 5,
+      "university": "UConn",
+      "course_id": "MATH 1131Q",
+      "title": "Calculus I",
+      "description": "Limits and derivatives.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": "Majors only",
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 6,
+      "university": "UConn",
+      "course_id": "MATH 2210Q",
+      "title": "Linear Algebra",
+      "description": "Matrices; algorithms for linear systems.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+      "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ],
+    "catalog_snapshots": [
+     {
+      "university": "Other",
+      "url": "file://wrapped.json",
+      "content_hash": "2c65fdc687d07893f1fd267a59930855a2083c0f47059225465650a4088de745",
+      "etag": null,
+      "fetched_at": "<TS>",
+      "course_count": 3
+     },
+     {
+      "university": "UConn",
+      "url": "file://courses.json",
+      "content_hash": "60a617f951ca38281e16592ee1406446b0ea0b00e15cab82105d7b82b5e61648",
+      "etag": null,
+      "fetched_at": "<TS>",
+      "course_count": 6
+     }
+    ]
+   }
+  },
+  "parquet": {}
+ },
+ "ingest_pdf": {
+  "copy": [
+   "sample_catalog.pdf",
+   "not.pdf"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "ingest-pdf",
+     "-u",
+     "UConn",
+     "-f",
+     "sample_catalog.pdf",
+     "-d",
+     "p.db",
+     "-o",
+     "p.jsonl"
+    ],
+    "exit": 0,
+    "stdout": "Extracted 2 courses from sample_catalog.pdf\r\nUpserted into p.db\r\nWrote p.jsonl\r\n  CSE 2100: Data Structures and Algorithms\r\n  HIST 1000: World History\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "ingest-pdf",
+     "-u",
+     "UConn",
+     "-f",
+     "sample_catalog.pdf",
+     "--department",
+     "CSE"
+    ],
+    "exit": 0,
+    "stdout": "Extracted 2 courses from sample_catalog.pdf\r\n  CSE 2100: Data Structures and Algorithms\r\n  HIST 1000: World History\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "ingest-pdf",
+     "-u",
+     "UConn",
+     "-f",
+     "not.pdf"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr_head": [
+     "Failed to read PDF: No /Root object! - Is this really a PDF?"
+    ]
+   },
+   {
+    "args": [
+     "search",
+     "history",
+     "-d",
+     "p.db"
+    ],
+    "exit": 0,
+    "stdout": "\r\n🔍 Found 1 matching courses (showing 1):\r\n\r\n1. UConn HIST 1000: World History\r\n   World History Credits: 3. Survey of world civilizations\r\n\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {
+   "p.jsonl": "{\"university\": \"UConn\", \"course_id\": \"CSE 2100\", \"title\": \"Data Structures and Algorithms\", \"description\": \"Data Structures and Algorithms Credits: 3. Introduction to trees, graphs, and hashing. Prerequisites:\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites_parsed\": false, \"last_updated\": \"<TS>\"}\n{\"university\": \"UConn\", \"course_id\": \"HIST 1000\", \"title\": \"World History\", \"description\": \"World History Credits: 3. Survey of world civilizations\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites_parsed\": false, \"last_updated\": \"<TS>\"}\n"
+  },
+  "db": {
+   "p.db": {
+    "courses": [
+     {
+      "id": 1,
+      "university": "UConn",
+      "course_id": "CSE 2100",
+      "title": "Data Structures and Algorithms",
+      "description": "Data Structures and Algorithms Credits: 3. Introduction to trees, graphs, and hashing. Prerequisites:",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Unknown",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "id": 2,
+      "university": "UConn",
+      "course_id": "HIST 1000",
+      "title": "World History",
+      "description": "World History Credits: 3. Survey of world civilizations",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Unknown",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ]
+   }
+  },
+  "parquet": {}
+ },
+ "errors": {
+  "copy": [
+   "unknown_key.jsonl",
+   "missing_field.jsonl"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "db-stats",
+     "-d",
+     "missing.db"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr_head": [
+     "Usage: coursecrusader db-stats [OPTIONS]"
+    ]
+   },
+   {
+    "args": [
+     "search",
+     "q",
+     "-d",
+     "missing.db"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr_head": [
+     "Usage: coursecrusader search [OPTIONS] QUERY"
+    ]
+   },
+   {
+    "args": [
+     "import-db",
+     "nothere.jsonl"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr_head": [
+     "Usage: coursecrusader import-db [OPTIONS] FILE"
+    ]
+   },
+   {
+    "args": [
+     "import-db",
+     "unknown_key.jsonl",
+     "-d",
+     "e.db"
+    ],
+    "exit": 1,
+    "stdout": "📥 Importing unknown_key.jsonl into e.db...\r\n",
+    "stderr_head": [
+     "❌ Error importing: Course.__init__() got an unexpected keyword argument 'bogus'"
+    ]
+   },
+   {
+    "args": [
+     "import-db",
+     "missing_field.jsonl",
+     "-d",
+     "e.db"
+    ],
+    "exit": 1,
+    "stdout": "📥 Importing missing_field.jsonl into e.db...\r\n",
+    "stderr_head": [
+     "❌ Error importing: Course.__init__() missing 5 required positional arguments: 'title', 'description', 'credits', 'level', and 'department'"
+    ]
+   },
+   {
+    "args": [
+     "scrape",
+     "-s",
+     "nonexistent_u"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr_head": [
+     "❌ Error: No scraper found for 'nonexistent_u'"
+    ]
+   },
+   {
+    "args": [
+     "offered",
+     "Fall",
+     "-d",
+     "missing.db"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr_head": [
+     "Usage: coursecrusader offered [OPTIONS] TERM"
+    ]
+   }
+  ],
+  "files": {},
+  "db": {},
+  "parquet": {}
+ },
+ "export_parquet": {
+  "copy": [
+   "courses.jsonl"
+  ],
+  "mutate": {},
+  "steps": [
+   {
+    "args": [
+     "import-db",
+     "courses.jsonl",
+     "-d",
+     "t.db"
+    ],
+    "exit": 0,
+    "stdout": "📥 Importing courses.jsonl into t.db...\r\n✅ Imported 24 courses into t.db\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-o",
+     "all.parquet"
+    ],
+    "exit": 0,
+    "stdout": "Wrote 24 rows to all.parquet\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-u",
+     "MIT",
+     "-o",
+     "mit.parquet"
+    ],
+    "exit": 0,
+    "stdout": "Wrote 3 rows to mit.parquet\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-u",
+     "Nowhere",
+     "-o",
+     "empty.parquet"
+    ],
+    "exit": 0,
+    "stdout": "Wrote 0 rows to empty.parquet\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-o",
+     "ds",
+     "--partition-by-university"
+    ],
+    "exit": 0,
+    "stdout": "Wrote 24 rows to ds\r\n",
+    "stderr_head": []
+   },
+   {
+    "args": [
+     "export",
+     "-d",
+     "t.db",
+     "-o",
+     "ds2",
+     "-u",
+     "MIT",
+     "--partition-by-university"
+    ],
+    "exit": 0,
+    "stdout": "Wrote 3 rows to ds2\r\n",
+    "stderr_head": []
+   }
+  ],
+  "files": {},
+  "db": {},
+  "parquet": {
+   "all.parquet": {
+    "schema": [
+     [
+      "university",
+      "string"
+     ],
+     [
+      "course_id",
+      "string"
+     ],
+     [
+      "title",
+      "string"
+     ],
+     [
+      "description",
+      "string"
+     ],
+     [
+      "credits",
+      "string"
+     ],
+     [
+      "level",
+      "string"
+     ],
+     [
+      "department",
+      "string"
+     ],
+     [
+      "prerequisites_text",
+      "string"
+     ],
+     [
+      "prerequisites_json",
+      "string"
+     ],
+     [
+      "prerequisites_parsed",
+      "int64"
+     ],
+     [
+      "corequisites_json",
+      "string"
+     ],
+     [
+      "restrictions",
+      "string"
+     ],
+     [
+      "offerings_json",
+      "string"
+     ],
+     [
+      "catalog_url",
+      "string"
+     ],
+     [
+      "last_updated",
+      "string"
+     ],
+     [
+      "notes",
+      "string"
+     ]
+    ],
+    "rows": [
+     {
+      "university": "Algo U",
+      "course_id": "ALG 101",
+      "title": "Algorithms Topic 0",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 102",
+      "title": "Algorithms Topic 1",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 103",
+      "title": "Algorithms Topic 2",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 104",
+      "title": "Algorithms Topic 3",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 105",
+      "title": "Algorithms Topic 4",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 106",
+      "title": "Algorithms Topic 5",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 107",
+      "title": "Algorithms Topic 6",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 108",
+      "title": "Algorithms Topic 7",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 109",
+      "title": "Algorithms Topic 8",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 110",
+      "title": "Algorithms Topic 9",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 111",
+      "title": "Algorithms Topic 10",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "Algo U",
+      "course_id": "ALG 112",
+      "title": "Algorithms Topic 11",
+      "description": "A course about algorithms and more algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "ALG",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "CSE 2100",
+      "title": "MIT Data Structures",
+      "description": "Different university, same id.",
+      "credits": "9",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 6006",
+      "title": "Intro to Algorithms",
+      "description": "Algorithms and complexity.",
+      "credits": "12",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": "CSE 2100",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\"]",
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 7000",
+      "title": "Weird Level",
+      "description": "Level coerced.",
+      "credits": "3",
+      "level": "Unknown",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "CSE 1010",
+      "title": "Introduction to Computing",
+      "description": "Basics of programming and problem solving.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Fall\", \"Spring\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "CSE 2100",
+      "title": "Data Structures",
+      "description": "Trees, graphs and hashing algorithms.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 1010",
+      "prerequisites_json": "{\"and\": [\"CSE 1010\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"MATH 2210Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Fall\"]",
+      "catalog_url": "https://catalog.uconn.edu/cse2100",
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "CSE 3500",
+      "title": "Algorithms",
+      "description": "Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. ",
+      "credits": "3.5",
+      "level": "Undergraduate",
+      "department": "CSE",
+      "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\", \"MATH 1131Q\"]",
+      "restrictions": null,
+      "offerings_json": "[\"Spring\", \"Summer\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "CSE 5099",
+      "title": "Independent Study",
+      "description": "Graduate research.",
+      "credits": "1-3",
+      "level": "Graduate",
+      "department": "CSE",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": "[\"Year-round\"]",
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": "note"
+     },
+     {
+      "university": "UConn",
+      "course_id": "CYC 100",
+      "title": "Cycle A",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 200",
+      "prerequisites_json": "{\"and\": [\"CYC 200\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "CYC 200",
+      "title": "Cycle B",
+      "description": "Cycle test.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "CYC",
+      "prerequisites_text": "CYC 100",
+      "prerequisites_json": "{\"and\": [\"CYC 100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "HIST 1000",
+      "title": "Histoire du café",
+      "description": "World history — survey of civilizations. éè",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "History",
+      "prerequisites_text": "None",
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "MATH 1131Q",
+      "title": "Calculus I",
+      "description": "Limits and derivatives.",
+      "credits": "4",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": "Majors only",
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "UConn",
+      "course_id": "MATH 2210Q",
+      "title": "Linear Algebra",
+      "description": "Matrices; algorithms for linear systems.",
+      "credits": "3",
+      "level": "Undergraduate",
+      "department": "Mathematics",
+      "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+      "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ]
+   },
+   "mit.parquet": {
+    "schema": [
+     [
+      "university",
+      "string"
+     ],
+     [
+      "course_id",
+      "string"
+     ],
+     [
+      "title",
+      "string"
+     ],
+     [
+      "description",
+      "string"
+     ],
+     [
+      "credits",
+      "string"
+     ],
+     [
+      "level",
+      "string"
+     ],
+     [
+      "department",
+      "string"
+     ],
+     [
+      "prerequisites_text",
+      "string"
+     ],
+     [
+      "prerequisites_json",
+      "string"
+     ],
+     [
+      "prerequisites_parsed",
+      "int64"
+     ],
+     [
+      "corequisites_json",
+      "string"
+     ],
+     [
+      "restrictions",
+      "null"
+     ],
+     [
+      "offerings_json",
+      "null"
+     ],
+     [
+      "catalog_url",
+      "null"
+     ],
+     [
+      "last_updated",
+      "string"
+     ],
+     [
+      "notes",
+      "null"
+     ]
+    ],
+    "rows": [
+     {
+      "university": "MIT",
+      "course_id": "CSE 2100",
+      "title": "MIT Data Structures",
+      "description": "Different university, same id.",
+      "credits": "9",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 6006",
+      "title": "Intro to Algorithms",
+      "description": "Algorithms and complexity.",
+      "credits": "12",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": "CSE 2100",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\"]",
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 7000",
+      "title": "Weird Level",
+      "description": "Level coerced.",
+      "credits": "3",
+      "level": "Unknown",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ]
+   },
+   "empty.parquet": {
+    "schema": [
+     [
+      "university",
+      "string"
+     ],
+     [
+      "course_id",
+      "string"
+     ],
+     [
+      "title",
+      "string"
+     ],
+     [
+      "description",
+      "string"
+     ],
+     [
+      "credits",
+      "string"
+     ],
+     [
+      "level",
+      "string"
+     ],
+     [
+      "department",
+      "string"
+     ],
+     [
+      "prerequisites_text",
+      "string"
+     ],
+     [
+      "prerequisites_json",
+      "string"
+     ],
+     [
+      "prerequisites_parsed",
+      "bool"
+     ],
+     [
+      "corequisites_json",
+      "string"
+     ],
+     [
+      "restrictions",
+      "string"
+     ],
+     [
+      "offerings_json",
+      "string"
+     ],
+     [
+      "catalog_url",
+      "string"
+     ],
+     [
+      "last_updated",
+      "string"
+     ],
+     [
+      "notes",
+      "string"
+     ]
+    ],
+    "rows": []
+   },
+   "ds": {
+    "university=Algo%20U": {
+     "schema": [
+      [
+       "course_id",
+       "string"
+      ],
+      [
+       "title",
+       "string"
+      ],
+      [
+       "description",
+       "string"
+      ],
+      [
+       "credits",
+       "string"
+      ],
+      [
+       "level",
+       "string"
+      ],
+      [
+       "department",
+       "string"
+      ],
+      [
+       "prerequisites_text",
+       "string"
+      ],
+      [
+       "prerequisites_json",
+       "string"
+      ],
+      [
+       "prerequisites_parsed",
+       "int64"
+      ],
+      [
+       "corequisites_json",
+       "string"
+      ],
+      [
+       "restrictions",
+       "string"
+      ],
+      [
+       "offerings_json",
+       "string"
+      ],
+      [
+       "catalog_url",
+       "string"
+      ],
+      [
+       "last_updated",
+       "string"
+      ],
+      [
+       "notes",
+       "string"
+      ]
+     ],
+     "rows": [
+      {
+       "course_id": "ALG 101",
+       "title": "Algorithms Topic 0",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 102",
+       "title": "Algorithms Topic 1",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 103",
+       "title": "Algorithms Topic 2",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 104",
+       "title": "Algorithms Topic 3",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 105",
+       "title": "Algorithms Topic 4",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 106",
+       "title": "Algorithms Topic 5",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 107",
+       "title": "Algorithms Topic 6",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 108",
+       "title": "Algorithms Topic 7",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 109",
+       "title": "Algorithms Topic 8",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 110",
+       "title": "Algorithms Topic 9",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 111",
+       "title": "Algorithms Topic 10",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "ALG 112",
+       "title": "Algorithms Topic 11",
+       "description": "A course about algorithms and more algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "ALG",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      }
+     ]
+    },
+    "university=MIT": {
+     "schema": [
+      [
+       "course_id",
+       "string"
+      ],
+      [
+       "title",
+       "string"
+      ],
+      [
+       "description",
+       "string"
+      ],
+      [
+       "credits",
+       "string"
+      ],
+      [
+       "level",
+       "string"
+      ],
+      [
+       "department",
+       "string"
+      ],
+      [
+       "prerequisites_text",
+       "string"
+      ],
+      [
+       "prerequisites_json",
+       "string"
+      ],
+      [
+       "prerequisites_parsed",
+       "int64"
+      ],
+      [
+       "corequisites_json",
+       "string"
+      ],
+      [
+       "restrictions",
+       "string"
+      ],
+      [
+       "offerings_json",
+       "string"
+      ],
+      [
+       "catalog_url",
+       "string"
+      ],
+      [
+       "last_updated",
+       "string"
+      ],
+      [
+       "notes",
+       "string"
+      ]
+     ],
+     "rows": [
+      {
+       "course_id": "CSE 2100",
+       "title": "MIT Data Structures",
+       "description": "Different university, same id.",
+       "credits": "9",
+       "level": "Undergraduate",
+       "department": "EECS",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "EECS 6006",
+       "title": "Intro to Algorithms",
+       "description": "Algorithms and complexity.",
+       "credits": "12",
+       "level": "Undergraduate",
+       "department": "EECS",
+       "prerequisites_text": "CSE 2100",
+       "prerequisites_json": "{\"and\": [\"CSE 2100\"]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": "[\"CSE 2100\"]",
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "EECS 7000",
+       "title": "Weird Level",
+       "description": "Level coerced.",
+       "credits": "3",
+       "level": "Unknown",
+       "department": "EECS",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      }
+     ]
+    },
+    "university=UConn": {
+     "schema": [
+      [
+       "course_id",
+       "string"
+      ],
+      [
+       "title",
+       "string"
+      ],
+      [
+       "description",
+       "string"
+      ],
+      [
+       "credits",
+       "string"
+      ],
+      [
+       "level",
+       "string"
+      ],
+      [
+       "department",
+       "string"
+      ],
+      [
+       "prerequisites_text",
+       "string"
+      ],
+      [
+       "prerequisites_json",
+       "string"
+      ],
+      [
+       "prerequisites_parsed",
+       "int64"
+      ],
+      [
+       "corequisites_json",
+       "string"
+      ],
+      [
+       "restrictions",
+       "string"
+      ],
+      [
+       "offerings_json",
+       "string"
+      ],
+      [
+       "catalog_url",
+       "string"
+      ],
+      [
+       "last_updated",
+       "string"
+      ],
+      [
+       "notes",
+       "string"
+      ]
+     ],
+     "rows": [
+      {
+       "course_id": "CSE 1010",
+       "title": "Introduction to Computing",
+       "description": "Basics of programming and problem solving.",
+       "credits": "4",
+       "level": "Undergraduate",
+       "department": "CSE",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": "[\"Fall\", \"Spring\"]",
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "CSE 2100",
+       "title": "Data Structures",
+       "description": "Trees, graphs and hashing algorithms.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "CSE",
+       "prerequisites_text": "CSE 1010",
+       "prerequisites_json": "{\"and\": [\"CSE 1010\"]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": "[\"MATH 2210Q\"]",
+       "restrictions": null,
+       "offerings_json": "[\"Fall\"]",
+       "catalog_url": "https://catalog.uconn.edu/cse2100",
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "CSE 3500",
+       "title": "Algorithms",
+       "description": "Design and analysis of algorithms. Long description. Long description. Long description. Long description. Long description. Long description. Long description. Long description. ",
+       "credits": "3.5",
+       "level": "Undergraduate",
+       "department": "CSE",
+       "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+       "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": "[\"CSE 2100\", \"MATH 1131Q\"]",
+       "restrictions": null,
+       "offerings_json": "[\"Spring\", \"Summer\"]",
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "CSE 5099",
+       "title": "Independent Study",
+       "description": "Graduate research.",
+       "credits": "1-3",
+       "level": "Graduate",
+       "department": "CSE",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": "[\"Year-round\"]",
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": "note"
+      },
+      {
+       "course_id": "CYC 100",
+       "title": "Cycle A",
+       "description": "Cycle test.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "CYC",
+       "prerequisites_text": "CYC 200",
+       "prerequisites_json": "{\"and\": [\"CYC 200\"]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "CYC 200",
+       "title": "Cycle B",
+       "description": "Cycle test.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "CYC",
+       "prerequisites_text": "CYC 100",
+       "prerequisites_json": "{\"and\": [\"CYC 100\"]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "HIST 1000",
+       "title": "Histoire du café",
+       "description": "World history — survey of civilizations. éè",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "History",
+       "prerequisites_text": "None",
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "MATH 1131Q",
+       "title": "Calculus I",
+       "description": "Limits and derivatives.",
+       "credits": "4",
+       "level": "Undergraduate",
+       "department": "Mathematics",
+       "prerequisites_text": null,
+       "prerequisites_json": null,
+       "prerequisites_parsed": 0,
+       "corequisites_json": null,
+       "restrictions": "Majors only",
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      },
+      {
+       "course_id": "MATH 2210Q",
+       "title": "Linear Algebra",
+       "description": "Matrices; algorithms for linear systems.",
+       "credits": "3",
+       "level": "Undergraduate",
+       "department": "Mathematics",
+       "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+       "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+       "prerequisites_parsed": 1,
+       "corequisites_json": null,
+       "restrictions": null,
+       "offerings_json": null,
+       "catalog_url": null,
+       "last_updated": "<TS>",
+       "notes": null
+      }
+     ]
+    }
+   },
+   "ds2": {
+    "schema": [
+     [
+      "university",
+      "string"
+     ],
+     [
+      "course_id",
+      "string"
+     ],
+     [
+      "title",
+      "string"
+     ],
+     [
+      "description",
+      "string"
+     ],
+     [
+      "credits",
+      "string"
+     ],
+     [
+      "level",
+      "string"
+     ],
+     [
+      "department",
+      "string"
+     ],
+     [
+      "prerequisites_text",
+      "string"
+     ],
+     [
+      "prerequisites_json",
+      "string"
+     ],
+     [
+      "prerequisites_parsed",
+      "int64"
+     ],
+     [
+      "corequisites_json",
+      "string"
+     ],
+     [
+      "restrictions",
+      "null"
+     ],
+     [
+      "offerings_json",
+      "null"
+     ],
+     [
+      "catalog_url",
+      "null"
+     ],
+     [
+      "last_updated",
+      "string"
+     ],
+     [
+      "notes",
+      "null"
+     ]
+    ],
+    "rows": [
+     {
+      "university": "MIT",
+      "course_id": "CSE 2100",
+      "title": "MIT Data Structures",
+      "description": "Different university, same id.",
+      "credits": "9",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 6006",
+      "title": "Intro to Algorithms",
+      "description": "Algorithms and complexity.",
+      "credits": "12",
+      "level": "Undergraduate",
+      "department": "EECS",
+      "prerequisites_text": "CSE 2100",
+      "prerequisites_json": "{\"and\": [\"CSE 2100\"]}",
+      "prerequisites_parsed": 1,
+      "corequisites_json": "[\"CSE 2100\"]",
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     },
+     {
+      "university": "MIT",
+      "course_id": "EECS 7000",
+      "title": "Weird Level",
+      "description": "Level coerced.",
+      "credits": "3",
+      "level": "Unknown",
+      "department": "EECS",
+      "prerequisites_text": null,
+      "prerequisites_json": null,
+      "prerequisites_parsed": 0,
+      "corequisites_json": null,
+      "restrictions": null,
+      "offerings_json": null,
+      "catalog_url": null,
+      "last_updated": "<TS>",
+      "notes": null
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /TrueType /BaseFont /ArialMT /FirstChar 32 /LastChar 255 /Widths [556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556 556] /FontDescriptor << /Type /FontDescriptor /FontName /ArialMT /Descent -210 /MissingWidth 500 /Flags 32 >> >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Custom /FirstChar 32 /LastChar 126 /Widths [300 337 374 411 448 485 522 559 596 633 670 307 344 381 418 455 492 529 566 603 640 677 314 351 388 425 462 499 536 573 610 647 684 321 358 395 432 469 506 543 580 617 654 691 328 365 402 439 476 513 550 587 624 661 698 335 372 409 446 483 520 557 594 631 668 305 342 379 416 453 490 527 564 601 638 675 312 349 386 423 460 497 534 571 608 645 682 319 356 393 430 467 504 541 578] /Encoding << /BaseEncoding /WinAnsiEncoding /Differences [65 /Aacute /B /C 97 /eacute] >> /FontDescriptor << /Type /FontDescriptor /FontName /Custom /Descent 180 /Flags 32 >> >>
+endobj
+5 0 obj
+<< /Length 91 >>
+stream
+BT /F4 10 Tf 14 TL 72 700 Td
+(Café naïve résumé “quoted” € 100) '
+(Plain second line) '
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F4 3 0 R /F5 4 0 R >>  >>  >>
+endobj
+7 0 obj
+<< /Length 60 >>
+stream
+BT /F5 10 Tf 14 TL 72 650 Td
+(ABC abc 123 narrow wide) '
+ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F4 3 0 R /F5 4 0 R >>  >>  >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000001231 00000 n 
+0000001891 00000 n 
+0000002032 00000 n 
+0000002170 00000 n 
+0000002280 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2418
+%%EOF

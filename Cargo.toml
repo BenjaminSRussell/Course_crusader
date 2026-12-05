@@ -1,0 +1,49 @@
+[package]
+name = "coursecrusader"
+version = "0.1.0"
+edition = "2024"
+description = "Unified course catalog scraper for multiple universities (Rust port)"
+license = "MIT"
+repository = "https://github.com/BenjaminSRussell/Course_crusader"
+rust-version = "1.85"
+
+[lib]
+name = "coursecrusader"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coursecrusader"
+path = "src/main.rs"
+
+[[bin]]
+name = "automated_refresh"
+path = "src/bin/automated_refresh.rs"
+
+[dependencies]
+anyhow = "1"
+arrow-array = { version = "60", default-features = false }
+arrow-schema = { version = "60", default-features = false }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+fancy-regex = "0.14"
+lopdf = { version = "0.48", default-features = false }
+parquet = { version = "60", default-features = false, features = ["arrow", "snap"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+scraper = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "net", "macros", "signal", "time"] }
+url = "2"
+jsonschema = { version = "0.30", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

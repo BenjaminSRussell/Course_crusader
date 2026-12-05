@@ -1,0 +1,5 @@
+{
+ "https://guide.berkeley.edu/courses/": "main.html",
+ "https://guide.berkeley.edu/courses/compsci/": "cs.html",
+ "https://guide.berkeley.edu/courses/math/": "math.html"
+}
