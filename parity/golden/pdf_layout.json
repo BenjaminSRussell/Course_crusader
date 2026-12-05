@@ -1,0 +1,131 @@
+{
+  "two_column": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table. ENGL 1007. Composition. 3 credits. Practice in expository writing and revision. HIST 1501. World History. 3 credits. A survey of world civilisations since 1500.",
+    "pages": [
+      {
+        "multi_column": true,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable.\n\nPHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table.\nENGL 1007. Composition. 3 credits.\nPractice in expository writing and revision.\nHIST 1501. World History. 3 credits.\nA survey of world civilisations since 1500."
+      }
+    ]
+  },
+  "two_column_times": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table. ENGL 1007. Composition. 3 credits. Practice in expository writing and revision. HIST 1501. World History. 3 credits. A survey of world civilisations since 1500.",
+    "pages": [
+      {
+        "multi_column": true,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable.\n\nPHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table.\nENGL 1007. Composition. 3 credits.\nPractice in expository writing and revision.\nHIST 1501. World History. 3 credits.\nA survey of world civilisations since 1500."
+      }
+    ]
+  },
+  "single_column": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table.",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable.\nPHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table."
+      }
+    ]
+  },
+  "few_words_two_blocks": {
+    "text": "CSE 2100. Data Structures. MATH 1131. Calculus.",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "CSE 2100. Data Structures. MATH 1131. Calculus."
+      }
+    ]
+  },
+  "multi_page": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table. ENGL 1007. Composition. 3 credits. Practice in expository writing and revision. HIST 1501. World History. 3 credits. A survey of world civilisations since 1500. CSE 3100. Operating Systems. 3 credits. Processes, memory and file systems. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table. ENGL 1007. Composition. 3 credits. Practice in expository writing and revision. HIST 1501. World History. 3 credits. A survey of world civilisations since 1500. CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable.",
+    "pages": [
+      {
+        "multi_column": true,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable.\n\nPHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table.\nENGL 1007. Composition. 3 credits.\nPractice in expository writing and revision.\nHIST 1501. World History. 3 credits.\nA survey of world civilisations since 1500."
+      },
+      {
+        "multi_column": false,
+        "text": "CSE 3100. Operating Systems. 3 credits.\nProcesses, memory and file systems."
+      },
+      {
+        "multi_column": true,
+        "text": "PHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table.\nENGL 1007. Composition. 3 credits.\nPractice in expository writing and revision.\nHIST 1501. World History. 3 credits.\nA survey of world civilisations since 1500.\n\nCSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable."
+      }
+    ]
+  },
+  "tj_kerning_and_spacing": {
+    "text": "CSE 2100.KernedTitle Char spaced text here word spaced text line Horizontally scaled Raised then normal qNueoxtte a-dftoeurb dleo uobpleer aqtuoorte",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "CSE 2100.KernedTitle\nChar spaced text here\nword spaced text line\nHorizontally scaled\nRaised then normal\nqNueoxtte a-dftoeurb dleo uobpleer aqtuoorte"
+      }
+    ]
+  },
+  "matrices_and_q": {
+    "text": "Translated block Set with Tm After T-star Courier fixed pitch text Scaled by cm",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "Translated block\nSet with Tm\nAfter T-star\nCourier fixed pitch text\nScaled by cm"
+      }
+    ]
+  },
+  "differences_and_widths": {
+    "text": "Café naïve résumé “quoted” € 100 Plain second line ÁBC ébc 123 nérrow wide",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "Café naïve résumé “quoted” € 100\nPlain second line"
+      },
+      {
+        "multi_column": false,
+        "text": "ÁBC ébc 123 nérrow wide"
+      }
+    ]
+  },
+  "form_xobject": {
+    "text": "Before the form Text inside a form XObject After the form",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "Before the form\nText inside a form XObject\nAfter the form"
+      }
+    ]
+  },
+  "offset_mediabox": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010.",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010."
+      }
+    ]
+  },
+  "rotated_page_fallback": {
+    "text": "Rotated page text",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": "Rotated\npage\ntext"
+      }
+    ]
+  },
+  "empty_page": {
+    "text": "",
+    "pages": [
+      {
+        "multi_column": false,
+        "text": ""
+      }
+    ]
+  },
+  "two_column_uneven_gutter": {
+    "text": "CSE 2100. Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite: CSE 1010. CSE 2200. Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite: CSE 2100. MATH 1131. Calculus I. 4 credits. Limits, derivatives and integrals of one variable. Footnote spanning only the left half. PHYS 1201. General Physics. 4 credits. Mechanics, heat and sound. Prerequisite: MATH 1131. CHEM 1127. General Chemistry. 3 credits. Atomic structure, bonding and the periodic table. ENGL 1007. Composition. 3 credits. Practice in expository writing and revision. HIST 1501. World History. 3 credits. A survey of world civilisations since 1500.",
+    "pages": [
+      {
+        "multi_column": true,
+        "text": "CSE 2100. Data Structures. 3 credits.\nArrays, lists, trees and graphs with analysis of\nalgorithms. Prerequisite: CSE 1010.\nCSE 2200. Algorithms. 3 credits.\nDesign and analysis of efficient algorithms.\nPrerequisite: CSE 2100.\nMATH 1131. Calculus I. 4 credits.\nLimits, derivatives and integrals of one variable.\nFootnote spanning only the left half.\n\nPHYS 1201. General Physics. 4 credits.\nMechanics, heat and sound. Prerequisite: MATH 1131.\nCHEM 1127. General Chemistry. 3 credits.\nAtomic structure, bonding and the periodic table.\nENGL 1007. Composition. 3 credits.\nPractice in expository writing and revision.\nHIST 1501. World History. 3 credits.\nA survey of world civilisations since 1500."
+      }
+    ]
+  }
+}

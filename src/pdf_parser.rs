@@ -1,8 +1,8 @@
 //! PDF catalog ingestion (port of `parsers/pdf_parser.py`).
 //!
-//! Text extraction uses `lopdf` (single-column reading order). The Python version
-//! additionally split detected two-column pages with pdfplumber's layout engine;
-//! that layout heuristic is NOT ported (listed as a known gap in the PR).
+//! Text extraction: pages in the supported subset go through `pdf_layout` (a port of the
+//! pdfminer/pdfplumber layout engine the Python version used, including its two-column split);
+//! other pages fall back to `lopdf`'s reading-order text.
 
 use crate::models::Course;
 use crate::text_utils::{clean_text, extract_credits, fix_broken_lines};
@@ -58,7 +58,16 @@ impl PdfCatalogParser {
         let doc =
             lopdf::Document::load_mem(bytes).map_err(|e| anyhow::anyhow!("invalid PDF: {e}"))?;
         let mut parts = Vec::new();
-        for (page_no, _) in doc.get_pages() {
+        for (page_no, page_id) in doc.get_pages() {
+            // layout-aware path (pdfplumber port, incl. two-column splitting) for the supported
+            // subset of PDFs; anything else falls back to lopdf's reading-order text
+            if let Some(page) = crate::pdf_layout::page_chars(&doc, page_id) {
+                let t = crate::pdf_layout::page_text(&page);
+                if !t.is_empty() {
+                    parts.push(t);
+                }
+                continue;
+            }
             match doc.extract_text(&[page_no]) {
                 Ok(t) if !t.trim().is_empty() => parts.push(t.trim_end_matches('\n').to_string()),
                 Ok(_) => {}

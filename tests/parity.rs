@@ -782,3 +782,46 @@ fn parity_autothrottle_vs_scrapy() {
     }
     assert_eq!(n, 2800);
 }
+
+/// Hand-built PDFs (parity/fixtures/pdf) vs the original pdfminer+pdfplumber pipeline: the same
+/// multi-column decision and the same per-page text, and identical final parser output.
+#[test]
+fn parity_pdf_layout_vs_pdfplumber() {
+    use coursecrusader::pdf_layout::{is_multi_column, page_chars, page_text};
+    let gold = golden("pdf_layout.json");
+    let mut checked_pages = 0;
+    let mut fell_back = Vec::new();
+    for (name, g) in gold.as_object().unwrap() {
+        let path = root()
+            .join("parity/fixtures/pdf")
+            .join(format!("{name}.pdf"));
+        let bytes = std::fs::read(&path).unwrap();
+        let doc = lopdf::Document::load_mem(&bytes).unwrap();
+        for ((_, id), want) in doc
+            .get_pages()
+            .into_iter()
+            .zip(g["pages"].as_array().unwrap())
+        {
+            match page_chars(&doc, id) {
+                Some(pc) => {
+                    assert_eq!(
+                        is_multi_column(&pc.chars),
+                        want["multi_column"].as_bool().unwrap(),
+                        "{name}: column detection"
+                    );
+                    assert_eq!(json!(page_text(&pc)), want["text"], "{name}: page text");
+                    checked_pages += 1;
+                }
+                None => fell_back.push(name.clone()),
+            }
+        }
+        let got = PdfCatalogParser::new().parse_pdf_bytes(&bytes).unwrap();
+        assert_eq!(json!(got), g["text"], "{name}: parse_pdf_bytes");
+    }
+    // only the deliberately unsupported (rotated) page may take the lopdf fallback
+    assert_eq!(fell_back, vec!["rotated_page_fallback".to_string()]);
+    assert!(
+        checked_pages >= 14,
+        "only {checked_pages} pages went through the layout engine"
+    );
+}
