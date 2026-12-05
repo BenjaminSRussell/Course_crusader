@@ -1,0 +1,1172 @@
+[
+ {
+  "name": "asu",
+  "university": "Arizona State University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "berkeley",
+  "university": "University of California, Berkeley",
+  "readiness": "READY",
+  "start_urls": [
+   "https://guide.berkeley.edu/courses/"
+  ],
+  "kind": "berkeley",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "boston_u",
+  "university": "Boston University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "brown",
+  "university": "Brown University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "caltech",
+  "university": "California Institute of Technology",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Technology",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "carnegie_mellon",
+  "university": "Carnegie Mellon University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "case_western",
+  "university": "Case Western Reserve University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://bulletin.case.edu/course-descriptions/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "colorado",
+  "university": "University of Colorado Boulder",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.colorado.edu/courses-a-z/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "columbia",
+  "university": "Columbia University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://www.columbia.edu/cu/bulletin/uwb/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "cornell",
+  "university": "Cornell University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://classes.cornell.edu/browse/roster/FA23"
+  ],
+  "kind": "cornell",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "dartmouth",
+  "university": "Dartmouth College",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to College",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "duke",
+  "university": "Duke University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "florida",
+  "university": "University of Florida",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.ufl.edu/UGRD/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "georgia_tech",
+  "university": "Georgia Institute of Technology",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Technology",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "harvard",
+  "university": "Harvard University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://courses.my.harvard.edu/"
+  ],
+  "kind": "harvard",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "indiana",
+  "university": "Indiana University Bloomington",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Bloomington",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "maryland",
+  "university": "University of Maryland College Park",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Park",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "minnesota",
+  "university": "University of Minnesota Twin Cities",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Cities",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "mit",
+  "university": "Massachusetts Institute of Technology",
+  "readiness": "READY",
+  "start_urls": [
+   "http://catalog.mit.edu/subjects/"
+  ],
+  "kind": "mit",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "northwestern",
+  "university": "Northwestern University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "notre_dame",
+  "university": "University of Notre Dame",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Dame",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "nyu",
+  "university": "New York University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "ohio_state",
+  "university": "Ohio State University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "penn_state",
+  "university": "Pennsylvania State University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://bulletins.psu.edu/university-course-descriptions/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "pitt",
+  "university": "University of Pittsburgh",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Pittsburgh",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "princeton",
+  "university": "Princeton University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://registrar.princeton.edu/course-offerings"
+  ],
+  "kind": "princeton",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "purdue",
+  "university": "Purdue University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "rice",
+  "university": "Rice University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "rochester",
+  "university": "University of Rochester",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Rochester",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "rutgers",
+  "university": "Rutgers University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "stanford",
+  "university": "Stanford University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://explorecourses.stanford.edu/"
+  ],
+  "kind": "stanford",
+  "download_delay": null,
+  "concurrent_requests": null
+ },
+ {
+  "name": "tufts",
+  "university": "Tufts University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "ucd",
+  "university": "University of California Davis",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.ucdavis.edu/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "uci",
+  "university": "University of California Irvine",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalogue.uci.edu/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "ucla",
+  "university": "University of California Los Angeles",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Angeles",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "uconn",
+  "university": "University of Connecticut",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.uconn.edu/undergraduate/courses/"
+  ],
+  "kind": "uconn",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "ucsb",
+  "university": "University of California Santa Barbara",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Barbara",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "ucsd",
+  "university": "University of California San Diego",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.ucsd.edu/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "uiuc",
+  "university": "University of Illinois Urbana-Champaign",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Urbana-Champaign",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "umich",
+  "university": "University of Michigan",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Michigan",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "unc",
+  "university": "University of North Carolina Chapel Hill",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.unc.edu/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "upenn",
+  "university": "University of Pennsylvania",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.upenn.edu/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "usc",
+  "university": "University of Southern California",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to California",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "utexas",
+  "university": "University of Texas Austin",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Austin",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "uva",
+  "university": "University of Virginia",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Virginia",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "vanderbilt",
+  "university": "Vanderbilt University",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to University",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "virginia_tech",
+  "university": "Virginia Tech",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Tech",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "washington",
+  "university": "University of Washington",
+  "readiness": "STUB",
+  "start_urls": [
+   "https://httpbin.org/html"
+  ],
+  "kind": "stub",
+  "download_delay": null,
+  "concurrent_requests": null,
+  "stub_courses": [
+   [
+    "INTRO 101",
+    "Introduction to Washington",
+    "Foundational course",
+    3
+   ],
+   [
+    "ADV 201",
+    "Advanced Studies",
+    "Upper-level coursework",
+    4
+   ],
+   [
+    "RES 301",
+    "Research Methods",
+    "Research methodology",
+    3
+   ]
+  ]
+ },
+ {
+  "name": "wisconsin",
+  "university": "University of Wisconsin Madison",
+  "readiness": "READY",
+  "start_urls": [
+   "https://guide.wisc.edu/courses/"
+  ],
+  "kind": "courseblock",
+  "download_delay": 1.5,
+  "concurrent_requests": 2
+ },
+ {
+  "name": "yale",
+  "university": "Yale University",
+  "readiness": "READY",
+  "start_urls": [
+   "https://catalog.yale.edu/courses/"
+  ],
+  "kind": "yale",
+  "download_delay": null,
+  "concurrent_requests": null
+ }
+]

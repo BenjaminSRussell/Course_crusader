@@ -602,3 +602,37 @@ fn first_diff(path: &str, a: &Value, b: &Value) -> Option<String> {
         _ => Some(format!("{path}: rust={a} python={b}")),
     }
 }
+
+#[test]
+fn parity_robots_vs_scrapy() {
+    // Scrapy's robots decisions (Protego) over a corpus of robots.txt files x URL paths.
+    let g: Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("parity/golden/robots.json")).unwrap(),
+    )
+    .unwrap();
+    let ua = g["user_agent"].as_str().unwrap();
+    let base = g["base"].as_str().unwrap();
+    let mut mismatches = vec![];
+    let mut total = 0;
+    for case in g["cases"].as_array().unwrap() {
+        let r = coursecrusader::robots::Robots::parse(case["robots"].as_str().unwrap());
+        for (path, want) in case["results"].as_object().unwrap() {
+            total += 1;
+            let got = r.allowed(ua, &format!("{base}{path}"));
+            if Some(got) != want.as_bool() {
+                mismatches.push(format!("{} {path}: rust={got} scrapy={want}", case["name"]));
+            }
+        }
+    }
+    assert!(total > 3000, "corpus too small: {total}");
+    assert!(
+        mismatches.is_empty(),
+        "{} of {total} robots decisions differ:
+{}",
+        mismatches.len(),
+        mismatches.join(
+            "
+"
+        )
+    );
+}

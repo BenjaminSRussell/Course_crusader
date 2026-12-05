@@ -84,97 +84,7 @@ pub struct CrawlResult {
     pub callback_errors: usize,
 }
 
-// ------------------------------------------------------------------ robots.txt
-
-/// One robots.txt group: its user-agent tokens and its `(allow, path)` rules.
-type Group = (Vec<String>, Vec<(bool, String)>);
-
-#[derive(Debug, Default, Clone)]
-pub struct Robots {
-    groups: Vec<Group>,
-}
-
-impl Robots {
-    pub fn parse(text: &str) -> Robots {
-        let mut groups: Vec<Group> = Vec::new();
-        let mut agents: Vec<String> = Vec::new();
-        let mut rules: Vec<(bool, String)> = Vec::new();
-        let mut in_rules = false;
-        for raw in text.lines() {
-            let line = raw.split('#').next().unwrap_or("").trim();
-            let Some((k, v)) = line.split_once(':') else {
-                continue;
-            };
-            let (k, v) = (k.trim().to_lowercase(), v.trim().to_string());
-            match k.as_str() {
-                "user-agent" => {
-                    if in_rules {
-                        groups.push((std::mem::take(&mut agents), std::mem::take(&mut rules)));
-                        in_rules = false;
-                    }
-                    agents.push(v.to_lowercase());
-                }
-                "allow" | "disallow" => {
-                    in_rules = true;
-                    if !v.is_empty() {
-                        rules.push((k == "allow", v));
-                    }
-                }
-                _ => {}
-            }
-        }
-        if !agents.is_empty() {
-            groups.push((agents, rules));
-        }
-        Robots { groups }
-    }
-
-    fn pattern_matches(pat: &str, path: &str) -> bool {
-        let (body, anchored) = match pat.strip_suffix('$') {
-            Some(p) => (p, true),
-            None => (pat, false),
-        };
-        let re = format!(
-            "^{}{}",
-            regex::escape(body).replace(r"\*", ".*"),
-            if anchored { "$" } else { "" }
-        );
-        regex::Regex::new(&re)
-            .map(|r| r.is_match(path))
-            .unwrap_or(false)
-    }
-
-    /// Protego-style decision: most specific user-agent group, longest matching rule, Allow wins ties.
-    pub fn allowed(&self, user_agent: &str, path_and_query: &str) -> bool {
-        let ua = user_agent.to_lowercase();
-        let specific: Vec<&Group> = self
-            .groups
-            .iter()
-            .filter(|(a, _)| a.iter().any(|t| t != "*" && ua.contains(t.as_str())))
-            .collect();
-        let chosen: Vec<_> = if specific.is_empty() {
-            self.groups
-                .iter()
-                .filter(|(a, _)| a.iter().any(|t| t == "*"))
-                .collect()
-        } else {
-            specific
-        };
-        let mut best: Option<(usize, bool)> = None;
-        for (_, rules) in chosen {
-            for (allow, pat) in rules {
-                if Self::pattern_matches(pat, path_and_query) {
-                    let len = pat.len();
-                    best = match best {
-                        Some((l, a)) if l > len || (l == len && a) => Some((l, a)),
-                        _ => Some((len, *allow)),
-                    };
-                }
-            }
-        }
-        best.map(|(_, a)| a).unwrap_or(true)
-    }
-}
+pub use crate::robots::Robots;
 
 // --------------------------------------------------------------------- fetching
 
@@ -459,12 +369,7 @@ pub fn crawl(info: &'static ScraperInfo, opts: &CrawlOptions) -> Result<CrawlRes
                         .map(|t| Robots::parse(&t))
                         .unwrap_or_default()
                 });
-                let mut pq = parsed.path().to_string();
-                if let Some(q) = parsed.query() {
-                    pq.push('?');
-                    pq.push_str(q);
-                }
-                if !rb.allowed(USER_AGENT, &pq) {
+                if !rb.allowed(USER_AGENT, &req.url) {
                     eprintln!(
                         "INFO: robots.txt skipped {} (school delay={delay})",
                         req.url

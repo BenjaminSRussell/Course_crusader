@@ -11,6 +11,7 @@ pub mod pdf_parser;
 pub mod prerequisites;
 pub mod pyjson;
 pub mod refresh;
+pub mod robots;
 pub mod schema;
 pub mod scrapers;
 pub mod text_utils;

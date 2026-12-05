@@ -1,0 +1,1293 @@
+{
+ "asu": {
+  "scraper": "asu",
+  "limit": null,
+  "n_items": 3,
+  "callback_errors": 0,
+  "fetched": [
+   "https://httpbin.org/html"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Arizona State University\", \"course_id\": \"INTRO 101\", \"title\": \"Introduction to University\", \"description\": \"Foundational course\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"INTRO\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Arizona State University\", \"course_id\": \"ADV 201\", \"title\": \"Advanced Studies\", \"description\": \"Upper-level coursework\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"ADV\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Arizona State University\", \"course_id\": \"RES 301\", \"title\": \"Research Methods\", \"description\": \"Research methodology\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"RES\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n",
+   "json": "[{\"university\": \"Arizona State University\", \"course_id\": \"INTRO 101\", \"title\": \"Introduction to University\", \"description\": \"Foundational course\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"INTRO\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Arizona State University\", \"course_id\": \"ADV 201\", \"title\": \"Advanced Studies\", \"description\": \"Upper-level coursework\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"ADV\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Arizona State University\", \"course_id\": \"RES 301\", \"title\": \"Research Methods\", \"description\": \"Research methodology\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"RES\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nArizona State University,INTRO 101,Introduction to University,Foundational course,3,Undergraduate,INTRO,,,False,,,,https://httpbin.org/html,<TS>,\r\nArizona State University,ADV 201,Advanced Studies,Upper-level coursework,4,Undergraduate,ADV,,,False,,,,https://httpbin.org/html,<TS>,\r\nArizona State University,RES 301,Research Methods,Research methodology,3,Undergraduate,RES,,,False,,,,https://httpbin.org/html,<TS>,\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Arizona State University",
+     "course_id": "ADV 201",
+     "title": "Advanced Studies",
+     "description": "Upper-level coursework",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "ADV",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Arizona State University",
+     "course_id": "INTRO 101",
+     "title": "Introduction to University",
+     "description": "Foundational course",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "INTRO",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Arizona State University",
+     "course_id": "RES 301",
+     "title": "Research Methods",
+     "description": "Research methodology",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "RES",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Arizona State University",
+     "scrape_date": "<TS>",
+     "courses_added": 3,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "berkeley": {
+  "scraper": "berkeley",
+  "limit": null,
+  "n_items": 3,
+  "callback_errors": 0,
+  "fetched": [
+   "https://guide.berkeley.edu/courses/",
+   "https://guide.berkeley.edu/courses/compsci/",
+   "https://guide.berkeley.edu/courses/math/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"University of California, Berkeley\", \"course_id\": \"COMPSCI 61A\", \"title\": \"T\", \"description\": \"Programming. Extra spaces.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science (COMPSCI)\", \"prerequisites\": null, \"prerequisites_text\": \"Prerequisite: MATH 1A\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/compsci/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 61A\"}\n{\"university\": \"University of California, Berkeley\", \"course_id\": \"COMPSCI 170\", \"title\": \"E\", \"description\": \"Algorithms.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science (COMPSCI)\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/compsci/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 170\"}\n{\"university\": \"University of California, Berkeley\", \"course_id\": \"MATH 1A\", \"title\": \"C\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 1A\"}\n",
+   "json": "[{\"university\": \"University of California, Berkeley\", \"course_id\": \"COMPSCI 61A\", \"title\": \"T\", \"description\": \"Programming. Extra spaces.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science (COMPSCI)\", \"prerequisites\": null, \"prerequisites_text\": \"Prerequisite: MATH 1A\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/compsci/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 61A\"},{\"university\": \"University of California, Berkeley\", \"course_id\": \"COMPSCI 170\", \"title\": \"E\", \"description\": \"Algorithms.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science (COMPSCI)\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/compsci/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 170\"},{\"university\": \"University of California, Berkeley\", \"course_id\": \"MATH 1A\", \"title\": \"C\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.berkeley.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 1A\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\n\"University of California, Berkeley\",COMPSCI 61A,T,Programming. Extra spaces.,3,Undergraduate,Computer Science (COMPSCI),,Prerequisite: MATH 1A,True,,,,https://guide.berkeley.edu/courses/compsci/,<TS>,Validation warnings: Invalid course_id format: COMPSCI 61A\r\n\"University of California, Berkeley\",COMPSCI 170,E,Algorithms.,3,Undergraduate,Computer Science (COMPSCI),,,True,,,,https://guide.berkeley.edu/courses/compsci/,<TS>,Validation warnings: Invalid course_id format: COMPSCI 170\r\n\"University of California, Berkeley\",MATH 1A,C,,3,Undergraduate,Mathematics,,,True,,,,https://guide.berkeley.edu/courses/math/,<TS>,Validation warnings: Missing required field: description; Invalid course_id format: MATH 1A\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "University of California, Berkeley",
+     "course_id": "COMPSCI 170",
+     "title": "E",
+     "description": "Algorithms.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science (COMPSCI)",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://guide.berkeley.edu/courses/compsci/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: COMPSCI 170"
+    },
+    {
+     "university": "University of California, Berkeley",
+     "course_id": "COMPSCI 61A",
+     "title": "T",
+     "description": "Programming. Extra spaces.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science (COMPSCI)",
+     "prerequisites_text": "Prerequisite: MATH 1A",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://guide.berkeley.edu/courses/compsci/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: COMPSCI 61A"
+    },
+    {
+     "university": "University of California, Berkeley",
+     "course_id": "MATH 1A",
+     "title": "C",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://guide.berkeley.edu/courses/math/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description; Invalid course_id format: MATH 1A"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "University of California, Berkeley",
+     "scrape_date": "<TS>",
+     "courses_added": 3,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "columbia": {
+  "scraper": "columbia",
+  "limit": null,
+  "n_items": 1,
+  "callback_errors": 0,
+  "fetched": [
+   "https://www.columbia.edu/courses/phil/",
+   "https://www.columbia.edu/cu/bulletin/uwb/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Columbia University\", \"course_id\": \"PHIL 1001\", \"title\": \"Intro to Philosophy\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"PHIL\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://www.columbia.edu/courses/phil/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"Columbia University\", \"course_id\": \"PHIL 1001\", \"title\": \"Intro to Philosophy\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"PHIL\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://www.columbia.edu/courses/phil/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nColumbia University,PHIL 1001,Intro to Philosophy,,3,Undergraduate,PHIL,,,True,,,,https://www.columbia.edu/courses/phil/,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Columbia University",
+     "course_id": "PHIL 1001",
+     "title": "Intro to Philosophy",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "PHIL",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://www.columbia.edu/courses/phil/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Columbia University",
+     "scrape_date": "<TS>",
+     "courses_added": 1,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "cornell": {
+  "scraper": "cornell",
+  "limit": null,
+  "n_items": 4,
+  "callback_errors": 0,
+  "fetched": [
+   "https://classes.cornell.edu/browse/roster/FA23",
+   "https://classes.cornell.edu/browse/roster/FA23/subject/CS",
+   "https://classes.cornell.edu/browse/roster/FA23/subject/MATH"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Cornell University\", \"course_id\": \"CS 1110\", \"title\": \"CS 1110 Introduction to Computing\", \"description\": \"Python.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Cornell University\", \"course_id\": \"CS 2110\", \"title\": \"CS 2110 Object-Oriented Programming\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"Cornell University\", \"course_id\": \"CS 3110\", \"title\": \"CS 3110 Functional Programming\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"Cornell University\", \"course_id\": \"MATH 1910\", \"title\": \"MATH 1910 Calculus\", \"description\": \"\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/MATH\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"Cornell University\", \"course_id\": \"CS 1110\", \"title\": \"CS 1110 Introduction to Computing\", \"description\": \"Python.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Cornell University\", \"course_id\": \"CS 2110\", \"title\": \"CS 2110 Object-Oriented Programming\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"Cornell University\", \"course_id\": \"CS 3110\", \"title\": \"CS 3110 Functional Programming\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/CS\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"Cornell University\", \"course_id\": \"MATH 1910\", \"title\": \"MATH 1910 Calculus\", \"description\": \"\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://classes.cornell.edu/browse/roster/FA23/subject/MATH\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nCornell University,CS 1110,CS 1110 Introduction to Computing,Python.,4,Undergraduate,Computer Science,,,False,,,,https://classes.cornell.edu/browse/roster/FA23/subject/CS,<TS>,\r\nCornell University,CS 2110,CS 2110 Object-Oriented Programming,,3,Undergraduate,Computer Science,,,False,,,,https://classes.cornell.edu/browse/roster/FA23/subject/CS,<TS>,Validation warnings: Missing required field: description\r\nCornell University,CS 3110,CS 3110 Functional Programming,,3,Undergraduate,Computer Science,,,False,,,,https://classes.cornell.edu/browse/roster/FA23/subject/CS,<TS>,Validation warnings: Missing required field: description\r\nCornell University,MATH 1910,MATH 1910 Calculus,,4,Undergraduate,Unknown,,,False,,,,https://classes.cornell.edu/browse/roster/FA23/subject/MATH,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Cornell University",
+     "course_id": "CS 1110",
+     "title": "CS 1110 Introduction to Computing",
+     "description": "Python.",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://classes.cornell.edu/browse/roster/FA23/subject/CS",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Cornell University",
+     "course_id": "CS 2110",
+     "title": "CS 2110 Object-Oriented Programming",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://classes.cornell.edu/browse/roster/FA23/subject/CS",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Cornell University",
+     "course_id": "CS 3110",
+     "title": "CS 3110 Functional Programming",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://classes.cornell.edu/browse/roster/FA23/subject/CS",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Cornell University",
+     "course_id": "MATH 1910",
+     "title": "MATH 1910 Calculus",
+     "description": "",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "Unknown",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://classes.cornell.edu/browse/roster/FA23/subject/MATH",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Cornell University",
+     "scrape_date": "<TS>",
+     "courses_added": 4,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "harvard": {
+  "scraper": "harvard",
+  "limit": null,
+  "n_items": 2,
+  "callback_errors": 0,
+  "fetched": [
+   "https://courses.my.harvard.edu/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Harvard University\", \"course_id\": \"COMPSCI 50\", \"title\": \"Introduction to Computer Science I\", \"description\": \"CS50 description.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Harvard\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://courses.my.harvard.edu/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 50\"}\n{\"university\": \"Harvard University\", \"course_id\": \"MATH 21\", \"title\": \"MATH 21a Multivariable Calculus\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Harvard\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://courses.my.harvard.edu/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 21\"}\n",
+   "json": "[{\"university\": \"Harvard University\", \"course_id\": \"COMPSCI 50\", \"title\": \"Introduction to Computer Science I\", \"description\": \"CS50 description.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Harvard\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://courses.my.harvard.edu/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: COMPSCI 50\"},{\"university\": \"Harvard University\", \"course_id\": \"MATH 21\", \"title\": \"MATH 21a Multivariable Calculus\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Harvard\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://courses.my.harvard.edu/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 21\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nHarvard University,COMPSCI 50,Introduction to Computer Science I,CS50 description.,3,Undergraduate,Harvard,,,False,,,,https://courses.my.harvard.edu/,<TS>,Validation warnings: Invalid course_id format: COMPSCI 50\r\nHarvard University,MATH 21,MATH 21a Multivariable Calculus,,3,Undergraduate,Harvard,,,False,,,,https://courses.my.harvard.edu/,<TS>,Validation warnings: Missing required field: description; Invalid course_id format: MATH 21\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Harvard University",
+     "course_id": "COMPSCI 50",
+     "title": "Introduction to Computer Science I",
+     "description": "CS50 description.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Harvard",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://courses.my.harvard.edu/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: COMPSCI 50"
+    },
+    {
+     "university": "Harvard University",
+     "course_id": "MATH 21",
+     "title": "MATH 21a Multivariable Calculus",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Harvard",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://courses.my.harvard.edu/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description; Invalid course_id format: MATH 21"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Harvard University",
+     "scrape_date": "<TS>",
+     "courses_added": 2,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "indiana": {
+  "scraper": "indiana",
+  "limit": null,
+  "n_items": 3,
+  "callback_errors": 0,
+  "fetched": [
+   "https://httpbin.org/html"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Indiana University Bloomington\", \"course_id\": \"INTRO 101\", \"title\": \"Introduction to Bloomington\", \"description\": \"Foundational course\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"INTRO\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Indiana University Bloomington\", \"course_id\": \"ADV 201\", \"title\": \"Advanced Studies\", \"description\": \"Upper-level coursework\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"ADV\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Indiana University Bloomington\", \"course_id\": \"RES 301\", \"title\": \"Research Methods\", \"description\": \"Research methodology\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"RES\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}\n",
+   "json": "[{\"university\": \"Indiana University Bloomington\", \"course_id\": \"INTRO 101\", \"title\": \"Introduction to Bloomington\", \"description\": \"Foundational course\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"INTRO\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Indiana University Bloomington\", \"course_id\": \"ADV 201\", \"title\": \"Advanced Studies\", \"description\": \"Upper-level coursework\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"ADV\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Indiana University Bloomington\", \"course_id\": \"RES 301\", \"title\": \"Research Methods\", \"description\": \"Research methodology\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"RES\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://httpbin.org/html\", \"last_updated\": \"<TS>\", \"notes\": null}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nIndiana University Bloomington,INTRO 101,Introduction to Bloomington,Foundational course,3,Undergraduate,INTRO,,,False,,,,https://httpbin.org/html,<TS>,\r\nIndiana University Bloomington,ADV 201,Advanced Studies,Upper-level coursework,4,Undergraduate,ADV,,,False,,,,https://httpbin.org/html,<TS>,\r\nIndiana University Bloomington,RES 301,Research Methods,Research methodology,3,Undergraduate,RES,,,False,,,,https://httpbin.org/html,<TS>,\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Indiana University Bloomington",
+     "course_id": "ADV 201",
+     "title": "Advanced Studies",
+     "description": "Upper-level coursework",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "ADV",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Indiana University Bloomington",
+     "course_id": "INTRO 101",
+     "title": "Introduction to Bloomington",
+     "description": "Foundational course",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "INTRO",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Indiana University Bloomington",
+     "course_id": "RES 301",
+     "title": "Research Methods",
+     "description": "Research methodology",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "RES",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://httpbin.org/html",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Indiana University Bloomington",
+     "scrape_date": "<TS>",
+     "courses_added": 3,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "mit": {
+  "scraper": "mit",
+  "limit": null,
+  "n_items": 6,
+  "callback_errors": 1,
+  "fetched": [
+   "http://catalog.mit.edu/subjects/",
+   "http://catalog.mit.edu/subjects/18/",
+   "http://catalog.mit.edu/subjects/6/",
+   "http://catalog.mit.edu/subjects/empty/",
+   "http://catalog.mit.edu/subjects/weird/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.0001\", \"title\": \"Introduction to Computer Science\", \"description\": \"Intro to programming with Python.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"Calculus I\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.0001\"}\n{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.0002\", \"title\": \"Computational Thinking\", \"description\": \"6.0002 Computational Thinking. Prerequisites: 6.0001 or 6.0003; 12 units\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"6\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.0002; Invalid credits format: Unknown\"}\n{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.8100\", \"title\": \"Advanced Topics in Systems\", \"description\": \"6.8100 Advanced Topics in Systems. 3 credits. Prereq: 6.0001 and 6.0002\", \"credits\": 3, \"level\": \"Graduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"6\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.8100\"}\n{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.S 899\", \"title\": \"Special Subject\", \"description\": \"6.S899 Special Subject. variable credit hours\", \"credits\": \"variable\", \"level\": \"Graduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.S 899; Invalid credits format: variable\"}\n{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"18.01\", \"title\": \"Calculus (3-3-6)\", \"description\": \"18.01 Calculus (3-3-6)\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/18/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 18.01\"}\n{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"18.901\", \"title\": \"Introduction to Topology 4 credits\", \"description\": \"18.901 Introduction to Topology 4 credits\", \"credits\": 4, \"level\": \"Graduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/18/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 18.901\"}\n",
+   "json": "[{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.0001\", \"title\": \"Introduction to Computer Science\", \"description\": \"Intro to programming with Python.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"Calculus I\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.0001\"},{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.0002\", \"title\": \"Computational Thinking\", \"description\": \"6.0002 Computational Thinking. Prerequisites: 6.0001 or 6.0003; 12 units\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"6\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.0002; Invalid credits format: Unknown\"},{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.8100\", \"title\": \"Advanced Topics in Systems\", \"description\": \"6.8100 Advanced Topics in Systems. 3 credits. Prereq: 6.0001 and 6.0002\", \"credits\": 3, \"level\": \"Graduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"6\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.8100\"},{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"6.S 899\", \"title\": \"Special Subject\", \"description\": \"6.S899 Special Subject. variable credit hours\", \"credits\": \"variable\", \"level\": \"Graduate\", \"department\": \"Electrical Engineering and Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/6/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 6.S 899; Invalid credits format: variable\"},{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"18.01\", \"title\": \"Calculus (3-3-6)\", \"description\": \"18.01 Calculus (3-3-6)\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/18/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 18.01\"},{\"university\": \"Massachusetts Institute of Technology\", \"course_id\": \"18.901\", \"title\": \"Introduction to Topology 4 credits\", \"description\": \"18.901 Introduction to Topology 4 credits\", \"credits\": 4, \"level\": \"Graduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"http://catalog.mit.edu/subjects/18/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid course_id format: 18.901\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nMassachusetts Institute of Technology,6.0001,Introduction to Computer Science,Intro to programming with Python.,3,Undergraduate,Electrical Engineering and Computer Science,,Calculus I,True,,,,http://catalog.mit.edu/subjects/6/,<TS>,Validation warnings: Invalid course_id format: 6.0001\r\nMassachusetts Institute of Technology,6.0002,Computational Thinking,6.0002 Computational Thinking. Prerequisites: 6.0001 or 6.0003; 12 units,Unknown,Undergraduate,Electrical Engineering and Computer Science,,6,True,,,,http://catalog.mit.edu/subjects/6/,<TS>,Validation warnings: Invalid course_id format: 6.0002; Invalid credits format: Unknown\r\nMassachusetts Institute of Technology,6.8100,Advanced Topics in Systems,6.8100 Advanced Topics in Systems. 3 credits. Prereq: 6.0001 and 6.0002,3,Graduate,Electrical Engineering and Computer Science,,6,True,,,,http://catalog.mit.edu/subjects/6/,<TS>,Validation warnings: Invalid course_id format: 6.8100\r\nMassachusetts Institute of Technology,6.S 899,Special Subject,6.S899 Special Subject. variable credit hours,variable,Graduate,Electrical Engineering and Computer Science,,,True,,,,http://catalog.mit.edu/subjects/6/,<TS>,Validation warnings: Invalid course_id format: 6.S 899; Invalid credits format: variable\r\nMassachusetts Institute of Technology,18.01,Calculus (3-3-6),18.01 Calculus (3-3-6),3,Undergraduate,Mathematics,,,True,,,,http://catalog.mit.edu/subjects/18/,<TS>,Validation warnings: Invalid course_id format: 18.01\r\nMassachusetts Institute of Technology,18.901,Introduction to Topology 4 credits,18.901 Introduction to Topology 4 credits,4,Graduate,Mathematics,,,True,,,,http://catalog.mit.edu/subjects/18/,<TS>,Validation warnings: Invalid course_id format: 18.901\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "18.01",
+     "title": "Calculus (3-3-6)",
+     "description": "18.01 Calculus (3-3-6)",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/18/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 18.01"
+    },
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "18.901",
+     "title": "Introduction to Topology 4 credits",
+     "description": "18.901 Introduction to Topology 4 credits",
+     "credits": "4",
+     "level": "Graduate",
+     "department": "Mathematics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/18/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 18.901"
+    },
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "6.0001",
+     "title": "Introduction to Computer Science",
+     "description": "Intro to programming with Python.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Electrical Engineering and Computer Science",
+     "prerequisites_text": "Calculus I",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/6/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 6.0001"
+    },
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "6.0002",
+     "title": "Computational Thinking",
+     "description": "6.0002 Computational Thinking. Prerequisites: 6.0001 or 6.0003; 12 units",
+     "credits": "Unknown",
+     "level": "Undergraduate",
+     "department": "Electrical Engineering and Computer Science",
+     "prerequisites_text": "6",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/6/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 6.0002; Invalid credits format: Unknown"
+    },
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "6.8100",
+     "title": "Advanced Topics in Systems",
+     "description": "6.8100 Advanced Topics in Systems. 3 credits. Prereq: 6.0001 and 6.0002",
+     "credits": "3",
+     "level": "Graduate",
+     "department": "Electrical Engineering and Computer Science",
+     "prerequisites_text": "6",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/6/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 6.8100"
+    },
+    {
+     "university": "Massachusetts Institute of Technology",
+     "course_id": "6.S 899",
+     "title": "Special Subject",
+     "description": "6.S899 Special Subject. variable credit hours",
+     "credits": "variable",
+     "level": "Graduate",
+     "department": "Electrical Engineering and Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "http://catalog.mit.edu/subjects/6/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid course_id format: 6.S 899; Invalid credits format: variable"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Massachusetts Institute of Technology",
+     "scrape_date": "<TS>",
+     "courses_added": 6,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "princeton": {
+  "scraper": "princeton",
+  "limit": null,
+  "n_items": 2,
+  "callback_errors": 0,
+  "fetched": [
+   "https://registrar.princeton.edu/course-offerings"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Princeton University\", \"course_id\": \"COS 126\", \"title\": \"COS 126 General Computer Science\", \"description\": \"Intro\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Princeton\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://registrar.princeton.edu/course-offerings\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Princeton University\", \"course_id\": \"MAT 201\", \"title\": \"MAT 201 Multivariable Calculus\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Princeton\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://registrar.princeton.edu/course-offerings\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"Princeton University\", \"course_id\": \"COS 126\", \"title\": \"COS 126 General Computer Science\", \"description\": \"Intro\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Princeton\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://registrar.princeton.edu/course-offerings\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Princeton University\", \"course_id\": \"MAT 201\", \"title\": \"MAT 201 Multivariable Calculus\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Princeton\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://registrar.princeton.edu/course-offerings\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nPrinceton University,COS 126,COS 126 General Computer Science,Intro,3,Undergraduate,Princeton,,,False,,,,https://registrar.princeton.edu/course-offerings,<TS>,\r\nPrinceton University,MAT 201,MAT 201 Multivariable Calculus,,3,Undergraduate,Princeton,,,False,,,,https://registrar.princeton.edu/course-offerings,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Princeton University",
+     "course_id": "COS 126",
+     "title": "COS 126 General Computer Science",
+     "description": "Intro",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Princeton",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://registrar.princeton.edu/course-offerings",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Princeton University",
+     "course_id": "MAT 201",
+     "title": "MAT 201 Multivariable Calculus",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Princeton",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://registrar.princeton.edu/course-offerings",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Princeton University",
+     "scrape_date": "<TS>",
+     "courses_added": 2,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "stanford": {
+  "scraper": "stanford",
+  "limit": null,
+  "n_items": 7,
+  "callback_errors": 0,
+  "fetched": [
+   "https://explorecourses.stanford.edu/",
+   "https://explorecourses.stanford.edu/search?q=D0",
+   "https://explorecourses.stanford.edu/search?q=D1",
+   "https://explorecourses.stanford.edu/search?q=D2",
+   "https://explorecourses.stanford.edu/search?q=D3",
+   "https://explorecourses.stanford.edu/search?q=D4"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Stanford University\", \"course_id\": \"CS 106A\", \"title\": \"Programming Methodology\", \"description\": \"Intro to coding.\", \"credits\": null, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"None needed\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: credits; Credits must be number or string: None\"}\n{\"university\": \"Stanford University\", \"course_id\": \"CS 107\", \"title\": \"Computer Organization\", \"description\": \"Machine level.\", \"credits\": 5, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"and\": [\"CS 106B\", \"CS 103\"]}, \"prerequisites_text\": \"CS 106B and CS 103\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Stanford University\", \"course_id\": \"CS 221\", \"title\": \"AI\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"Stanford University\", \"course_id\": \"MATH 51\", \"title\": \"Linear Algebra\", \"description\": \"\", \"credits\": \"variable\", \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D1\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 51; Invalid credits format: variable\"}\n{\"university\": \"Stanford University\", \"course_id\": \"DC 102\", \"title\": \"Course 2\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 2\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D2\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"Stanford University\", \"course_id\": \"DD 103\", \"title\": \"Course 3\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 3\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D3\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"Stanford University\", \"course_id\": \"DE 104\", \"title\": \"Course 4\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 4\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D4\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"Stanford University\", \"course_id\": \"CS 106A\", \"title\": \"Programming Methodology\", \"description\": \"Intro to coding.\", \"credits\": null, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": \"None needed\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: credits; Credits must be number or string: None\"},{\"university\": \"Stanford University\", \"course_id\": \"CS 107\", \"title\": \"Computer Organization\", \"description\": \"Machine level.\", \"credits\": 5, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"and\": [\"CS 106B\", \"CS 103\"]}, \"prerequisites_text\": \"CS 106B and CS 103\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Stanford University\", \"course_id\": \"CS 221\", \"title\": \"AI\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D0\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"Stanford University\", \"course_id\": \"MATH 51\", \"title\": \"Linear Algebra\", \"description\": \"\", \"credits\": \"variable\", \"level\": \"Undergraduate\", \"department\": \"Unknown\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D1\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid course_id format: MATH 51; Invalid credits format: variable\"},{\"university\": \"Stanford University\", \"course_id\": \"DC 102\", \"title\": \"Course 2\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 2\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D2\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"Stanford University\", \"course_id\": \"DD 103\", \"title\": \"Course 3\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 3\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D3\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"Stanford University\", \"course_id\": \"DE 104\", \"title\": \"Course 4\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Dept 4\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://explorecourses.stanford.edu/search?q=D4\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nStanford University,CS 106A,Programming Methodology,Intro to coding.,,Undergraduate,Computer Science,,None needed,True,,,,https://explorecourses.stanford.edu/search?q=D0,<TS>,Validation warnings: Missing required field: credits; Credits must be number or string: None\r\nStanford University,CS 107,Computer Organization,Machine level.,5,Undergraduate,Computer Science,\"{'and': 'CS 106B,CS 103'}\",CS 106B and CS 103,True,,,,https://explorecourses.stanford.edu/search?q=D0,<TS>,\r\nStanford University,CS 221,AI,,3,Undergraduate,Computer Science,,,True,,,,https://explorecourses.stanford.edu/search?q=D0,<TS>,Validation warnings: Missing required field: description\r\nStanford University,MATH 51,Linear Algebra,,variable,Undergraduate,Unknown,,,True,,,,https://explorecourses.stanford.edu/search?q=D1,<TS>,Validation warnings: Missing required field: description; Invalid course_id format: MATH 51; Invalid credits format: variable\r\nStanford University,DC 102,Course 2,,3,Undergraduate,Dept 2,,,True,,,,https://explorecourses.stanford.edu/search?q=D2,<TS>,Validation warnings: Missing required field: description\r\nStanford University,DD 103,Course 3,,3,Undergraduate,Dept 3,,,True,,,,https://explorecourses.stanford.edu/search?q=D3,<TS>,Validation warnings: Missing required field: description\r\nStanford University,DE 104,Course 4,,3,Undergraduate,Dept 4,,,True,,,,https://explorecourses.stanford.edu/search?q=D4,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Stanford University",
+     "course_id": "CS 106A",
+     "title": "Programming Methodology",
+     "description": "Intro to coding.",
+     "credits": "None",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": "None needed",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D0",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: credits; Credits must be number or string: None"
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "CS 107",
+     "title": "Computer Organization",
+     "description": "Machine level.",
+     "credits": "5",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": "CS 106B and CS 103",
+     "prerequisites_json": "{\"and\": [\"CS 106B\", \"CS 103\"]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D0",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "CS 221",
+     "title": "AI",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D0",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "DC 102",
+     "title": "Course 2",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Dept 2",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D2",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "DD 103",
+     "title": "Course 3",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Dept 3",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D3",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "DE 104",
+     "title": "Course 4",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Dept 4",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D4",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "Stanford University",
+     "course_id": "MATH 51",
+     "title": "Linear Algebra",
+     "description": "",
+     "credits": "variable",
+     "level": "Undergraduate",
+     "department": "Unknown",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://explorecourses.stanford.edu/search?q=D1",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description; Invalid course_id format: MATH 51; Invalid credits format: variable"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Stanford University",
+     "scrape_date": "<TS>",
+     "courses_added": 7,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "uconn": {
+  "scraper": "uconn",
+  "limit": null,
+  "n_items": 6,
+  "callback_errors": 0,
+  "fetched": [
+   "https://catalog.uconn.edu/undergraduate/courses/",
+   "https://catalog.uconn.edu/undergraduate/courses/cse/",
+   "https://catalog.uconn.edu/undergraduate/courses/cse/cse2100/",
+   "https://catalog.uconn.edu/undergraduate/courses/hist/",
+   "https://catalog.uconn.edu/undergraduate/courses/math/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"University of Connecticut\", \"course_id\": \"MATH 2210Q\", \"title\": \"Applied Linear Algebra\", \"description\": \"Prerequisite: MATH 1131Q or MATH 1151Q.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": {\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}, \"prerequisites_text\": \"MATH 1131Q or MATH 1151Q\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"University of Connecticut\", \"course_id\": \"HIST 1000\", \"title\": \"World History\", \"description\": \"Survey.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 2100\", \"title\": \"Duplicate of CSE 2100\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 1010\", \"title\": \"Intro to Computing\", \"description\": \"Basics of programming.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": null, \"prerequisites_text\": \"None\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 3500\", \"title\": \"Algorithms\", \"description\": \"Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.\", \"credits\": \"variable\", \"level\": \"Undergraduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": {\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}, \"prerequisites_text\": \"CSE 2100 and (MATH 2210Q or MATH 2410Q)\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: variable\"}\n{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 5099\", \"title\": \"Independent Study\", \"description\": \"\", \"credits\": 1.5, \"level\": \"Graduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": null, \"prerequisites_text\": \"Permission of instructor required\", \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"University of Connecticut\", \"course_id\": \"MATH 2210Q\", \"title\": \"Applied Linear Algebra\", \"description\": \"Prerequisite: MATH 1131Q or MATH 1151Q.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": {\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}, \"prerequisites_text\": \"MATH 1131Q or MATH 1151Q\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"University of Connecticut\", \"course_id\": \"HIST 1000\", \"title\": \"World History\", \"description\": \"Survey.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 2100\", \"title\": \"Duplicate of CSE 2100\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"},{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 1010\", \"title\": \"Intro to Computing\", \"description\": \"Basics of programming.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": null, \"prerequisites_text\": \"None\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 3500\", \"title\": \"Algorithms\", \"description\": \"Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.\", \"credits\": \"variable\", \"level\": \"Undergraduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": {\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}, \"prerequisites_text\": \"CSE 2100 and (MATH 2210Q or MATH 2410Q)\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: variable\"},{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 5099\", \"title\": \"Independent Study\", \"description\": \"\", \"credits\": 1.5, \"level\": \"Graduate\", \"department\": \"Computer Science & Engineering\", \"prerequisites\": null, \"prerequisites_text\": \"Permission of instructor required\", \"prerequisites_parsed\": false, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/cse/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nUniversity of Connecticut,MATH 2210Q,Applied Linear Algebra,Prerequisite: MATH 1131Q or MATH 1151Q.,3,Undergraduate,Mathematics,\"{'or': 'MATH 1131Q,MATH 1151Q'}\",MATH 1131Q or MATH 1151Q,True,,,,https://catalog.uconn.edu/undergraduate/courses/math/,<TS>,\r\nUniversity of Connecticut,HIST 1000,World History,Survey.,3,Undergraduate,History,,,True,,,,https://catalog.uconn.edu/undergraduate/courses/hist/,<TS>,\r\nUniversity of Connecticut,CSE 2100,Duplicate of CSE 2100,,3,Undergraduate,History,,,True,,,,https://catalog.uconn.edu/undergraduate/courses/hist/,<TS>,Validation warnings: Missing required field: description\r\nUniversity of Connecticut,CSE 1010,Intro to Computing,Basics of programming.,4,Undergraduate,Computer Science & Engineering,,None,True,,,,https://catalog.uconn.edu/undergraduate/courses/cse/,<TS>,\r\nUniversity of Connecticut,CSE 3500,Algorithms,Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.,variable,Undergraduate,Computer Science & Engineering,\"{'and': ['CSE 2100', {'or': 'MATH 2210Q,MATH 2410Q'}]}\",CSE 2100 and (MATH 2210Q or MATH 2410Q),True,,,,https://catalog.uconn.edu/undergraduate/courses/cse/,<TS>,Validation warnings: Invalid credits format: variable\r\nUniversity of Connecticut,CSE 5099,Independent Study,,1.5,Graduate,Computer Science & Engineering,,Permission of instructor required,False,,,,https://catalog.uconn.edu/undergraduate/courses/cse/,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "University of Connecticut",
+     "course_id": "CSE 1010",
+     "title": "Intro to Computing",
+     "description": "Basics of programming.",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "Computer Science & Engineering",
+     "prerequisites_text": "None",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/cse/",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "CSE 2100",
+     "title": "Duplicate of CSE 2100",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "History",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/hist/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "CSE 3500",
+     "title": "Algorithms",
+     "description": "Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.",
+     "credits": "variable",
+     "level": "Undergraduate",
+     "department": "Computer Science & Engineering",
+     "prerequisites_text": "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+     "prerequisites_json": "{\"and\": [\"CSE 2100\", {\"or\": [\"MATH 2210Q\", \"MATH 2410Q\"]}]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/cse/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid credits format: variable"
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "CSE 5099",
+     "title": "Independent Study",
+     "description": "",
+     "credits": "1.5",
+     "level": "Graduate",
+     "department": "Computer Science & Engineering",
+     "prerequisites_text": "Permission of instructor required",
+     "prerequisites_json": null,
+     "prerequisites_parsed": 0,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/cse/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "HIST 1000",
+     "title": "World History",
+     "description": "Survey.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "History",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/hist/",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "MATH 2210Q",
+     "title": "Applied Linear Algebra",
+     "description": "Prerequisite: MATH 1131Q or MATH 1151Q.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+     "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/math/",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "University of Connecticut",
+     "scrape_date": "<TS>",
+     "courses_added": 6,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "uconn_grad": {
+  "scraper": "uconn",
+  "limit": null,
+  "n_items": 1,
+  "callback_errors": 0,
+  "fetched": [
+   "https://catalog.uconn.edu/graduate/courses/phys/",
+   "https://catalog.uconn.edu/undergraduate/courses/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"University of Connecticut\", \"course_id\": \"PHYS 5101\", \"title\": \"Quantum Mechanics\", \"description\": \"Graduate QM.\", \"credits\": 3, \"level\": \"Graduate\", \"department\": \"Physics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/graduate/courses/phys/\", \"last_updated\": \"<TS>\", \"notes\": null}\n",
+   "json": "[{\"university\": \"University of Connecticut\", \"course_id\": \"PHYS 5101\", \"title\": \"Quantum Mechanics\", \"description\": \"Graduate QM.\", \"credits\": 3, \"level\": \"Graduate\", \"department\": \"Physics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/graduate/courses/phys/\", \"last_updated\": \"<TS>\", \"notes\": null}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nUniversity of Connecticut,PHYS 5101,Quantum Mechanics,Graduate QM.,3,Graduate,Physics,,,True,,,,https://catalog.uconn.edu/graduate/courses/phys/,<TS>,\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "University of Connecticut",
+     "course_id": "PHYS 5101",
+     "title": "Quantum Mechanics",
+     "description": "Graduate QM.",
+     "credits": "3",
+     "level": "Graduate",
+     "department": "Physics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/graduate/courses/phys/",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "University of Connecticut",
+     "scrape_date": "<TS>",
+     "courses_added": 1,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "uconn_limit": {
+  "scraper": "uconn",
+  "limit": 3,
+  "n_items": 3,
+  "callback_errors": 0,
+  "fetched": [
+   "https://catalog.uconn.edu/undergraduate/courses/",
+   "https://catalog.uconn.edu/undergraduate/courses/hist/",
+   "https://catalog.uconn.edu/undergraduate/courses/math/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"University of Connecticut\", \"course_id\": \"MATH 2210Q\", \"title\": \"Applied Linear Algebra\", \"description\": \"Prerequisite: MATH 1131Q or MATH 1151Q.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": {\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}, \"prerequisites_text\": \"MATH 1131Q or MATH 1151Q\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"University of Connecticut\", \"course_id\": \"HIST 1000\", \"title\": \"World History\", \"description\": \"Survey.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 2100\", \"title\": \"Duplicate of CSE 2100\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"University of Connecticut\", \"course_id\": \"MATH 2210Q\", \"title\": \"Applied Linear Algebra\", \"description\": \"Prerequisite: MATH 1131Q or MATH 1151Q.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": {\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}, \"prerequisites_text\": \"MATH 1131Q or MATH 1151Q\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"University of Connecticut\", \"course_id\": \"HIST 1000\", \"title\": \"World History\", \"description\": \"Survey.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"University of Connecticut\", \"course_id\": \"CSE 2100\", \"title\": \"Duplicate of CSE 2100\", \"description\": \"\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"History\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.uconn.edu/undergraduate/courses/hist/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nUniversity of Connecticut,MATH 2210Q,Applied Linear Algebra,Prerequisite: MATH 1131Q or MATH 1151Q.,3,Undergraduate,Mathematics,\"{'or': 'MATH 1131Q,MATH 1151Q'}\",MATH 1131Q or MATH 1151Q,True,,,,https://catalog.uconn.edu/undergraduate/courses/math/,<TS>,\r\nUniversity of Connecticut,HIST 1000,World History,Survey.,3,Undergraduate,History,,,True,,,,https://catalog.uconn.edu/undergraduate/courses/hist/,<TS>,\r\nUniversity of Connecticut,CSE 2100,Duplicate of CSE 2100,,3,Undergraduate,History,,,True,,,,https://catalog.uconn.edu/undergraduate/courses/hist/,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "University of Connecticut",
+     "course_id": "CSE 2100",
+     "title": "Duplicate of CSE 2100",
+     "description": "",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "History",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/hist/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "HIST 1000",
+     "title": "World History",
+     "description": "Survey.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "History",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/hist/",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "University of Connecticut",
+     "course_id": "MATH 2210Q",
+     "title": "Applied Linear Algebra",
+     "description": "Prerequisite: MATH 1131Q or MATH 1151Q.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": "MATH 1131Q or MATH 1151Q",
+     "prerequisites_json": "{\"or\": [\"MATH 1131Q\", \"MATH 1151Q\"]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.uconn.edu/undergraduate/courses/math/",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "University of Connecticut",
+     "scrape_date": "<TS>",
+     "courses_added": 3,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "wisconsin": {
+  "scraper": "wisconsin",
+  "limit": null,
+  "n_items": 2,
+  "callback_errors": 0,
+  "fetched": [
+   "https://guide.wisc.edu/courses/",
+   "https://guide.wisc.edu/courses/math/",
+   "https://guide.wisc.edu/courses/phys/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"University of Wisconsin Madison\", \"course_id\": \"MATH 221\", \"title\": \"Calculus and Analytic Geometry 1\", \"description\": \"\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.wisc.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid credits format: Unknown\"}\n{\"university\": \"University of Wisconsin Madison\", \"course_id\": \"PHYS 201\", \"title\": \"General Physics\", \"description\": \"\", \"credits\": 5, \"level\": \"Undergraduate\", \"department\": \"PHYS\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.wisc.edu/courses/phys/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}\n",
+   "json": "[{\"university\": \"University of Wisconsin Madison\", \"course_id\": \"MATH 221\", \"title\": \"Calculus and Analytic Geometry 1\", \"description\": \"\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.wisc.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description; Invalid credits format: Unknown\"},{\"university\": \"University of Wisconsin Madison\", \"course_id\": \"PHYS 201\", \"title\": \"General Physics\", \"description\": \"\", \"credits\": 5, \"level\": \"Undergraduate\", \"department\": \"PHYS\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://guide.wisc.edu/courses/phys/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Missing required field: description\"}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nUniversity of Wisconsin Madison,MATH 221,Calculus and Analytic Geometry 1,,Unknown,Undergraduate,Mathematics,,,True,,,,https://guide.wisc.edu/courses/math/,<TS>,Validation warnings: Missing required field: description; Invalid credits format: Unknown\r\nUniversity of Wisconsin Madison,PHYS 201,General Physics,,5,Undergraduate,PHYS,,,True,,,,https://guide.wisc.edu/courses/phys/,<TS>,Validation warnings: Missing required field: description\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "University of Wisconsin Madison",
+     "course_id": "MATH 221",
+     "title": "Calculus and Analytic Geometry 1",
+     "description": "",
+     "credits": "Unknown",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://guide.wisc.edu/courses/math/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description; Invalid credits format: Unknown"
+    },
+    {
+     "university": "University of Wisconsin Madison",
+     "course_id": "PHYS 201",
+     "title": "General Physics",
+     "description": "",
+     "credits": "5",
+     "level": "Undergraduate",
+     "department": "PHYS",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://guide.wisc.edu/courses/phys/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Missing required field: description"
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "University of Wisconsin Madison",
+     "scrape_date": "<TS>",
+     "courses_added": 2,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ },
+ "yale": {
+  "scraper": "yale",
+  "limit": null,
+  "n_items": 4,
+  "callback_errors": 0,
+  "fetched": [
+   "https://catalog.yale.edu/courses/",
+   "https://catalog.yale.edu/courses/cpsc/",
+   "https://catalog.yale.edu/courses/math/"
+  ],
+  "feeds": {
+   "jsonl": "{\"university\": \"Yale University\", \"course_id\": \"CPSC 201\", \"title\": \"Introduction to Computer Science\", \"description\": \"Overview of the field. Prerequisite: CPSC 100 or MATH 115.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"or\": [\"CPSC 100\", \"MATH 115\"]}, \"prerequisites_text\": \"CPSC 100 or MATH 115\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": null}\n{\"university\": \"Yale University\", \"course_id\": \"CPSC 223\", \"title\": \"Data Structures and Programming Techniques\", \"description\": \"Hashing and trees. More text.\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"and\": [\"CPSC 201\", {\"or\": [\"MATH 115\", \"MATH 120\"]}]}, \"prerequisites_text\": \"CPSC 201 and (MATH 115 or MATH 120)\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: Unknown\"}\n{\"university\": \"Yale University\", \"course_id\": \"CPSC 323\", \"title\": \"Systems Programming and Computer Organization\", \"description\": \"Low level.\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: Unknown\"}\n{\"university\": \"Yale University\", \"course_id\": \"MATH 115\", \"title\": \"Calculus of Functions of One Variable I\", \"description\": \"Limits and derivatives.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null}\n",
+   "json": "[{\"university\": \"Yale University\", \"course_id\": \"CPSC 201\", \"title\": \"Introduction to Computer Science\", \"description\": \"Overview of the field. Prerequisite: CPSC 100 or MATH 115.\", \"credits\": 3, \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"or\": [\"CPSC 100\", \"MATH 115\"]}, \"prerequisites_text\": \"CPSC 100 or MATH 115\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": null},{\"university\": \"Yale University\", \"course_id\": \"CPSC 223\", \"title\": \"Data Structures and Programming Techniques\", \"description\": \"Hashing and trees. More text.\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": {\"and\": [\"CPSC 201\", {\"or\": [\"MATH 115\", \"MATH 120\"]}]}, \"prerequisites_text\": \"CPSC 201 and (MATH 115 or MATH 120)\", \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: Unknown\"},{\"university\": \"Yale University\", \"course_id\": \"CPSC 323\", \"title\": \"Systems Programming and Computer Organization\", \"description\": \"Low level.\", \"credits\": \"Unknown\", \"level\": \"Undergraduate\", \"department\": \"Computer Science\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/cpsc/\", \"last_updated\": \"<TS>\", \"notes\": \"Validation warnings: Invalid credits format: Unknown\"},{\"university\": \"Yale University\", \"course_id\": \"MATH 115\", \"title\": \"Calculus of Functions of One Variable I\", \"description\": \"Limits and derivatives.\", \"credits\": 4, \"level\": \"Undergraduate\", \"department\": \"Mathematics\", \"prerequisites\": null, \"prerequisites_text\": null, \"prerequisites_parsed\": true, \"corequisites\": null, \"restrictions\": null, \"offerings\": null, \"catalog_url\": \"https://catalog.yale.edu/courses/math/\", \"last_updated\": \"<TS>\", \"notes\": null}]",
+   "csv": "university,course_id,title,description,credits,level,department,prerequisites,prerequisites_text,prerequisites_parsed,corequisites,restrictions,offerings,catalog_url,last_updated,notes\r\nYale University,CPSC 201,Introduction to Computer Science,Overview of the field. Prerequisite: CPSC 100 or MATH 115.,3,Undergraduate,Computer Science,\"{'or': 'CPSC 100,MATH 115'}\",CPSC 100 or MATH 115,True,,,,https://catalog.yale.edu/courses/cpsc/,<TS>,\r\nYale University,CPSC 223,Data Structures and Programming Techniques,Hashing and trees. More text.,Unknown,Undergraduate,Computer Science,\"{'and': ['CPSC 201', {'or': 'MATH 115,MATH 120'}]}\",CPSC 201 and (MATH 115 or MATH 120),True,,,,https://catalog.yale.edu/courses/cpsc/,<TS>,Validation warnings: Invalid credits format: Unknown\r\nYale University,CPSC 323,Systems Programming and Computer Organization,Low level.,Unknown,Undergraduate,Computer Science,,,True,,,,https://catalog.yale.edu/courses/cpsc/,<TS>,Validation warnings: Invalid credits format: Unknown\r\nYale University,MATH 115,Calculus of Functions of One Variable I,Limits and derivatives.,4,Undergraduate,Mathematics,,,True,,,,https://catalog.yale.edu/courses/math/,<TS>,\r\n"
+  },
+  "db": {
+   "courses": [
+    {
+     "university": "Yale University",
+     "course_id": "CPSC 201",
+     "title": "Introduction to Computer Science",
+     "description": "Overview of the field. Prerequisite: CPSC 100 or MATH 115.",
+     "credits": "3",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": "CPSC 100 or MATH 115",
+     "prerequisites_json": "{\"or\": [\"CPSC 100\", \"MATH 115\"]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.yale.edu/courses/cpsc/",
+     "last_updated": "<TS>",
+     "notes": null
+    },
+    {
+     "university": "Yale University",
+     "course_id": "CPSC 223",
+     "title": "Data Structures and Programming Techniques",
+     "description": "Hashing and trees. More text.",
+     "credits": "Unknown",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": "CPSC 201 and (MATH 115 or MATH 120)",
+     "prerequisites_json": "{\"and\": [\"CPSC 201\", {\"or\": [\"MATH 115\", \"MATH 120\"]}]}",
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.yale.edu/courses/cpsc/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid credits format: Unknown"
+    },
+    {
+     "university": "Yale University",
+     "course_id": "CPSC 323",
+     "title": "Systems Programming and Computer Organization",
+     "description": "Low level.",
+     "credits": "Unknown",
+     "level": "Undergraduate",
+     "department": "Computer Science",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.yale.edu/courses/cpsc/",
+     "last_updated": "<TS>",
+     "notes": "Validation warnings: Invalid credits format: Unknown"
+    },
+    {
+     "university": "Yale University",
+     "course_id": "MATH 115",
+     "title": "Calculus of Functions of One Variable I",
+     "description": "Limits and derivatives.",
+     "credits": "4",
+     "level": "Undergraduate",
+     "department": "Mathematics",
+     "prerequisites_text": null,
+     "prerequisites_json": null,
+     "prerequisites_parsed": 1,
+     "corequisites_json": null,
+     "restrictions": null,
+     "offerings_json": null,
+     "catalog_url": "https://catalog.yale.edu/courses/math/",
+     "last_updated": "<TS>",
+     "notes": null
+    }
+   ],
+   "scrape_metadata": [
+    {
+     "id": 1,
+     "university": "Yale University",
+     "scrape_date": "<TS>",
+     "courses_added": 4,
+     "courses_updated": 0,
+     "courses_removed": 0,
+     "scraper_version": "0.1.0",
+     "notes": "errors=0"
+    }
+   ]
+  }
+ }
+}

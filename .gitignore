@@ -72,3 +72,11 @@ golden_*.json
 
 # Rust
 /target/
+
+# Rust port: tracked data (schemas, parity goldens and fixtures)
+!src/*.json
+!parity/**/*.json
+!parity/**/*.jsonl
+!parity/**/*.html
+!parity/**/*.pdf
+!parity/**/*.txt
