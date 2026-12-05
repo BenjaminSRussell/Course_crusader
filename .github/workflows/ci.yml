@@ -73,4 +73,4 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release --locked
       - name: Scrape saved fixture pages, load DB, query, export
-        run: scripts/e2e.sh target/release/coursecrusader
+        run: bash scripts/e2e.sh target/release/coursecrusader
