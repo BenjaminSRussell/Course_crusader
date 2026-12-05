@@ -1,0 +1,4 @@
+*.pdf binary
+parity/** -text
+tests/fixtures/** -text
+src/*.json -text

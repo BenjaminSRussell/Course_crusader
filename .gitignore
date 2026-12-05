@@ -69,3 +69,6 @@ golden_*.json
 # Distribution
 *.tar.gz
 *.zip
+
+# Rust
+/target/
