@@ -17,3 +17,8 @@ compared as multisets (Python's `list(set(...))` ordering is random); DB `id` co
 The Python generator (`parity/gen_golden.py`) and package were deleted in the final commit of the
 conversion PR. To regenerate goldens, check out the first commit of the PR branch
 (`git show f3cf675:parity/gen_golden.py`), which still contains the Python package and generator.
+
+## Generators added later
+
+`parity/generators/` holds the scripts that capture goldens from the original Python stack (they need scrapy, parsel, lxml, pdfplumber; run from the repo root):
+`gen_robots.py` (Protego), `gen_html.py` (parsel/lxml), `gen_autothrottle.py` (Scrapy AutoThrottle), `gen_pdf_layout.py` (pdfminer/pdfplumber; needs the original package extracted with `git archive f3cf675 coursecrusader`), and `gen_pdf_tables.py`, which emits `src/pdf_tables.rs` (standard-14 metrics and encodings from pdfminer.six).
