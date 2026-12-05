@@ -751,3 +751,34 @@ fn parity_html_parsing_vs_lxml() {
             )
     );
 }
+
+#[test]
+fn parity_autothrottle_vs_scrapy() {
+    // Scrapy's AutoThrottle._adjust_delay replayed over 7 x 400 (latency, status) steps.
+    use coursecrusader::autothrottle::AutoThrottle;
+    let g: Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("parity/golden/autothrottle.json")).unwrap(),
+    )
+    .unwrap();
+    let mut n = 0;
+    for run in g.as_array().unwrap() {
+        let min = run["mindelay"].as_f64().unwrap();
+        let mut t = AutoThrottle::new(min);
+        assert_eq!(t.delay, run["start"].as_f64().unwrap());
+        for (i, step) in run["steps"].as_array().unwrap().iter().enumerate() {
+            let (lat, status, want) = (
+                step[0].as_f64().unwrap(),
+                step[1].as_u64().unwrap() as u16,
+                step[2].as_f64().unwrap(),
+            );
+            t.on_response(lat, status);
+            assert!(
+                (t.delay - want).abs() < 1e-9,
+                "min={min} step {i}: rust={} scrapy={want}",
+                t.delay
+            );
+            n += 1;
+        }
+    }
+    assert_eq!(n, 2800);
+}

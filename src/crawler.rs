@@ -4,6 +4,7 @@
 //! Replaces Scrapy's `CrawlerProcess` + `settings.py` + `pipelines.py` +
 //! `middlewares.py`.
 
+use crate::autothrottle::AutoThrottle;
 use crate::database::CourseDatabase;
 use crate::models::Course;
 use crate::parsers_html::canonical_url;
@@ -97,7 +98,18 @@ enum Fetcher {
         client: reqwest::blocking::Client,
         rewrite: Option<String>,
         cache: Option<PathBuf>,
+        /// DOWNLOAD_DELAY; 0 disables throttling altogether.
+        mindelay: f64,
+        /// Per-domain AutoThrottle state and the time of the last network request.
+        slots: std::cell::RefCell<HashMap<String, Slot>>,
+        rng: std::cell::Cell<u64>,
     },
+}
+
+/// Per-domain politeness state (Scrapy's downloader `Slot`).
+struct Slot {
+    throttle: AutoThrottle,
+    last_send: Option<std::time::Instant>,
 }
 
 fn origin_of(url: &str) -> Option<String> {
@@ -109,7 +121,7 @@ fn origin_of(url: &str) -> Option<String> {
 }
 
 impl Fetcher {
-    fn new(opts: &CrawlOptions) -> Result<Fetcher> {
+    fn new(opts: &CrawlOptions, mindelay: f64) -> Result<Fetcher> {
         if let Some(dir) = &opts.fixtures {
             let manifest = dir.join("manifest.json");
             let map: HashMap<String, String> = serde_json::from_str(
@@ -140,6 +152,14 @@ impl Fetcher {
             client,
             rewrite: opts.rewrite_origin.clone(),
             cache: opts.cache_dir.clone(),
+            mindelay,
+            slots: Default::default(),
+            rng: std::cell::Cell::new(
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0x9E37_79B9_7F4A_7C15, |d| d.as_nanos() as u64)
+                    | 1,
+            ),
         })
     }
 
@@ -154,6 +174,9 @@ impl Fetcher {
                 client,
                 rewrite,
                 cache,
+                mindelay,
+                slots,
+                rng,
             } => {
                 let key = cache
                     .as_ref()
@@ -184,6 +207,33 @@ impl Fetcher {
                     }
                     None => url.to_string(),
                 };
+                // politeness: wait out the (randomised) per-domain delay before a network request;
+                // cached responses never reach the downloader, so they are neither delayed nor measured
+                let host = origin_of(url).unwrap_or_default();
+                if *mindelay > 0.0 {
+                    let mut slots = slots.borrow_mut();
+                    let slot = slots.entry(host.clone()).or_insert_with(|| Slot {
+                        throttle: AutoThrottle::new(*mindelay),
+                        last_send: None,
+                    });
+                    if let Some(last) = slot.last_send {
+                        // xorshift64: uniform in [0, 1)
+                        let mut x = rng.get();
+                        x ^= x << 13;
+                        x ^= x >> 7;
+                        x ^= x << 17;
+                        rng.set(x);
+                        let wait = slot
+                            .throttle
+                            .randomized((x >> 11) as f64 / (1u64 << 53) as f64);
+                        let due = last + Duration::from_secs_f64(wait);
+                        if let Some(rest) = due.checked_duration_since(std::time::Instant::now()) {
+                            std::thread::sleep(rest);
+                        }
+                    }
+                    slot.last_send = Some(std::time::Instant::now());
+                }
+                let sent = std::time::Instant::now();
                 let resp = match client.get(&target).send() {
                     Ok(r) => r,
                     Err(e) => {
@@ -192,6 +242,13 @@ impl Fetcher {
                     }
                 };
                 let status = resp.status().as_u16();
+                if *mindelay > 0.0 {
+                    // latency: request sent -> response headers received
+                    if let Some(slot) = slots.borrow_mut().get_mut(&host) {
+                        slot.throttle
+                            .on_response(sent.elapsed().as_secs_f64(), status);
+                    }
+                }
                 if status != 200 {
                     eprintln!("INFO: ignoring response <{status}> for {url}");
                     return None;
@@ -329,14 +386,14 @@ pub fn render_feed(items: &[Course], format: Format) -> String {
 
 /// Run one scraper to completion.
 pub fn crawl(info: &'static ScraperInfo, opts: &CrawlOptions) -> Result<CrawlResult> {
-    let fetcher = Fetcher::new(opts)?;
-    if let Some(d) = &opts.cache_dir {
-        std::fs::create_dir_all(d)?;
-    }
     let delay = opts
         .delay
         .or(info.download_delay)
         .unwrap_or(DEFAULT_DOWNLOAD_DELAY);
+    let fetcher = Fetcher::new(opts, delay)?;
+    if let Some(d) = &opts.cache_dir {
+        std::fs::create_dir_all(d)?;
+    }
     let mut spider = Spider::new(info);
     let mut pipes = Pipelines {
         db: match &opts.db_path {
@@ -352,7 +409,6 @@ pub fn crawl(info: &'static ScraperInfo, opts: &CrawlOptions) -> Result<CrawlRes
     let mut seen_urls: HashSet<String> = HashSet::new();
     let mut robots: HashMap<String, Robots> = HashMap::new();
     let mut exported: Vec<Course> = Vec::new();
-    let mut first_request = true;
 
     'outer: while let Some(req) = queue.pop_back() {
         let Ok(parsed) = url::Url::parse(&req.url) else {
@@ -379,10 +435,6 @@ pub fn crawl(info: &'static ScraperInfo, opts: &CrawlOptions) -> Result<CrawlRes
                 }
             }
         }
-        if matches!(fetcher, Fetcher::Http { .. }) && !first_request && delay > 0.0 {
-            std::thread::sleep(Duration::from_secs_f64(delay));
-        }
-        first_request = false;
         pipes.result.requests += 1;
         let Some(body) = fetcher.get(&req.url) else {
             continue;

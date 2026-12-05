@@ -1,5 +1,6 @@
 //! Course Crusader: unified university course-catalog scraper (Rust port).
 
+pub mod autothrottle;
 pub mod cli;
 pub mod crawler;
 pub mod database;

@@ -348,3 +348,69 @@ fn automated_refresh_binary_scrapes_imports_and_snapshots() {
         Some(1)
     );
 }
+
+#[test]
+fn requests_are_throttled_with_autothrottle_start_delay() {
+    // AutoThrottle starts at max(DOWNLOAD_DELAY, 1 s) and randomises each wait in [0.5, 1.5] x delay;
+    // on a fast local server the delay then decays towards DOWNLOAD_DELAY (halving each response),
+    // so the first wait alone is >= 0.5 s and the sum of waits >= 0.5 x (1 + 0.55 + 0.33 + ...).
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("parity/fixtures/scrape/uconn");
+    let srv = start_server(
+        fixtures,
+        "User-agent: *
+Allow: /
+",
+    );
+    let tmp = tempfile::tempdir().unwrap();
+    let origin = format!("http://127.0.0.1:{}", srv.port);
+    let t = Instant::now();
+    let (code, _, err) = run(
+        tmp.path(),
+        &[
+            "scrape",
+            "-s",
+            "uconn",
+            "-o",
+            "o.jsonl",
+            "-f",
+            "jsonl",
+            "--rewrite-origin",
+            &origin,
+            "--delay",
+            "0.1",
+            "--no-cache",
+        ],
+    );
+    let throttled = t.elapsed();
+    assert_eq!(code, 0, "{err}");
+    assert!(srv.hits.lock().unwrap().len() >= 5);
+    assert!(
+        throttled >= Duration::from_millis(900),
+        "throttled run took only {throttled:?}"
+    );
+    // --delay 0 switches politeness throttling off entirely
+    let t = Instant::now();
+    let (code, _, err) = run(
+        tmp.path(),
+        &[
+            "scrape",
+            "-s",
+            "uconn",
+            "-o",
+            "o2.jsonl",
+            "-f",
+            "jsonl",
+            "--rewrite-origin",
+            &origin,
+            "--delay",
+            "0",
+            "--no-cache",
+        ],
+    );
+    assert_eq!(code, 0, "{err}");
+    assert!(
+        t.elapsed() < throttled,
+        "unthrottled {:?} vs throttled {throttled:?}",
+        t.elapsed()
+    );
+}
