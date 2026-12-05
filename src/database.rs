@@ -19,7 +19,7 @@ pub struct CourseDatabase {
 
 fn row_to_map(row: &rusqlite::Row<'_>) -> rusqlite::Result<Row> {
     let mut m = Map::new();
-    for (i, name) in row.as_ref().column_names().iter().enumerate() {
+    for (i, name) in row.as_ref().column_names().enumerate() {
         let v = match row.get_ref(i)? {
             ValueRef::Null => Value::Null,
             ValueRef::Integer(n) => json!(n),
@@ -33,7 +33,10 @@ fn row_to_map(row: &rusqlite::Row<'_>) -> rusqlite::Result<Row> {
 }
 
 pub fn jstr(row: &Row, key: &str) -> String {
-    row.get(key).and_then(Value::as_str).unwrap_or_default().to_string()
+    row.get(key)
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_string()
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -149,7 +152,9 @@ impl CourseDatabase {
             );
             ",
         )?;
-        let n: i64 = self.conn.query_row("SELECT COUNT(*) FROM courses_fts", [], |r| r.get(0))?;
+        let n: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM courses_fts", [], |r| r.get(0))?;
         if n == 0 {
             self.conn.execute(
                 "INSERT INTO courses_fts(rowid, university, course_id, title, description, department)
@@ -166,10 +171,20 @@ impl CourseDatabase {
              ON CONFLICT(slug) DO UPDATE SET name=excluded.name",
             params![slug, name, country, utcnow_iso_z()],
         )?;
-        Ok(self.conn.query_row("SELECT id FROM institutions WHERE slug = ?", [slug], |r| r.get(0))?)
+        Ok(self
+            .conn
+            .query_row("SELECT id FROM institutions WHERE slug = ?", [slug], |r| {
+                r.get(0)
+            })?)
     }
 
-    pub fn record_source_url(&self, university: &str, url: &str, course_id: Option<&str>, kind: &str) -> Result<()> {
+    pub fn record_source_url(
+        &self,
+        university: &str,
+        url: &str,
+        course_id: Option<&str>,
+        kind: &str,
+    ) -> Result<()> {
         self.conn.execute(
             "INSERT INTO source_urls (university, course_id, url, kind, last_seen) VALUES (?, ?, ?, ?, ?)
              ON CONFLICT(university, url) DO UPDATE SET
@@ -217,11 +232,20 @@ impl CourseDatabase {
         content_hash: &str,
         url: &str,
     ) -> Result<Value> {
-        let url = if url.is_empty() { format!("snapshot://{university}") } else { url.to_string() };
+        let url = if url.is_empty() {
+            format!("snapshot://{university}")
+        } else {
+            url.to_string()
+        };
         if let Some(prev) = self.get_catalog_snapshot(university, &url)? {
             if prev.get("content_hash").and_then(Value::as_str) == Some(content_hash) {
-                let total = prev.get("course_count").and_then(Value::as_i64).unwrap_or(0);
-                return Ok(json!({"skipped": true, "reason": "unchanged", "added": 0, "updated": 0, "total": total}));
+                let total = prev
+                    .get("course_count")
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0);
+                return Ok(
+                    json!({"skipped": true, "reason": "unchanged", "added": 0, "updated": 0, "total": total}),
+                );
             }
         }
         let (mut added, mut updated) = (0, 0);
@@ -242,8 +266,16 @@ impl CourseDatabase {
     pub fn insert_course(&self, c: &Course) -> Result<InsertResult> {
         let dumps = |v: &Value| crate::pyjson::dumps(v, true, None);
         let pre_json = c.prerequisites.as_ref().filter(|v| py_truthy(v)).map(dumps);
-        let co_json = c.corequisites.as_ref().filter(|v| !v.is_empty()).map(|v| dumps(&json!(v)));
-        let off_json = c.offerings.as_ref().filter(|v| !v.is_empty()).map(|v| dumps(&json!(v)));
+        let co_json = c
+            .corequisites
+            .as_ref()
+            .filter(|v| !v.is_empty())
+            .map(|v| dumps(&json!(v)));
+        let off_json = c
+            .offerings
+            .as_ref()
+            .filter(|v| !v.is_empty())
+            .map(|v| dumps(&json!(v)));
         let existing = self.get_course(&c.university, &c.course_id)?;
         self.conn.execute(
             "INSERT INTO courses (
@@ -281,9 +313,14 @@ impl CourseDatabase {
             ],
         )?;
         let row = self.get_course(&c.university, &c.course_id)?;
-        let row_id = row.as_ref().and_then(|r| r.get("id")).and_then(Value::as_i64).unwrap_or(0);
+        let row_id = row
+            .as_ref()
+            .and_then(|r| r.get("id"))
+            .and_then(Value::as_i64)
+            .unwrap_or(0);
         if row_id != 0 {
-            self.conn.execute("DELETE FROM courses_fts WHERE rowid = ?", [row_id])?;
+            self.conn
+                .execute("DELETE FROM courses_fts WHERE rowid = ?", [row_id])?;
             self.conn.execute(
                 "INSERT INTO courses_fts(rowid, university, course_id, title, description, department)
                  VALUES (?, ?, ?, ?, ?, ?)",
@@ -291,9 +328,17 @@ impl CourseDatabase {
             )?;
         }
         Ok(if existing.is_some() {
-            InsertResult { row_id, added: 0, updated: 1 }
+            InsertResult {
+                row_id,
+                added: 0,
+                updated: 1,
+            }
         } else {
-            InsertResult { row_id, added: 1, updated: 0 }
+            InsertResult {
+                row_id,
+                added: 1,
+                updated: 0,
+            }
         })
     }
 
@@ -323,15 +368,24 @@ impl CourseDatabase {
 
     fn query_rows(&self, sql: &str, p: impl rusqlite::Params) -> Result<Vec<Row>> {
         let mut st = self.conn.prepare(sql)?;
-        let rows = st.query_map(p, row_to_map)?.collect::<rusqlite::Result<Vec<_>>>()?;
+        let rows = st
+            .query_map(p, row_to_map)?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
         Ok(rows)
     }
 
     pub fn get_courses_by_university(&self, university: &str) -> Result<Vec<Row>> {
-        self.query_rows("SELECT * FROM courses WHERE university = ? ORDER BY course_id", [university])
+        self.query_rows(
+            "SELECT * FROM courses WHERE university = ? ORDER BY course_id",
+            [university],
+        )
     }
 
-    pub fn get_courses_by_department(&self, university: &str, department: &str) -> Result<Vec<Row>> {
+    pub fn get_courses_by_department(
+        &self,
+        university: &str,
+        department: &str,
+    ) -> Result<Vec<Row>> {
         self.query_rows(
             "SELECT * FROM courses WHERE university = ? AND department = ? ORDER BY course_id",
             params![university, department],
@@ -343,10 +397,21 @@ impl CourseDatabase {
     }
 
     /// Ranked search via FTS5 (falls back to LIKE if the FTS query fails).
-    pub fn search_courses(&self, query: &str, university: Option<&str>, limit: i64, offset: i64) -> Result<SearchResult> {
+    pub fn search_courses(
+        &self,
+        query: &str,
+        university: Option<&str>,
+        limit: i64,
+        offset: i64,
+    ) -> Result<SearchResult> {
         let q = query.trim();
         if q.is_empty() {
-            return Ok(SearchResult { rows: vec![], total: 0, truncated: false, engine: "fts5" });
+            return Ok(SearchResult {
+                rows: vec![],
+                total: 0,
+                truncated: false,
+                engine: "fts5",
+            });
         }
         let limit = limit.clamp(1, 200);
         let offset = offset.max(0);
@@ -355,7 +420,10 @@ impl CourseDatabase {
         let fts_q = if toks.is_empty() {
             q.to_string()
         } else {
-            toks.iter().map(|t| format!("\"{t}\"")).collect::<Vec<_>>().join(" ")
+            toks.iter()
+                .map(|t| format!("\"{t}\""))
+                .collect::<Vec<_>>()
+                .join(" ")
         };
 
         let fts = || -> Result<SearchResult> {
@@ -385,7 +453,12 @@ impl CourseDatabase {
                 (total, rows)
             };
             let truncated = total > offset + rows.len() as i64;
-            Ok(SearchResult { rows, total, truncated, engine: "fts5" })
+            Ok(SearchResult {
+                rows,
+                total,
+                truncated,
+                engine: "fts5",
+            })
         };
         match fts() {
             Ok(r) => Ok(r),
@@ -417,7 +490,12 @@ impl CourseDatabase {
                     (total, rows)
                 };
                 let truncated = total > offset + rows.len() as i64;
-                Ok(SearchResult { rows, total, truncated, engine: "like" })
+                Ok(SearchResult {
+                    rows,
+                    total,
+                    truncated,
+                    engine: "like",
+                })
             }
         }
     }
@@ -444,14 +522,24 @@ impl CourseDatabase {
                 _ => skipped += 1,
             }
         }
-        ListResult { rows: out, skipped_invalid: skipped }
+        ListResult {
+            rows: out,
+            skipped_invalid: skipped,
+        }
     }
 
     /// Courses whose `corequisites_json` array contains `course_id` exactly.
-    pub fn courses_with_corequisite(&self, course_id: &str, university: Option<&str>) -> Result<ListResult> {
+    pub fn courses_with_corequisite(
+        &self,
+        course_id: &str,
+        university: Option<&str>,
+    ) -> Result<ListResult> {
         let needle = course_id.trim();
         if needle.is_empty() {
-            return Ok(ListResult { rows: vec![], skipped_invalid: 0 });
+            return Ok(ListResult {
+                rows: vec![],
+                skipped_invalid: 0,
+            });
         }
         let rows = match university {
             Some(u) => self.query_rows(
@@ -472,7 +560,11 @@ impl CourseDatabase {
     pub fn courses_offered_in(&self, term: &str) -> Result<ListResult> {
         let t = term.trim();
         if !VALID_OFFERINGS.contains(&t) {
-            bail!("Invalid term {}; expected one of {}", py_repr_str(term), py_list_repr(&VALID_OFFERINGS));
+            bail!(
+                "Invalid term {}; expected one of {}",
+                py_repr_str(term),
+                py_list_repr(&VALID_OFFERINGS)
+            );
         }
         let rows = self.query_rows(
             "SELECT * FROM courses WHERE offerings_json IS NOT NULL AND TRIM(offerings_json) != ''
@@ -483,7 +575,9 @@ impl CourseDatabase {
     }
 
     pub fn get_statistics(&self) -> Result<Value> {
-        let total: i64 = self.conn.query_row("SELECT COUNT(*) FROM courses", [], |r| r.get(0))?;
+        let total: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM courses", [], |r| r.get(0))?;
         let mut by_uni = Map::new();
         let mut st = self.conn.prepare(
             "SELECT university, COUNT(*) as count FROM courses GROUP BY university ORDER BY count DESC",
@@ -493,8 +587,12 @@ impl CourseDatabase {
             by_uni.insert(k, json!(v));
         }
         let mut by_level = Map::new();
-        let mut st = self.conn.prepare("SELECT level, COUNT(*) as count FROM courses GROUP BY level")?;
-        for r in st.query_map([], |r| Ok((r.get::<_, Option<String>>(0)?, r.get::<_, i64>(1)?)))? {
+        let mut st = self
+            .conn
+            .prepare("SELECT level, COUNT(*) as count FROM courses GROUP BY level")?;
+        for r in st.query_map([], |r| {
+            Ok((r.get::<_, Option<String>>(0)?, r.get::<_, i64>(1)?))
+        })? {
             let (k, v) = r?;
             by_level.insert(k.unwrap_or_else(|| "None".into()), json!(v));
         }
@@ -530,18 +628,31 @@ impl CourseDatabase {
         self.conn.execute(
             "INSERT INTO scrape_metadata (university, scrape_date, courses_added, courses_updated,
                 courses_removed, scraper_version, notes) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            params![university, utcnow_iso(), added, updated, removed, version, notes],
+            params![
+                university,
+                utcnow_iso(),
+                added,
+                updated,
+                removed,
+                version,
+                notes
+            ],
         )?;
         Ok(())
     }
 
     /// Derive `course_edges` from `prerequisites_json`; returns `(edges_inserted, cycles)`.
-    pub fn rebuild_prerequisite_edges(&self, university: Option<&str>) -> Result<(i64, Vec<Vec<String>>)> {
+    pub fn rebuild_prerequisite_edges(
+        &self,
+        university: Option<&str>,
+    ) -> Result<(i64, Vec<Vec<String>>)> {
         let rows: Vec<(String, String, Option<String>)> = {
             let mut st;
-            let mapped = match university {
+
+            match university {
                 Some(u) => {
-                    self.conn.execute("DELETE FROM course_edges WHERE university = ?", [u])?;
+                    self.conn
+                        .execute("DELETE FROM course_edges WHERE university = ?", [u])?;
                     st = self.conn.prepare(
                         "SELECT university, course_id, prerequisites_json FROM courses WHERE university = ?",
                     )?;
@@ -550,17 +661,22 @@ impl CourseDatabase {
                 }
                 None => {
                     self.conn.execute("DELETE FROM course_edges", [])?;
-                    st = self.conn.prepare("SELECT university, course_id, prerequisites_json FROM courses")?;
+                    st = self
+                        .conn
+                        .prepare("SELECT university, course_id, prerequisites_json FROM courses")?;
                     st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
                         .collect::<rusqlite::Result<Vec<_>>>()?
                 }
-            };
-            mapped
+            }
         };
         let mut inserted = 0i64;
         for (uni, cid, raw) in rows {
-            let Some(raw) = raw.filter(|r| !r.is_empty()) else { continue };
-            let Ok(tree) = serde_json::from_str::<Value>(&raw) else { continue };
+            let Some(raw) = raw.filter(|r| !r.is_empty()) else {
+                continue;
+            };
+            let Ok(tree) = serde_json::from_str::<Value>(&raw) else {
+                continue;
+            };
             for prereq in flatten_prereq_codes(&tree) {
                 if prereq.is_empty() || prereq == cid {
                     continue;
@@ -582,14 +698,18 @@ impl CourseDatabase {
     pub fn detect_edge_cycles(&self, university: Option<&str>) -> Result<Vec<Vec<String>>> {
         let pairs: Vec<(String, String)> = match university {
             Some(u) => {
-                let mut st = self
-                    .conn
-                    .prepare("SELECT from_course_id, to_course_id FROM course_edges WHERE university = ?")?;
-                st.query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?
+                let mut st = self.conn.prepare(
+                    "SELECT from_course_id, to_course_id FROM course_edges WHERE university = ?",
+                )?;
+                st.query_map([u], |r| Ok((r.get(0)?, r.get(1)?)))?
+                    .collect::<rusqlite::Result<_>>()?
             }
             None => {
-                let mut st = self.conn.prepare("SELECT from_course_id, to_course_id FROM course_edges")?;
-                st.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?
+                let mut st = self
+                    .conn
+                    .prepare("SELECT from_course_id, to_course_id FROM course_edges")?;
+                st.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+                    .collect::<rusqlite::Result<_>>()?
             }
         };
         let mut order: Vec<String> = Vec::new();
@@ -645,7 +765,12 @@ impl CourseDatabase {
     }
 
     /// Export prerequisite paths into `course_id` as JSON (indent=2) or Graphviz DOT.
-    pub fn export_graph(&self, course_id: &str, university: Option<&str>, fmt: &str) -> Result<String> {
+    pub fn export_graph(
+        &self,
+        course_id: &str,
+        university: Option<&str>,
+        fmt: &str,
+    ) -> Result<String> {
         let rows = match university {
             Some(u) => self.query_rows(
                 "SELECT from_course_id, to_course_id, edge_type, university FROM course_edges WHERE university = ?",
@@ -659,7 +784,10 @@ impl CourseDatabase {
         let target = course_id.trim().to_string();
         let mut reverse: HashMap<String, Vec<String>> = HashMap::new();
         for e in &rows {
-            reverse.entry(jstr(e, "to_course_id")).or_default().push(jstr(e, "from_course_id"));
+            reverse
+                .entry(jstr(e, "to_course_id"))
+                .or_default()
+                .push(jstr(e, "from_course_id"));
         }
         let mut keep: HashSet<String> = HashSet::new();
         let mut stack = vec![target.clone()];
@@ -673,7 +801,9 @@ impl CourseDatabase {
         }
         let filtered: Vec<&Row> = rows
             .iter()
-            .filter(|e| keep.contains(&jstr(e, "from_course_id")) && keep.contains(&jstr(e, "to_course_id")))
+            .filter(|e| {
+                keep.contains(&jstr(e, "from_course_id")) && keep.contains(&jstr(e, "to_course_id"))
+            })
             .collect();
         if fmt == "dot" {
             let mut lines = vec!["digraph prereqs {".to_string()];
@@ -716,7 +846,12 @@ impl CourseDatabase {
                     c.insert(dst.into(), v);
                 }
             }
-            for k in ["prerequisites_json", "corequisites_json", "offerings_json", "id"] {
+            for k in [
+                "prerequisites_json",
+                "corequisites_json",
+                "offerings_json",
+                "id",
+            ] {
                 c.shift_remove(k);
             }
         }
@@ -752,7 +887,14 @@ fn py_repr_str(s: &str) -> String {
 }
 
 fn py_list_repr(items: &[&str]) -> String {
-    format!("[{}]", items.iter().map(|s| py_repr_str(s)).collect::<Vec<_>>().join(", "))
+    format!(
+        "[{}]",
+        items
+            .iter()
+            .map(|s| py_repr_str(s))
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
 }
 
 /// Walk and/or trees or flat lists into course code strings.

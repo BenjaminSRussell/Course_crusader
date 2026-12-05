@@ -16,9 +16,22 @@ use std::path::Path;
 use std::sync::Arc;
 
 const COLUMNS: [&str; 16] = [
-    "university", "course_id", "title", "description", "credits", "level", "department",
-    "prerequisites_text", "prerequisites_json", "prerequisites_parsed", "corequisites_json",
-    "restrictions", "offerings_json", "catalog_url", "last_updated", "notes",
+    "university",
+    "course_id",
+    "title",
+    "description",
+    "credits",
+    "level",
+    "department",
+    "prerequisites_text",
+    "prerequisites_json",
+    "prerequisites_parsed",
+    "corequisites_json",
+    "restrictions",
+    "offerings_json",
+    "catalog_url",
+    "last_updated",
+    "notes",
 ];
 
 fn infer(rows: &[&Row], col: &str) -> DataType {
@@ -38,26 +51,43 @@ fn infer(rows: &[&Row], col: &str) -> DataType {
     dt
 }
 
-fn build(rows: &[&Row], cols: &[&str], empty_schema: bool, types: &BTreeMap<String, DataType>) -> Result<RecordBatch> {
+fn build(
+    rows: &[&Row],
+    cols: &[&str],
+    empty_schema: bool,
+    types: &BTreeMap<String, DataType>,
+) -> Result<RecordBatch> {
     let mut fields = Vec::new();
     let mut arrays: Vec<ArrayRef> = Vec::new();
     for col in cols {
         let dt = if empty_schema {
-            if *col == "prerequisites_parsed" { DataType::Boolean } else { DataType::Utf8 }
+            if *col == "prerequisites_parsed" {
+                DataType::Boolean
+            } else {
+                DataType::Utf8
+            }
         } else {
             types.get(*col).cloned().unwrap_or_else(|| infer(rows, col))
         };
         let arr: ArrayRef = match &dt {
             DataType::Utf8 => Arc::new(StringArray::from(
-                rows.iter().map(|r| r.get(*col).and_then(Value::as_str)).collect::<Vec<_>>(),
+                rows.iter()
+                    .map(|r| r.get(*col).and_then(Value::as_str))
+                    .collect::<Vec<_>>(),
             )),
             DataType::Int64 => Arc::new(Int64Array::from(
-                rows.iter().map(|r| r.get(*col).and_then(Value::as_i64)).collect::<Vec<_>>(),
+                rows.iter()
+                    .map(|r| r.get(*col).and_then(Value::as_i64))
+                    .collect::<Vec<_>>(),
             )),
             DataType::Float64 => Arc::new(Float64Array::from(
-                rows.iter().map(|r| r.get(*col).and_then(Value::as_f64)).collect::<Vec<_>>(),
+                rows.iter()
+                    .map(|r| r.get(*col).and_then(Value::as_f64))
+                    .collect::<Vec<_>>(),
             )),
-            DataType::Boolean => Arc::new(arrow_array::BooleanArray::from(Vec::<Option<bool>>::new())),
+            DataType::Boolean => {
+                Arc::new(arrow_array::BooleanArray::from(Vec::<Option<bool>>::new()))
+            }
             _ => Arc::new(NullArray::new(rows.len())),
         };
         fields.push(Field::new(*col, dt, true));
@@ -89,7 +119,12 @@ fn quote(s: &str) -> String {
     o
 }
 
-pub fn export(db: &CourseDatabase, output: &str, university: Option<&str>, partition: bool) -> Result<usize> {
+pub fn export(
+    db: &CourseDatabase,
+    output: &str,
+    university: Option<&str>,
+    partition: bool,
+) -> Result<usize> {
     let mut rows = db.export_rows(university)?;
     for r in &mut rows {
         r.shift_remove("id");
@@ -100,14 +135,33 @@ pub fn export(db: &CourseDatabase, output: &str, university: Option<&str>, parti
         std::fs::create_dir_all(out)?;
         let mut groups: BTreeMap<String, Vec<&Row>> = BTreeMap::new();
         for r in &refs {
-            groups.entry(r.get("university").and_then(Value::as_str).unwrap_or("").to_string()).or_default().push(r);
+            groups
+                .entry(
+                    r.get("university")
+                        .and_then(Value::as_str)
+                        .unwrap_or("")
+                        .to_string(),
+                )
+                .or_default()
+                .push(r);
         }
-        let cols: Vec<&str> = COLUMNS.iter().copied().filter(|c| *c != "university").collect();
+        let cols: Vec<&str> = COLUMNS
+            .iter()
+            .copied()
+            .filter(|c| *c != "university")
+            .collect();
         // pyarrow infers the schema over the whole table before partitioning
-        let types: BTreeMap<String, DataType> = cols.iter().map(|c| (c.to_string(), infer(&refs, c))).collect();
+        let types: BTreeMap<String, DataType> = cols
+            .iter()
+            .map(|c| (c.to_string(), infer(&refs, c)))
+            .collect();
         for (uni, grp) in groups {
             let batch = build(&grp, &cols, false, &types)?;
-            write(&out.join(format!("university={}", quote(&uni))).join("part-0.parquet"), &batch)?;
+            write(
+                &out.join(format!("university={}", quote(&uni)))
+                    .join("part-0.parquet"),
+                &batch,
+            )?;
         }
     } else {
         let batch = build(&refs, &COLUMNS, refs.is_empty(), &BTreeMap::new())?;

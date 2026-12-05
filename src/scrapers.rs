@@ -31,7 +31,8 @@ pub struct ScraperInfo {
 }
 
 static REGISTRY: LazyLock<BTreeMap<String, ScraperInfo>> = LazyLock::new(|| {
-    let list: Vec<ScraperInfo> = serde_json::from_str(include_str!("scrapers.json")).expect("valid scrapers.json");
+    let list: Vec<ScraperInfo> =
+        serde_json::from_str(include_str!("scrapers.json")).expect("valid scrapers.json");
     list.into_iter().map(|s| (s.name.clone(), s)).collect()
 });
 
@@ -50,7 +51,10 @@ pub fn list_scrapers() -> Vec<String> {
 
 /// Sorted `(name, university, readiness)` rows.
 pub fn readiness_matrix() -> Vec<(String, String, String)> {
-    REGISTRY.values().map(|s| (s.name.clone(), s.university.clone(), s.readiness.clone())).collect()
+    REGISTRY
+        .values()
+        .map(|s| (s.name.clone(), s.university.clone(), s.readiness.clone()))
+        .collect()
 }
 
 /// Markdown for `docs/SCRAPER_STATUS.md`.
@@ -71,14 +75,19 @@ pub fn status_markdown() -> String {
     let stub = rows.iter().filter(|r| r.2 == "STUB").count();
     let ready = rows.iter().filter(|r| r.2 == "READY").count();
     lines.push(String::new());
-    lines.push(format!("Totals: **{ready} READY**, **{stub} STUB**, {} registered.", rows.len()));
+    lines.push(format!(
+        "Totals: **{ready} READY**, **{stub} STUB**, {} registered.",
+        rows.len()
+    ));
     lines.push(String::new());
     lines.join("\n")
 }
 
 /// Write the status file (default `docs/SCRAPER_STATUS.md`); returns the path.
 pub fn write_status_md(path: Option<&std::path::Path>) -> std::io::Result<std::path::PathBuf> {
-    let p = path.map(|p| p.to_path_buf()).unwrap_or_else(|| "docs/SCRAPER_STATUS.md".into());
+    let p = path
+        .map(|p| p.to_path_buf())
+        .unwrap_or_else(|| "docs/SCRAPER_STATUS.md".into());
     if let Some(parent) = p.parent() {
         std::fs::create_dir_all(parent)?;
     }
@@ -103,6 +112,7 @@ pub struct Request {
 }
 
 #[derive(Debug)]
+#[allow(clippy::large_enum_variant)]
 pub enum Out {
     Request(Request),
     Item(Course),
@@ -136,7 +146,11 @@ struct PrereqData {
 
 impl PrereqData {
     fn none_parsed() -> Self {
-        PrereqData { prerequisites: None, prerequisites_text: None, prerequisites_parsed: true }
+        PrereqData {
+            prerequisites: None,
+            prerequisites_text: None,
+            prerequisites_parsed: true,
+        }
     }
 }
 
@@ -147,17 +161,29 @@ macro_rules! re {
 }
 macro_rules! rei {
     ($name:ident, $pat:expr) => {
-        static $name: LazyLock<Regex> =
-            LazyLock::new(|| RegexBuilder::new($pat).case_insensitive(true).build().unwrap());
+        static $name: LazyLock<Regex> = LazyLock::new(|| {
+            RegexBuilder::new($pat)
+                .case_insensitive(true)
+                .build()
+                .unwrap()
+        });
     };
 }
 
 rei!(PREREQ_COLON, r"(?:prerequisite|prereq)[s]?\s*:\s*([^.]+)");
-rei!(PREREQ_MIT, r"(?:prerequisite|prereq)[s]?\s*[:\-]\s*([^.;]+)");
-re!(CODE_ANY, r"([A-Z]+)\s+(\d+)");
-re!(YALE_TITLE, r"\A(?:([A-Z]{2,6})\s+(\d{3,4}[A-Z]?)\.\s+(.+?)(?:\s*\.\s*)?\n?\z)");
+rei!(
+    PREREQ_MIT,
+    r"(?:prerequisite|prereq)[s]?\s*[:\-]\s*([^.;]+)"
+);
+re!(
+    YALE_TITLE,
+    r"\A(?:([A-Z]{2,6})\s+(\d{3,4}[A-Z]?)\.\s+(.+?)(?:\s*\.\s*)?\n?\z)"
+);
 re!(STANFORD_TITLE, r"\A(?:([A-Z]+)\s+(\d+[A-Z]?):?\s+(.+))");
-re!(BERKELEY_TITLE, r"\A(?:([A-Z]+)\s+(\d+[A-Z]?)\.\s+(.+?)(?:\.\s+(\d+)\s+Units?)?)");
+re!(
+    BERKELEY_TITLE,
+    r"\A(?:([A-Z]+)\s+(\d+[A-Z]?)\.\s+(.+?)(?:\.\s+(\d+)\s+Units?)?)"
+);
 re!(HARVARD_TITLE, r"\A(?:([A-Z]+)\s+(\d+))");
 re!(SUBJECT_LINK, r"/subjects/[\w-]+/\n?\z");
 re!(COURSES_DEPT_LINK, r"/courses/[a-z]+/\n?\z");
@@ -195,14 +221,22 @@ fn credits_truthy(v: &Value) -> bool {
 
 impl Spider {
     pub fn new(info: &'static ScraperInfo) -> Self {
-        Spider { info, stats: Stats::default(), prereq: PrerequisiteParser::new() }
+        Spider {
+            info,
+            stats: Stats::default(),
+            prereq: PrerequisiteParser::new(),
+        }
     }
 
     pub fn start_requests(&self) -> Vec<Request> {
         self.info
             .start_urls
             .iter()
-            .map(|u| Request { url: u.clone(), callback: "parse", meta: Meta::default() })
+            .map(|u| Request {
+                url: u.clone(),
+                callback: "parse",
+                meta: Meta::default(),
+            })
             .collect()
     }
 
@@ -220,7 +254,15 @@ impl Spider {
         catalog_url: &str,
         prereq: Option<PrereqData>,
     ) -> Course {
-        let mut c = Course::new(self.info.university.clone(), course_id, title, description, credits, level, department);
+        let mut c = Course::new(
+            self.info.university.clone(),
+            course_id,
+            title,
+            description,
+            credits,
+            level,
+            department,
+        );
         c.catalog_url = Some(catalog_url.to_string());
         c.last_updated = Some(utcnow_iso_z());
         if let Some(p) = prereq {
@@ -237,7 +279,11 @@ impl Spider {
         }
         let t = clean_text(text);
         let (structured, ok) = self.prereq.parse(&t);
-        PrereqData { prerequisites: structured, prerequisites_text: Some(t), prerequisites_parsed: ok }
+        PrereqData {
+            prerequisites: structured,
+            prerequisites_text: Some(t),
+            prerequisites_parsed: ok,
+        }
     }
 
     fn log_parse_success(&mut self) {
@@ -269,7 +315,12 @@ impl Spider {
     }
 
     /// Run a callback. `Err` mirrors an exception escaping a Scrapy callback.
-    pub fn handle(&mut self, callback: &str, resp: &Response, meta: &Meta) -> Result<Vec<Out>, String> {
+    pub fn handle(
+        &mut self,
+        callback: &str,
+        resp: &Response,
+        meta: &Meta,
+    ) -> Result<Vec<Out>, String> {
         let doc = Html::parse_document(&resp.body);
         let root = Sel::root(&doc);
         let mut out = Vec::new();
@@ -297,9 +348,21 @@ impl Spider {
         Ok(out)
     }
 
-    fn req(&self, out: &mut Vec<Out>, root: &Sel, resp: &Response, link: &str, cb: &'static str, meta: Meta) {
+    fn req(
+        &self,
+        out: &mut Vec<Out>,
+        root: &Sel,
+        resp: &Response,
+        link: &str,
+        cb: &'static str,
+        meta: Meta,
+    ) {
         if let Some(url) = follow(root, &resp.url, link) {
-            out.push(Out::Request(Request { url, callback: cb, meta }));
+            out.push(Out::Request(Request {
+                url,
+                callback: cb,
+                meta,
+            }));
         }
     }
 
@@ -308,7 +371,16 @@ impl Spider {
     fn stub_parse(&mut self, resp: &Response, out: &mut Vec<Out>) {
         for (code, title, desc, credits) in self.info.stub_courses.clone() {
             let dept = code.split_whitespace().next().unwrap_or("").to_string();
-            let c = self.create_course(&code, &title, &desc, json!(credits), Course::infer_level(&code), &dept, &resp.url, None);
+            let c = self.create_course(
+                &code,
+                &title,
+                &desc,
+                json!(credits),
+                Course::infer_level(&code),
+                &dept,
+                &resp.url,
+                None,
+            );
             self.log_parse_success();
             out.push(Out::Item(c));
             self.stats.courses_scraped += 1;
@@ -348,7 +420,11 @@ impl Spider {
             return None;
         }
         let cid_clean = clean_text(&code.unwrap());
-        let course_id = rstrip_dots(&cid_clean).split('.').next().unwrap_or("").to_string();
+        let course_id = rstrip_dots(&cid_clean)
+            .split('.')
+            .next()
+            .unwrap_or("")
+            .to_string();
         let t = clean_text(&title.unwrap());
         let course_title = rstrip_dots(&t);
         let credits = match credits_elem.filter(|c| !c.is_empty()) {
@@ -356,7 +432,10 @@ impl Spider {
             None => json!("Unknown"),
         };
         let desc = block.first_text(".courseblockextra, .courseblockdesc");
-        let description = desc.filter(|d| !d.is_empty()).map(|d| clean_text(&d)).unwrap_or_default();
+        let description = desc
+            .filter(|d| !d.is_empty())
+            .map(|d| clean_text(&d))
+            .unwrap_or_default();
         Some(self.create_course(
             &course_id,
             course_title,
@@ -373,7 +452,9 @@ impl Spider {
 
     fn uconn_parse(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) {
         let hrefs = root.css("a").attr_all("href");
-        let find = |re: &Regex| -> Vec<String> { hrefs.iter().flat_map(|h| regex_findall(re, h)).collect() };
+        let find = |re: &Regex| -> Vec<String> {
+            hrefs.iter().flat_map(|h| regex_findall(re, h)).collect()
+        };
         let mut links = find(&UCONN_UG);
         if links.is_empty() {
             links = find(&UCONN_GRAD);
@@ -393,7 +474,10 @@ impl Spider {
         if let Some(title) = root.first_text("h1").filter(|t| !t.is_empty()) {
             return DEPT_UCONN_PAREN.replace_all(&title, "").trim().to_string();
         }
-        if let Some(b) = root.first_text(".breadcrumb li:last-child").filter(|t| !t.is_empty()) {
+        if let Some(b) = root
+            .first_text(".breadcrumb li:last-child")
+            .filter(|t| !t.is_empty())
+        {
             return b.trim().to_string();
         }
         if let Some(c) = UCONN_URL_DEPT.captures(url) {
@@ -415,7 +499,10 @@ impl Spider {
                 .or_else(|| block.first_attr("a.courseblockcode", "href"));
             match link.filter(|l| !l.is_empty()) {
                 Some(l) => {
-                    let meta = Meta { dept_name: Some(dept.clone()), block_html: Some(block.outer_html()) };
+                    let meta = Meta {
+                        dept_name: Some(dept.clone()),
+                        block_html: Some(block.outer_html()),
+                    };
                     self.req(out, root, resp, &l, "parse_course_detail", meta);
                 }
                 None => {
@@ -428,7 +515,8 @@ impl Spider {
 
     fn uconn_detail(&mut self, root: &Sel, resp: &Response, meta: &Meta, out: &mut Vec<Out>) {
         let dept = meta.dept_name.clone().unwrap_or_else(|| "Unknown".into());
-        let has_block = !root.css("div.courseblock").is_empty() || !root.css("div.course").is_empty();
+        let has_block =
+            !root.css("div.courseblock").is_empty() || !root.css("div.course").is_empty();
         let course = if has_block {
             self.uconn_block(&root.css("div.courseblock, div.course"), &dept, &resp.url)
         } else if let Some(html) = &meta.block_html {
@@ -459,9 +547,16 @@ impl Spider {
             None => json!("Unknown"),
         };
         let desc = block.first_text(".courseblockextra");
-        let description = desc.filter(|d| !d.is_empty()).map(|d| clean_text(&d)).unwrap_or_default();
+        let description = desc
+            .filter(|d| !d.is_empty())
+            .map(|d| clean_text(&d))
+            .unwrap_or_default();
         let prereq = self.uconn_prereqs(block, &description);
-        let credits = if credits_truthy(&credits) { credits } else { json!("Unknown") };
+        let credits = if credits_truthy(&credits) {
+            credits
+        } else {
+            json!("Unknown")
+        };
         Some(self.create_course(
             &course_id,
             &course_title,
@@ -475,10 +570,14 @@ impl Spider {
     }
 
     fn uconn_prereqs(&self, block: &Sel, description: &str) -> PrereqData {
-        let elem = block.first_text(".detail-prereqs, .detail-reqs").filter(|t| !t.is_empty());
+        let elem = block
+            .first_text(".detail-prereqs, .detail-reqs")
+            .filter(|t| !t.is_empty());
         let text = match elem {
             Some(e) => Some(clean_text(&e)),
-            None => PREREQ_COLON.captures(description).map(|c| c[1].trim().to_string()),
+            None => PREREQ_COLON
+                .captures(description)
+                .map(|c| c[1].trim().to_string()),
         };
         match text.filter(|t| !t.is_empty()) {
             Some(t) => self.parse_prerequisites(&t),
@@ -489,8 +588,12 @@ impl Spider {
     // ---- mit
 
     fn mit_parse(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) {
-        let links: Vec<String> =
-            root.css("a[href*=\"/subjects/\"]").attr_all("href").into_iter().filter(|l| SUBJECT_LINK.is_match(l)).collect();
+        let links: Vec<String> = root
+            .css("a[href*=\"/subjects/\"]")
+            .attr_all("href")
+            .into_iter()
+            .filter(|l| SUBJECT_LINK.is_match(l))
+            .collect();
         for l in &links {
             self.req(out, root, resp, l, "parse_subject", Meta::default());
         }
@@ -509,7 +612,12 @@ impl Spider {
         "Unknown".into()
     }
 
-    fn mit_subject(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) -> Result<(), String> {
+    fn mit_subject(
+        &mut self,
+        root: &Sel,
+        resp: &Response,
+        out: &mut Vec<Out>,
+    ) -> Result<(), String> {
         let dept = self.mit_dept_name(root, &resp.url);
         let blocks = root.css("div.course, div.subject-course");
         if blocks.is_empty() {
@@ -546,15 +654,27 @@ impl Spider {
     fn mit_block(&self, block: &Sel, dept: &str, url: &str) -> Option<Course> {
         let text = clean_text(&block.all_text().join(" "));
         let course_num = MIT_NUM.captures(&text)?[1].to_string();
-        let title_re = Regex::new(&format!(r"{}\s+(.+?)(?:\.|\n?\z)", regex::escape(&course_num))).unwrap();
-        let title = title_re.captures(&text).map(|c| c[1].trim().to_string()).unwrap_or_else(|| "Unknown".into());
-        let desc = block.first_text("p.description, .course-desc").filter(|d| !d.is_empty());
+        let title_re = Regex::new(&format!(
+            r"{}\s+(.+?)(?:\.|\n?\z)",
+            regex::escape(&course_num)
+        ))
+        .unwrap();
+        let title = title_re
+            .captures(&text)
+            .map(|c| c[1].trim().to_string())
+            .unwrap_or_else(|| "Unknown".into());
+        let desc = block
+            .first_text("p.description, .course-desc")
+            .filter(|d| !d.is_empty());
         let description = desc.map(|d| clean_text(&d)).unwrap_or_else(|| text.clone());
         let mut credits = credits_value(extract_credits(&text));
         if !credits_truthy(&credits) {
             if let Some(c) = MIT_UNITS.captures(&text) {
                 let first = c[1].split('-').next().unwrap();
-                credits = first.parse::<i64>().map(|n| json!(n)).unwrap_or(Value::Null);
+                credits = first
+                    .parse::<i64>()
+                    .map(|n| json!(n))
+                    .unwrap_or(Value::Null);
             }
         }
         let prereq = match PREREQ_MIT.captures(&format!("{text} {description}")) {
@@ -562,8 +682,21 @@ impl Spider {
             None => PrereqData::none_parsed(),
         };
         let level = Self::infer_mit_level(&course_num);
-        let credits = if credits_truthy(&credits) { credits } else { json!("Unknown") };
-        Some(self.create_course(&course_num, &title, &description, credits, level, dept, url, Some(prereq)))
+        let credits = if credits_truthy(&credits) {
+            credits
+        } else {
+            json!("Unknown")
+        };
+        Some(self.create_course(
+            &course_num,
+            &title,
+            &description,
+            credits,
+            level,
+            dept,
+            url,
+            Some(prereq),
+        ))
     }
 
     // ---- yale
@@ -599,23 +732,38 @@ impl Spider {
     }
 
     fn yale_block(&self, block: &Sel, dept: &str, url: &str) -> Option<Course> {
-        let mut title_elem = block.first_text("h3, .course-title").filter(|t| !t.is_empty());
+        let mut title_elem = block
+            .first_text("h3, .course-title")
+            .filter(|t| !t.is_empty());
         if title_elem.is_none() {
-            title_elem = block.all_text().into_iter().next().filter(|t| !t.is_empty());
+            title_elem = block
+                .all_text()
+                .into_iter()
+                .next()
+                .filter(|t| !t.is_empty());
         }
         let title_elem = title_elem?;
         let caps = YALE_TITLE.captures(title_elem.trim())?;
         let course_id = format!("{} {}", &caps[1], &caps[2]);
         let title = caps[3].trim().to_string();
-        let mut desc = block.first_text("p.description, div.description").filter(|d| !d.is_empty());
+        let mut desc = block
+            .first_text("p.description, div.description")
+            .filter(|d| !d.is_empty());
         if desc.is_none() {
             desc = Some(block.css("p").text_all().join(" "));
         }
-        let description = desc.filter(|d| !d.is_empty()).map(|d| clean_text(&d)).unwrap_or_default();
-        let repr = py_repr(&Value::Array(block.all_text().into_iter().map(Value::String).collect()));
+        let description = desc
+            .filter(|d| !d.is_empty())
+            .map(|d| clean_text(&d))
+            .unwrap_or_default();
+        let repr = py_repr(&Value::Array(
+            block.all_text().into_iter().map(Value::String).collect(),
+        ));
         let credits = credits_value(extract_credits(&repr));
         let prereq = {
-            let elem = block.first_text(".prerequisites, .prereq").filter(|t| !t.is_empty());
+            let elem = block
+                .first_text(".prerequisites, .prereq")
+                .filter(|t| !t.is_empty());
             match elem {
                 Some(e) => self.parse_prerequisites(&clean_text(&e)),
                 None => match PREREQ_COLON.captures(&description) {
@@ -624,8 +772,21 @@ impl Spider {
                 },
             }
         };
-        let credits = if credits_truthy(&credits) { credits } else { json!("Unknown") };
-        Some(self.create_course(&course_id, &title, &description, credits, Course::infer_level(&course_id), dept, url, Some(prereq)))
+        let credits = if credits_truthy(&credits) {
+            credits
+        } else {
+            json!("Unknown")
+        };
+        Some(self.create_course(
+            &course_id,
+            &title,
+            &description,
+            credits,
+            Course::infer_level(&course_id),
+            dept,
+            url,
+            Some(prereq),
+        ))
     }
 
     // ---- stanford
@@ -638,7 +799,10 @@ impl Spider {
     }
 
     fn stanford_department(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) {
-        let dept = root.first_text("h1").filter(|t| !t.is_empty()).unwrap_or_else(|| "Unknown".into());
+        let dept = root
+            .first_text("h1")
+            .filter(|t| !t.is_empty())
+            .unwrap_or_else(|| "Unknown".into());
         for block in root.css(".searchResult").each() {
             let c = self.stanford_block(&block, &dept, &resp.url);
             self.emit(c, &resp.url, out);
@@ -650,7 +814,9 @@ impl Spider {
         let caps = STANFORD_TITLE.captures(&title_elem)?;
         let course_id = format!("{} {}", &caps[1], &caps[2]);
         let title = caps[3].trim().to_string();
-        let desc = block.first_text(".courseDescription").filter(|d| !d.is_empty());
+        let desc = block
+            .first_text(".courseDescription")
+            .filter(|d| !d.is_empty());
         let description = desc.map(|d| clean_text(&d)).unwrap_or_default();
         let credits = match block.first_text(".units").filter(|c| !c.is_empty()) {
             Some(c) => credits_value(extract_credits(&c)),
@@ -660,7 +826,16 @@ impl Spider {
             Some(p) => self.parse_prerequisites(&p),
             None => PrereqData::none_parsed(),
         };
-        Some(self.create_course(&course_id, &title, &description, credits, Course::infer_level(&course_id), dept, url, Some(prereq)))
+        Some(self.create_course(
+            &course_id,
+            &title,
+            &description,
+            credits,
+            Course::infer_level(&course_id),
+            dept,
+            url,
+            Some(prereq),
+        ))
     }
 
     // ---- berkeley
@@ -678,7 +853,10 @@ impl Spider {
     }
 
     fn berkeley_department(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) {
-        let dept = root.first_text("h1.page-title").filter(|t| !t.is_empty()).unwrap_or_else(|| "Unknown".into());
+        let dept = root
+            .first_text("h1.page-title")
+            .filter(|t| !t.is_empty())
+            .unwrap_or_else(|| "Unknown".into());
         for block in root.css(".courseblock").each() {
             let c = self.berkeley_block(&block, &dept, &resp.url);
             self.emit(c, &resp.url, out);
@@ -686,7 +864,9 @@ impl Spider {
     }
 
     fn berkeley_block(&self, block: &Sel, dept: &str, url: &str) -> Option<Course> {
-        let title_elem = block.first_text(".courseblocktitle").filter(|t| !t.is_empty())?;
+        let title_elem = block
+            .first_text(".courseblocktitle")
+            .filter(|t| !t.is_empty())?;
         let caps = BERKELEY_TITLE.captures(&title_elem)?;
         let course_id = format!("{} {}", &caps[1], &caps[2]);
         let title = caps[3].trim().to_string();
@@ -694,13 +874,24 @@ impl Spider {
             Some(m) => json!(m.as_str()),
             None => json!(3),
         };
-        let desc = block.first_text(".courseblockdesc").filter(|d| !d.is_empty());
+        let desc = block
+            .first_text(".courseblockdesc")
+            .filter(|d| !d.is_empty());
         let description = desc.map(|d| clean_text(&d)).unwrap_or_default();
         let prereq = match block.first_text(".prereq").filter(|p| !p.is_empty()) {
             Some(p) => self.parse_prerequisites(&p),
             None => PrereqData::none_parsed(),
         };
-        Some(self.create_course(&course_id, &title, &description, credits, Course::infer_level(&course_id), dept, url, Some(prereq)))
+        Some(self.create_course(
+            &course_id,
+            &title,
+            &description,
+            credits,
+            Course::infer_level(&course_id),
+            dept,
+            url,
+            Some(prereq),
+        ))
     }
 
     // ---- harvard / cornell / princeton
@@ -719,7 +910,10 @@ impl Spider {
     }
 
     fn cornell_department(&mut self, root: &Sel, resp: &Response, out: &mut Vec<Out>) {
-        let dept = root.first_text("h1").filter(|t| !t.is_empty()).unwrap_or_else(|| "Unknown".into());
+        let dept = root
+            .first_text("h1")
+            .filter(|t| !t.is_empty())
+            .unwrap_or_else(|| "Unknown".into());
         for block in root.css(".course-block").each() {
             let c = self.simple_block(&block, &dept, &resp.url, SimpleKind::Cornell);
             if let Some(c) = c {
@@ -738,7 +932,9 @@ impl Spider {
     }
 
     fn simple_block(&self, block: &Sel, dept: &str, url: &str, kind: SimpleKind) -> Option<Course> {
-        let title_elem = block.first_text(".course-title").filter(|t| !t.is_empty())?;
+        let title_elem = block
+            .first_text(".course-title")
+            .filter(|t| !t.is_empty())?;
         let caps = HARVARD_TITLE.captures(&title_elem)?;
         let course_id = format!("{} {}", &caps[1], &caps[2]);
         let description = block.first_text(".description").unwrap_or_default();
@@ -751,13 +947,24 @@ impl Spider {
                 (t, json!(3))
             }
             SimpleKind::Cornell => {
-                let c = block.first_text(".credits").and_then(|c| extract_credits(&c));
+                let c = block
+                    .first_text(".credits")
+                    .and_then(|c| extract_credits(&c));
                 let c = c.filter(credits_truthy).unwrap_or(json!(3));
                 (title_elem.clone(), c)
             }
             SimpleKind::Princeton => (title_elem.clone(), json!(3)),
         };
-        Some(self.create_course(&course_id, &title, &description, credits, Course::infer_level(&course_id), dept, url, None))
+        Some(self.create_course(
+            &course_id,
+            &title,
+            &description,
+            credits,
+            Course::infer_level(&course_id),
+            dept,
+            url,
+            None,
+        ))
     }
 }
 
@@ -780,10 +987,4 @@ fn cb_department_name(root: &Sel, url: &str) -> String {
         return c[1].to_uppercase();
     }
     "Unknown".into()
-}
-
-// `CODE_ANY` is kept for documentation parity with the Python module-level pattern.
-#[allow(dead_code)]
-fn _unused() -> &'static Regex {
-    &CODE_ANY
 }

@@ -13,12 +13,15 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::LazyLock;
 
-static TS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?").unwrap());
+static TS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?").unwrap());
 
 fn norm(s: &str, tmp: &str) -> String {
     let mut s = s.replace("\r\n", "\n");
     if !tmp.is_empty() {
-        s = s.replace(tmp, "<TMP>").replace(&tmp.replace('\\', "/"), "<TMP>");
+        s = s
+            .replace(tmp, "<TMP>")
+            .replace(&tmp.replace('\\', "/"), "<TMP>");
     }
     TS.replace_all(&s, "<TS>").into_owned()
 }
@@ -39,9 +42,16 @@ fn lf_value(v: Value) -> Value {
 /// Goldens were captured by the Python original (on Windows, so text may carry CRLF); newlines
 /// are normalised to LF on both sides of every comparison.
 fn golden(name: &str) -> Value {
-    let v: Value = serde_json::from_str(&std::fs::read_to_string(root().join("parity/golden").join(name)).unwrap()).unwrap();
+    let v: Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("parity/golden").join(name)).unwrap(),
+    )
+    .unwrap();
     // text vectors deliberately contain CR/LF; only CLI/scrape captures are newline-normalised
-    if name == "vectors.json" || name == "registry.json" { v } else { lf_value(v) }
+    if name == "vectors.json" || name == "registry.json" {
+        v
+    } else {
+        lf_value(v)
+    }
 }
 
 fn bin() -> Command {
@@ -51,7 +61,11 @@ fn bin() -> Command {
 // ------------------------------------------------------------------ vectors
 
 fn strs(v: &Value) -> Vec<String> {
-    v.as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect()
+    v.as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x.as_str().unwrap().to_string())
+        .collect()
 }
 
 #[test]
@@ -60,21 +74,49 @@ fn parity_text_utils_and_models() {
     let texts = strs(&g["texts"]);
     for (i, t) in texts.iter().enumerate() {
         assert_eq!(json!(clean_text(t)), g["clean_text"][i], "clean_text {t:?}");
-        assert_eq!(json!(normalize_whitespace(t)), g["normalize_whitespace"][i], "normalize_whitespace {t:?}");
-        assert_eq!(json!(fix_broken_lines(t)), g["fix_broken_lines"][i], "fix_broken_lines {t:?}");
-        assert_eq!(extract_credits(t).unwrap_or(Value::Null), g["extract_credits"][i], "extract_credits {t:?}");
+        assert_eq!(
+            json!(normalize_whitespace(t)),
+            g["normalize_whitespace"][i],
+            "normalize_whitespace {t:?}"
+        );
+        assert_eq!(
+            json!(fix_broken_lines(t)),
+            g["fix_broken_lines"][i],
+            "fix_broken_lines {t:?}"
+        );
+        assert_eq!(
+            extract_credits(t).unwrap_or(Value::Null),
+            g["extract_credits"][i],
+            "extract_credits {t:?}"
+        );
     }
     let dept = g["dept_inputs"].as_array().unwrap();
     for (i, d) in dept.iter().enumerate() {
         let r = extract_department(d[0].as_str().unwrap(), d[1].as_str().unwrap());
-        assert_eq!(r.map(Value::from).unwrap_or(Value::Null), g["extract_department"][i], "dept {d}");
+        assert_eq!(
+            r.map(Value::from).unwrap_or(Value::Null),
+            g["extract_department"][i],
+            "dept {d}"
+        );
     }
     for (i, t) in strs(&g["split_in"]).iter().enumerate() {
-        assert_eq!(json!(split_course_entries(t, r"\n\s*\n")), g["split_course_entries"][i], "split {t:?}");
+        assert_eq!(
+            json!(split_course_entries(t, r"\n\s*\n")),
+            g["split_course_entries"][i],
+            "split {t:?}"
+        );
     }
     for (i, c) in strs(&g["course_ids"]).iter().enumerate() {
-        assert_eq!(json!(Course::normalize_course_id(c)), g["normalize_course_id"][i], "normalize id {c:?}");
-        assert_eq!(json!(Course::infer_level(c)), g["infer_level"][i], "infer_level {c:?}");
+        assert_eq!(
+            json!(Course::normalize_course_id(c)),
+            g["normalize_course_id"][i],
+            "normalize id {c:?}"
+        );
+        assert_eq!(
+            json!(Course::infer_level(c)),
+            g["infer_level"][i],
+            "infer_level {c:?}"
+        );
     }
     let base = json!({"university":"U","course_id":"CSE 2100","title":"T","description":"D","credits":3,"level":"Undergraduate","department":"CSE"});
     for case in g["validate"].as_array().unwrap() {
@@ -101,9 +143,21 @@ fn parity_prerequisites() {
     for (i, t) in strs(&g["prereq"]).iter().enumerate() {
         let (s, ok) = p.parse(t);
         assert_eq!(json!([s, ok]), g["prereq_parse"][i], "parse {t:?}");
-        assert_eq!(json!(p.extract_courses(t)), g["prereq_courses"][i], "courses {t:?}");
-        assert_eq!(json!(p.extract_non_course_requirements(t)), g["prereq_noncourse"][i], "noncourse {t:?}");
-        assert_eq!(json!(p.extract_corequisites(t)), g["prereq_coreq"][i], "coreq {t:?}");
+        assert_eq!(
+            json!(p.extract_courses(t)),
+            g["prereq_courses"][i],
+            "courses {t:?}"
+        );
+        assert_eq!(
+            json!(p.extract_non_course_requirements(t)),
+            g["prereq_noncourse"][i],
+            "noncourse {t:?}"
+        );
+        assert_eq!(
+            json!(p.extract_corequisites(t)),
+            g["prereq_coreq"][i],
+            "coreq {t:?}"
+        );
     }
 }
 
@@ -116,11 +170,19 @@ fn parity_pdf_text_parsing() {
             json!({"course_id": d.course_id, "title": d.title, "description": d.description,
                    "credits": d.credits, "prerequisites_text": d.prerequisites_text})
         });
-        assert_eq!(got.unwrap_or(Value::Null), g["pdf_extract"][i], "extract {t:?}");
+        assert_eq!(
+            got.unwrap_or(Value::Null),
+            g["pdf_extract"][i],
+            "extract {t:?}"
+        );
     }
-    let split = p.split_into_courses(g["pdf_split_in"].as_str().unwrap(), None).unwrap();
+    let split = p
+        .split_into_courses(g["pdf_split_in"].as_str().unwrap(), None)
+        .unwrap();
     assert_eq!(json!(split), g["pdf_split"]);
-    let custom = p.split_into_courses("Course A1: foo Course B2: bar", Some(r"Course [A-Z]\d:")).unwrap();
+    let custom = p
+        .split_into_courses("Course A1: foo Course B2: bar", Some(r"Course [A-Z]\d:"))
+        .unwrap();
     assert_eq!(json!(custom), g["pdf_split_custom"]);
     for (i, t) in ["sen-\ntence", "a\n\nb", "x ,y"].iter().enumerate() {
         assert_eq!(json!(p.clean_pdf_text(t)), g["pdf_clean"][i]);
@@ -131,14 +193,24 @@ fn parity_pdf_text_parsing() {
 fn parity_pdf_fixture_file() {
     // Text extraction itself (pdfplumber vs lopdf) is compared on the real fixture PDF.
     let p = PdfCatalogParser::new();
-    let text = p.parse_pdf_file(root().join("tests/fixtures/pdfs/sample_catalog.pdf").to_str().unwrap()).unwrap();
+    let text = p
+        .parse_pdf_file(
+            root()
+                .join("tests/fixtures/pdfs/sample_catalog.pdf")
+                .to_str()
+                .unwrap(),
+        )
+        .unwrap();
     assert_eq!(json!(text), golden("vectors.json")["pdf_fixture_text"]);
 }
 
 #[test]
 fn parity_registry() {
     let g = golden("registry.json");
-    let rows: Vec<Value> = coursecrusader::scrapers::readiness_matrix().into_iter().map(|(a, b, c)| json!([a, b, c])).collect();
+    let rows: Vec<Value> = coursecrusader::scrapers::readiness_matrix()
+        .into_iter()
+        .map(|(a, b, c)| json!([a, b, c]))
+        .collect();
     assert_eq!(Value::Array(rows), g);
 }
 
@@ -164,7 +236,7 @@ fn dump_db(path: &Path, tables: &[&str], drop_id: bool) -> Value {
                 continue;
             }
         };
-        let cols: Vec<String> = st.column_names().iter().map(|s| s.to_string()).collect();
+        let cols: Vec<String> = st.column_names().map(|s| s.to_string()).collect();
         let rows: Vec<Value> = st
             .query_map([], |r| {
                 let mut m = Map::new();
@@ -176,7 +248,9 @@ fn dump_db(path: &Path, tables: &[&str], drop_id: bool) -> Value {
                         rusqlite::types::ValueRef::Null => Value::Null,
                         rusqlite::types::ValueRef::Integer(n) => json!(n),
                         rusqlite::types::ValueRef::Real(f) => json!(f),
-                        rusqlite::types::ValueRef::Text(t) => json!(TS.replace_all(&String::from_utf8_lossy(t), "<TS>")),
+                        rusqlite::types::ValueRef::Text(t) => {
+                            json!(TS.replace_all(&String::from_utf8_lossy(t), "<TS>"))
+                        }
                         rusqlite::types::ValueRef::Blob(_) => Value::Null,
                     };
                     m.insert(c.clone(), v);
@@ -194,7 +268,8 @@ fn dump_db(path: &Path, tables: &[&str], drop_id: bool) -> Value {
 fn read_parquet_file(path: &Path) -> Value {
     use arrow_array::{Array, BooleanArray, Float64Array, Int64Array, StringArray};
     use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
-    let builder = ParquetRecordBatchReaderBuilder::try_new(std::fs::File::open(path).unwrap()).unwrap();
+    let builder =
+        ParquetRecordBatchReaderBuilder::try_new(std::fs::File::open(path).unwrap()).unwrap();
     let schema = builder.schema().clone();
     let mut rows: Vec<Map<String, Value>> = vec![];
     for batch in builder.build().unwrap() {
@@ -252,7 +327,13 @@ fn read_parquet(path: &Path) -> Value {
         files.sort();
         let mut m = Map::new();
         for f in files {
-            let rel = f.parent().unwrap().strip_prefix(path).unwrap().to_string_lossy().replace('\\', "/");
+            let rel = f
+                .parent()
+                .unwrap()
+                .strip_prefix(path)
+                .unwrap()
+                .to_string_lossy()
+                .replace('\\', "/");
             m.insert(rel, read_parquet_file(&f));
         }
         Value::Object(m)
@@ -270,13 +351,24 @@ fn parity_cli_scenarios() {
         let tmp = tempfile::tempdir().unwrap();
         let tmp_s = tmp.path().to_string_lossy().to_string();
         for f in sc["copy"].as_array().unwrap() {
-            std::fs::copy(cli_dir.join(f.as_str().unwrap()), tmp.path().join(f.as_str().unwrap())).unwrap();
+            std::fs::copy(
+                cli_dir.join(f.as_str().unwrap()),
+                tmp.path().join(f.as_str().unwrap()),
+            )
+            .unwrap();
         }
         for (dst, spec) in sc["mutate"].as_object().unwrap() {
             let spec = spec.as_array().unwrap();
-            let mut data: Value = serde_json::from_str(&std::fs::read_to_string(cli_dir.join(spec[0].as_str().unwrap())).unwrap()).unwrap();
+            let mut data: Value = serde_json::from_str(
+                &std::fs::read_to_string(cli_dir.join(spec[0].as_str().unwrap())).unwrap(),
+            )
+            .unwrap();
             data[spec[1].as_u64().unwrap() as usize][spec[2].as_str().unwrap()] = spec[3].clone();
-            std::fs::write(tmp.path().join(dst), coursecrusader::pyjson::dumps(&data, true, None)).unwrap();
+            std::fs::write(
+                tmp.path().join(dst),
+                coursecrusader::pyjson::dumps(&data, true, None),
+            )
+            .unwrap();
         }
         for step in sc["steps"].as_array().unwrap() {
             let args: Vec<String> = strs(&step["args"]);
@@ -285,36 +377,68 @@ fn parity_cli_scenarios() {
             let stdout = norm(&String::from_utf8_lossy(&out.stdout), &tmp_s);
             let label = format!("[{name}] {}", args.join(" "));
             if json!(code) != step["exit"] {
-                failures.push(format!("{label}: exit {code} != {}\nstderr: {}", step["exit"], String::from_utf8_lossy(&out.stderr)));
+                failures.push(format!(
+                    "{label}: exit {code} != {}\nstderr: {}",
+                    step["exit"],
+                    String::from_utf8_lossy(&out.stderr)
+                ));
             }
             if json!(stdout) != step["stdout"] {
-                failures.push(format!("{label}: stdout differs\n--- rust\n{stdout}\n--- python\n{}", step["stdout"].as_str().unwrap()));
+                failures.push(format!(
+                    "{label}: stdout differs\n--- rust\n{stdout}\n--- python\n{}",
+                    step["stdout"].as_str().unwrap()
+                ));
             }
             // click and clap word usage errors differently: only the first-line category is compared loosely.
         }
         for (f, want) in sc["files"].as_object().unwrap() {
             let p = tmp.path().join(f);
-            let got = if p.exists() { json!(norm(&std::fs::read_to_string(&p).unwrap(), &tmp_s)) } else { Value::Null };
+            let got = if p.exists() {
+                json!(norm(&std::fs::read_to_string(&p).unwrap(), &tmp_s))
+            } else {
+                Value::Null
+            };
             if &got != want {
-                failures.push(format!("[{name}] file {f} differs\n--- rust\n{got}\n--- python\n{want}"));
+                failures.push(format!(
+                    "[{name}] file {f} differs\n--- rust\n{got}\n--- python\n{want}"
+                ));
             }
         }
         for (dbn, tables) in sc["db"].as_object().unwrap() {
-            let t: Vec<&str> = tables.as_object().unwrap().keys().map(String::as_str).collect();
+            let t: Vec<&str> = tables
+                .as_object()
+                .unwrap()
+                .keys()
+                .map(String::as_str)
+                .collect();
             let got = dump_db(&tmp.path().join(dbn), &t, false);
             if &got != tables {
-                failures.push(format!("[{name}] db {dbn} differs at {}", first_diff("", &got, tables).unwrap_or_default()));
+                failures.push(format!(
+                    "[{name}] db {dbn} differs at {}",
+                    first_diff("", &got, tables).unwrap_or_default()
+                ));
             }
         }
         for (pq, want) in sc["parquet"].as_object().unwrap() {
             let p = tmp.path().join(pq);
-            let got = if p.exists() { read_parquet(&p) } else { Value::Null };
+            let got = if p.exists() {
+                read_parquet(&p)
+            } else {
+                Value::Null
+            };
             if &got != want {
-                failures.push(format!("[{name}] parquet {pq} differs\n--- rust\n{got}\n--- python\n{want}"));
+                failures.push(format!(
+                    "[{name}] parquet {pq} differs\n--- rust\n{got}\n--- python\n{want}"
+                ));
             }
         }
     }
-    assert!(failures.is_empty(), "{} parity failures:\n{}", failures.len(), failures.join("\n\n"));
+    assert!(
+        failures.is_empty(),
+        "{} parity failures:\n{}",
+        failures.len(),
+        failures.join("\n\n")
+    );
 }
 
 // ------------------------------------------------------------------ scrapes
@@ -356,7 +480,12 @@ fn csv_records(s: &str) -> Vec<String> {
 fn json_items_sorted(s: &str) -> Vec<String> {
     // The JSON feed is `[item,item,...]`; compare items as sorted compact serialisations.
     let v: Value = serde_json::from_str(s).unwrap();
-    let mut items: Vec<String> = v.as_array().unwrap().iter().map(|i| coursecrusader::pyjson::dumps(i, false, None)).collect();
+    let mut items: Vec<String> = v
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|i| coursecrusader::pyjson::dumps(i, false, None))
+        .collect();
     items.sort();
     items
 }
@@ -370,20 +499,39 @@ fn parity_scrape_fixtures() {
     for e in std::fs::read_dir(&base).unwrap() {
         names.insert(e.unwrap().file_name().to_string_lossy().to_string(), ());
     }
-    assert_eq!(names.keys().cloned().collect::<Vec<_>>(), g.as_object().unwrap().keys().cloned().collect::<Vec<_>>(), "fixture dirs vs goldens");
+    assert_eq!(
+        names.keys().cloned().collect::<Vec<_>>(),
+        g.as_object().unwrap().keys().cloned().collect::<Vec<_>>(),
+        "fixture dirs vs goldens"
+    );
     for name in names.keys() {
         let want = &g[name];
         let dir = base.join(name);
         let tmp = tempfile::tempdir().unwrap();
         for fmt in ["jsonl", "json", "csv"] {
             let out = format!("out.{fmt}");
-            let mut args = vec!["scrape".to_string(), "-s".into(), want["scraper"].as_str().unwrap().into(), "-o".into(), out.clone(), "-f".into(), fmt.into(), "-d".into(), format!("s_{fmt}.db"), "--fixtures".into(), dir.to_string_lossy().to_string()];
+            let mut args = vec![
+                "scrape".to_string(),
+                "-s".into(),
+                want["scraper"].as_str().unwrap().into(),
+                "-o".into(),
+                out.clone(),
+                "-f".into(),
+                fmt.into(),
+                "-d".into(),
+                format!("s_{fmt}.db"),
+                "--fixtures".into(),
+                dir.to_string_lossy().to_string(),
+            ];
             if let Some(l) = want["limit"].as_u64() {
                 args.extend(["-l".to_string(), l.to_string()]);
             }
             let o = bin().args(&args).current_dir(tmp.path()).output().unwrap();
             if !o.status.success() {
-                failures.push(format!("[{name}/{fmt}] scrape failed: {}", String::from_utf8_lossy(&o.stderr)));
+                failures.push(format!(
+                    "[{name}/{fmt}] scrape failed: {}",
+                    String::from_utf8_lossy(&o.stderr)
+                ));
                 continue;
             }
             let got = norm(&std::fs::read_to_string(tmp.path().join(&out)).unwrap(), "");
@@ -394,20 +542,35 @@ fn parity_scrape_fixtures() {
                 _ => csv_records(&got) == csv_records(exp),
             };
             if !same {
-                failures.push(format!("[{name}/{fmt}] feed differs\n--- rust\n{got}\n--- python\n{exp}"));
+                failures.push(format!(
+                    "[{name}/{fmt}] feed differs\n--- rust\n{got}\n--- python\n{exp}"
+                ));
             }
         }
-        let db = dump_db(&tmp.path().join("s_jsonl.db"), &["courses", "scrape_metadata"], true);
+        let db = dump_db(
+            &tmp.path().join("s_jsonl.db"),
+            &["courses", "scrape_metadata"],
+            true,
+        );
         let mut want_db = want["db"].clone();
         // scrape_metadata keeps its autoincrement id in the golden; compare without it.
         for r in want_db["scrape_metadata"].as_array_mut().unwrap() {
             r.as_object_mut().unwrap().remove("id");
         }
         if db != want_db {
-            failures.push(format!("[{name}] db differs\n--- rust\n{}\n--- python\n{}", serde_json::to_string(&db).unwrap(), serde_json::to_string(&want_db).unwrap()));
+            failures.push(format!(
+                "[{name}] db differs\n--- rust\n{}\n--- python\n{}",
+                serde_json::to_string(&db).unwrap(),
+                serde_json::to_string(&want_db).unwrap()
+            ));
         }
     }
-    assert!(failures.is_empty(), "{} parity failures:\n{}", failures.len(), failures.join("\n\n"));
+    assert!(
+        failures.is_empty(),
+        "{} parity failures:\n{}",
+        failures.len(),
+        failures.join("\n\n")
+    );
 }
 
 /// Path and values of the first difference between two JSON values (for readable failures).
@@ -416,7 +579,10 @@ fn first_diff(path: &str, a: &Value, b: &Value) -> Option<String> {
     match (a, b) {
         (Value::Object(x), Value::Object(y)) => {
             for k in x.keys().chain(y.keys()) {
-                let (l, r) = (x.get(k).unwrap_or(&Value::Null), y.get(k).unwrap_or(&Value::Null));
+                let (l, r) = (
+                    x.get(k).unwrap_or(&Value::Null),
+                    y.get(k).unwrap_or(&Value::Null),
+                );
                 if let Some(d) = first_diff(&format!("{path}.{k}"), l, r) {
                     return Some(d);
                 }
@@ -427,7 +593,10 @@ fn first_diff(path: &str, a: &Value, b: &Value) -> Option<String> {
             if x.len() != y.len() {
                 return Some(format!("{path}: len {} != {}", x.len(), y.len()));
             }
-            x.iter().zip(y).enumerate().find_map(|(i, (l, r))| first_diff(&format!("{path}[{i}]"), l, r))
+            x.iter()
+                .zip(y)
+                .enumerate()
+                .find_map(|(i, (l, r))| first_diff(&format!("{path}[{i}]"), l, r))
         }
         _ if a == b => None,
         _ => Some(format!("{path}: rust={a} python={b}")),

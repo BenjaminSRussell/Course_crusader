@@ -23,7 +23,9 @@ pub struct CatalogSnapshot {
 
 /// Parse `datetime.isoformat()` output (with or without microseconds).
 pub fn parse_iso(s: &str) -> Option<NaiveDateTime> {
-    NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S%.f").or_else(|_| NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S")).ok()
+    NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S%.f")
+        .or_else(|_| NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S"))
+        .ok()
 }
 
 fn utcnow() -> NaiveDateTime {
@@ -31,7 +33,10 @@ fn utcnow() -> NaiveDateTime {
 }
 
 pub fn sha256_hex(data: &[u8]) -> String {
-    Sha256::digest(data).iter().map(|b| format!("{b:02x}")).collect()
+    Sha256::digest(data)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 pub struct ChangeDetector {
@@ -42,9 +47,13 @@ pub struct ChangeDetector {
 
 impl ChangeDetector {
     pub fn new(snapshot_file: impl AsRef<Path>) -> Result<Self> {
-        let mut d = ChangeDetector { snapshot_file: snapshot_file.as_ref().to_path_buf(), snapshots: vec![] };
+        let mut d = ChangeDetector {
+            snapshot_file: snapshot_file.as_ref().to_path_buf(),
+            snapshots: vec![],
+        };
         if d.snapshot_file.exists() {
-            let v: serde_json::Map<String, Value> = serde_json::from_str(&std::fs::read_to_string(&d.snapshot_file)?)?;
+            let v: serde_json::Map<String, Value> =
+                serde_json::from_str(&std::fs::read_to_string(&d.snapshot_file)?)?;
             for (k, v) in v {
                 d.snapshots.push((k, serde_json::from_value(v)?));
             }
@@ -67,8 +76,16 @@ impl ChangeDetector {
 
     /// SHA-256 of the page at `url`, or `None` if the fetch fails.
     pub fn compute_content_hash(&self, url: &str) -> Option<String> {
-        let client = reqwest::blocking::Client::builder().timeout(std::time::Duration::from_secs(30)).build().ok()?;
-        match client.get(url).send().and_then(|r| r.error_for_status()).and_then(|r| r.bytes()) {
+        let client = reqwest::blocking::Client::builder()
+            .timeout(std::time::Duration::from_secs(30))
+            .build()
+            .ok()?;
+        match client
+            .get(url)
+            .send()
+            .and_then(|r| r.error_for_status())
+            .and_then(|r| r.bytes())
+        {
             Ok(b) => Some(sha256_hex(&b)),
             Err(e) => {
                 println!("Error fetching {url}: {e}");
@@ -77,7 +94,12 @@ impl ChangeDetector {
         }
     }
 
-    pub fn check_for_changes(&mut self, university: &str, url: &str, force: bool) -> Result<(bool, String)> {
+    pub fn check_for_changes(
+        &mut self,
+        university: &str,
+        url: &str,
+        force: bool,
+    ) -> Result<(bool, String)> {
         let Some(current) = self.compute_content_hash(url) else {
             return Ok((false, "Failed to fetch catalog".into()));
         };
@@ -85,7 +107,13 @@ impl ChangeDetector {
     }
 
     /// Core of `check_for_changes` with the content hash already computed (testable offline).
-    pub fn check_with_hash(&mut self, university: &str, url: &str, current: &str, force: bool) -> Result<(bool, String)> {
+    pub fn check_with_hash(
+        &mut self,
+        university: &str,
+        url: &str,
+        current: &str,
+        force: bool,
+    ) -> Result<(bool, String)> {
         let Some(i) = self.find(university) else {
             let now = utcnow_iso();
             self.snapshots.push((
@@ -121,7 +149,12 @@ impl ChangeDetector {
     }
 
     /// Update a *known* snapshot after a scrape (no-op for unknown universities, as in Python).
-    pub fn update_snapshot(&mut self, university: &str, course_count: i64, notes: &str) -> Result<()> {
+    pub fn update_snapshot(
+        &mut self,
+        university: &str,
+        course_count: i64,
+        notes: &str,
+    ) -> Result<()> {
         if let Some(i) = self.find(university) {
             let s = &mut self.snapshots[i].1;
             s.course_count = course_count;
@@ -158,7 +191,10 @@ pub struct RefreshScheduler {
 
 impl RefreshScheduler {
     pub fn new(detector: ChangeDetector, check_interval_hours: i64) -> Self {
-        RefreshScheduler { detector, check_interval: Duration::hours(check_interval_hours) }
+        RefreshScheduler {
+            detector,
+            check_interval: Duration::hours(check_interval_hours),
+        }
     }
 
     pub fn should_refresh(&mut self, university: &str, url: &str) -> Result<(bool, String)> {
@@ -167,7 +203,10 @@ impl RefreshScheduler {
         };
         let age = utcnow() - parse_iso(&snapshot.last_updated).unwrap_or_else(utcnow);
         if age > Duration::days(30) {
-            return Ok((true, format!("Stale data (last updated {} days ago)", age.num_days())));
+            return Ok((
+                true,
+                format!("Stale data (last updated {} days ago)", age.num_days()),
+            ));
         }
         self.detector.check_for_changes(university, url, false)
     }
@@ -177,9 +216,14 @@ impl RefreshScheduler {
             .detector
             .list_all()
             .into_iter()
-            .map(|s| (s.university.clone(), (utcnow() - parse_iso(&s.last_updated).unwrap_or_else(utcnow)).num_days()))
+            .map(|s| {
+                (
+                    s.university.clone(),
+                    (utcnow() - parse_iso(&s.last_updated).unwrap_or_else(utcnow)).num_days(),
+                )
+            })
             .collect();
-        p.sort_by(|a, b| b.1.cmp(&a.1));
+        p.sort_by_key(|a| std::cmp::Reverse(a.1));
         p
     }
 
@@ -209,15 +253,23 @@ mod tests {
         let f = d.path().join("snap.json");
         let mut det = ChangeDetector::new(&f).unwrap();
         assert!(det.get_snapshot("TestU").is_none());
-        let (changed, why) = det.check_with_hash("TestU", "http://x", "abc", false).unwrap();
+        let (changed, why) = det
+            .check_with_hash("TestU", "http://x", "abc", false)
+            .unwrap();
         assert!(changed && why.contains("First snapshot"));
         let det2 = ChangeDetector::new(&f).unwrap();
         assert_eq!(det2.get_snapshot("TestU").unwrap().content_hash, "abc");
-        let (c2, w2) = det.check_with_hash("TestU", "http://x", "abc", false).unwrap();
+        let (c2, w2) = det
+            .check_with_hash("TestU", "http://x", "abc", false)
+            .unwrap();
         assert!(!c2 && w2.contains("recently"));
-        let (c3, w3) = det.check_with_hash("TestU", "http://x", "def", true).unwrap();
+        let (c3, w3) = det
+            .check_with_hash("TestU", "http://x", "def", true)
+            .unwrap();
         assert!(c3 && w3.contains("changed"));
-        let (c4, w4) = det.check_with_hash("TestU", "http://x", "def", true).unwrap();
+        let (c4, w4) = det
+            .check_with_hash("TestU", "http://x", "def", true)
+            .unwrap();
         assert!(!c4 && w4.contains("No changes"));
     }
 
@@ -229,7 +281,12 @@ mod tests {
         let f = d.path().join("snap.json");
         let mut det = ChangeDetector::new(&f).unwrap();
         det.update_snapshot("TestU", 100, "Test").unwrap();
-        assert!(ChangeDetector::new(&f).unwrap().get_snapshot("TestU").is_none());
+        assert!(
+            ChangeDetector::new(&f)
+                .unwrap()
+                .get_snapshot("TestU")
+                .is_none()
+        );
     }
 
     #[test]
@@ -237,7 +294,8 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         let f = d.path().join("snap.json");
         let mut det = ChangeDetector::new(&f).unwrap();
-        det.check_with_hash("TestU", "http://x", "abc", false).unwrap();
+        det.check_with_hash("TestU", "http://x", "abc", false)
+            .unwrap();
         det.update_snapshot("TestU", 100, "Test").unwrap();
         let s = ChangeDetector::new(&f).unwrap();
         assert_eq!(s.get_snapshot("TestU").unwrap().course_count, 100);

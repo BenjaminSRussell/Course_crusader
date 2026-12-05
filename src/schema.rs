@@ -5,8 +5,9 @@ use std::sync::LazyLock;
 
 pub const COURSE_SCHEMA_JSON: &str = include_str!("course_schema.json");
 
-pub static COURSE_SCHEMA: LazyLock<Value> =
-    LazyLock::new(|| serde_json::from_str(COURSE_SCHEMA_JSON).expect("embedded schema is valid JSON"));
+pub static COURSE_SCHEMA: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(COURSE_SCHEMA_JSON).expect("embedded schema is valid JSON")
+});
 
 /// Is the schema itself a valid Draft-07 schema?
 pub fn validate_course_schema() -> bool {
@@ -38,8 +39,21 @@ mod tests {
     #[test]
     fn schema_valid_and_required() {
         assert!(validate_course_schema());
-        let req: Vec<&str> = COURSE_SCHEMA["required"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
-        for f in ["university", "course_id", "title", "description", "credits", "level", "department"] {
+        let req: Vec<&str> = COURSE_SCHEMA["required"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(Value::as_str)
+            .collect();
+        for f in [
+            "university",
+            "course_id",
+            "title",
+            "description",
+            "credits",
+            "level",
+            "department",
+        ] {
             assert!(req.contains(&f), "{f}");
         }
     }

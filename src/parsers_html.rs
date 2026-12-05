@@ -21,7 +21,9 @@ fn selector(q: &str) -> Selector {
 
 impl<'a> Sel<'a> {
     pub fn root(doc: &'a Html) -> Self {
-        Sel { els: vec![doc.root_element()] }
+        Sel {
+            els: vec![doc.root_element()],
+        }
     }
 
     pub fn is_empty(&self) -> bool {
@@ -83,7 +85,10 @@ impl<'a> Sel<'a> {
 
     /// `X::attr(name)` then `.getall()`.
     pub fn attr_all(&self, name: &str) -> Vec<String> {
-        self.els.iter().filter_map(|e| e.value().attr(name).map(str::to_string)).collect()
+        self.els
+            .iter()
+            .filter_map(|e| e.value().attr(name).map(str::to_string))
+            .collect()
     }
 
     /// `X::attr(name)` then `.get()` for the elements matching `q`.
@@ -105,7 +110,13 @@ impl<'a> Sel<'a> {
 /// `selector.re(pattern)`: `re.findall` over each value (whole matches when there are no groups).
 pub fn regex_findall(re: &Regex, text: &str) -> Vec<String> {
     re.captures_iter(text)
-        .map(|c| if c.len() > 1 { c.get(1).map(|m| m.as_str()).unwrap_or("").to_string() } else { c[0].to_string() })
+        .map(|c| {
+            if c.len() > 1 {
+                c.get(1).map(|m| m.as_str()).unwrap_or("").to_string()
+            } else {
+                c[0].to_string()
+            }
+        })
         .collect()
 }
 
@@ -125,7 +136,10 @@ pub fn canonical_url(url: &str) -> String {
     match Url::parse(url) {
         Ok(mut u) => {
             u.set_fragment(None);
-            let mut pairs: Vec<(String, String)> = u.query_pairs().map(|(k, v)| (k.into_owned(), v.into_owned())).collect();
+            let mut pairs: Vec<(String, String)> = u
+                .query_pairs()
+                .map(|(k, v)| (k.into_owned(), v.into_owned()))
+                .collect();
             if pairs.is_empty() {
                 return u.to_string();
             }

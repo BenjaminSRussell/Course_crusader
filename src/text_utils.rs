@@ -12,15 +12,20 @@ macro_rules! re {
 }
 macro_rules! rei {
     ($name:ident, $pat:expr) => {
-        static $name: LazyLock<Regex> =
-            LazyLock::new(|| RegexBuilder::new($pat).case_insensitive(true).build().unwrap());
+        static $name: LazyLock<Regex> = LazyLock::new(|| {
+            RegexBuilder::new($pat)
+                .case_insensitive(true)
+                .build()
+                .unwrap()
+        });
     };
 }
 
 re!(WS, r"\s+");
 re!(HYPHEN_BREAK, r"-\s*\n\s*");
 re!(PUNCT_SPACE, r"\s+([.,;:])");
-static LINE_JOIN: LazyLock<FRegex> = LazyLock::new(|| FRegex::new(r"(?<![.!?;:])\n(?=[a-z])").unwrap());
+static LINE_JOIN: LazyLock<FRegex> =
+    LazyLock::new(|| FRegex::new(r"(?<![.!?;:])\n(?=[a-z])").unwrap());
 rei!(CR1, r"(\d+(?:\.\d+)?)\s*(?:credits?|cr\.?|hours?)");
 rei!(CR2, r"\((\d+(?:\.\d+)?)\)");
 rei!(CR3, r"(\d+)-(\d+)\s*(?:credits?|cr\.?)");
@@ -49,7 +54,11 @@ pub fn clean_text(text: &str) -> String {
         return String::new();
     }
     let t = normalize_whitespace(text);
-    let t = t.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">");
+    let t = t
+        .replace("&nbsp;", " ")
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">");
     let t = fix_broken_lines(&t);
     let t = PUNCT_SPACE.replace_all(&t, "$1");
     t.trim().to_string()
@@ -64,7 +73,9 @@ fn num_from_str(s: &str) -> Value {
             .unwrap_or_else(|| Value::String(s.to_string()))
     } else {
         // Python ints are arbitrary precision; fall back to a string on overflow.
-        s.parse::<i64>().map(Value::from).unwrap_or_else(|_| Value::String(s.to_string()))
+        s.parse::<i64>()
+            .map(Value::from)
+            .unwrap_or_else(|_| Value::String(s.to_string()))
     }
 }
 
@@ -92,7 +103,10 @@ pub fn extract_credits(text: &str) -> Option<Value> {
 /// Split text into course entries on a blank-line delimiter regex.
 pub fn split_course_entries(text: &str, delimiter_pattern: &str) -> Vec<String> {
     let re = Regex::new(delimiter_pattern).expect("valid delimiter pattern");
-    re.split(text).map(|e| e.trim().to_string()).filter(|e| !e.is_empty()).collect()
+    re.split(text)
+        .map(|e| e.trim().to_string())
+        .filter(|e| !e.is_empty())
+        .collect()
 }
 
 /// Extract a department name from text, or the prefix of a course id.
@@ -166,8 +180,19 @@ mod tests {
     #[test]
     fn department() {
         assert_eq!(extract_department("", "CSE 2100").as_deref(), Some("CSE"));
-        assert_eq!(extract_department("", "MATH 1131Q").as_deref(), Some("MATH"));
-        assert!(extract_department("Department of Computer Science", "").unwrap().contains("Computer Science"));
-        assert!(extract_department("Offered by: Mathematics", "").unwrap().contains("Mathematics"));
+        assert_eq!(
+            extract_department("", "MATH 1131Q").as_deref(),
+            Some("MATH")
+        );
+        assert!(
+            extract_department("Department of Computer Science", "")
+                .unwrap()
+                .contains("Computer Science")
+        );
+        assert!(
+            extract_department("Offered by: Mathematics", "")
+                .unwrap()
+                .contains("Mathematics")
+        );
     }
 }

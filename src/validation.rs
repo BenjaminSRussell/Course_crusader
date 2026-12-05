@@ -21,10 +21,18 @@ pub struct ValidationMetrics {
 
 impl ValidationMetrics {
     pub fn accuracy(&self) -> f64 {
-        if self.total == 0 { 0.0 } else { self.correct as f64 / self.total as f64 * 100.0 }
+        if self.total == 0 {
+            0.0
+        } else {
+            self.correct as f64 / self.total as f64 * 100.0
+        }
     }
     pub fn completeness(&self) -> f64 {
-        if self.total == 0 { 0.0 } else { (self.total - self.missing) as f64 / self.total as f64 * 100.0 }
+        if self.total == 0 {
+            0.0
+        } else {
+            (self.total - self.missing) as f64 / self.total as f64 * 100.0
+        }
     }
     pub fn to_dict(&self) -> Value {
         json!({
@@ -44,7 +52,12 @@ pub struct ValidationReport {
 
 impl ValidationReport {
     pub fn new(university: &str, total_courses: usize) -> Self {
-        ValidationReport { university: university.into(), total_courses, field_metrics: vec![], errors: vec![] }
+        ValidationReport {
+            university: university.into(),
+            total_courses,
+            field_metrics: vec![],
+            errors: vec![],
+        }
     }
     pub fn add_field_metric(&mut self, field: &str, m: ValidationMetrics) {
         match self.field_metrics.iter_mut().find(|(k, _)| k == field) {
@@ -52,7 +65,14 @@ impl ValidationReport {
             None => self.field_metrics.push((field.into(), m)),
         }
     }
-    pub fn add_error(&mut self, course_id: &str, field: &str, expected: Value, actual: Value, error_type: &str) {
+    pub fn add_error(
+        &mut self,
+        course_id: &str,
+        field: &str,
+        expected: Value,
+        actual: Value,
+        error_type: &str,
+    ) {
         self.errors.push(json!({
             "course_id": course_id, "field": field, "expected": expected, "actual": actual, "error_type": error_type,
         }));
@@ -62,7 +82,12 @@ impl ValidationReport {
         if checks == 0 {
             return 0.0;
         }
-        self.field_metrics.iter().map(|(_, m)| m.correct).sum::<i64>() as f64 / checks as f64 * 100.0
+        self.field_metrics
+            .iter()
+            .map(|(_, m)| m.correct)
+            .sum::<i64>() as f64
+            / checks as f64
+            * 100.0
     }
     pub fn to_dict(&self) -> Value {
         let mut fm = Map::new();
@@ -80,7 +105,10 @@ impl ValidationReport {
 fn load_courses(path: &str) -> Result<Vec<Value>> {
     let text = std::fs::read_to_string(path)?;
     if Path::new(path).extension().is_some_and(|e| e == "jsonl") {
-        text.lines().filter(|l| !l.trim().is_empty()).map(|l| Ok(serde_json::from_str(l)?)).collect()
+        text.lines()
+            .filter(|l| !l.trim().is_empty())
+            .map(|l| Ok(serde_json::from_str(l)?))
+            .collect()
     } else {
         match serde_json::from_str::<Value>(&text)? {
             Value::Array(a) => Ok(a),
@@ -90,7 +118,15 @@ fn load_courses(path: &str) -> Result<Vec<Value>> {
 }
 
 fn key_of(c: &Value) -> Result<String> {
-    let g = |k: &str| c.get(k).map(|v| v.as_str().map(String::from).unwrap_or_else(|| v.to_string())).ok_or_else(|| anyhow!("KeyError: '{k}'"));
+    let g = |k: &str| {
+        c.get(k)
+            .map(|v| {
+                v.as_str()
+                    .map(String::from)
+                    .unwrap_or_else(|| v.to_string())
+            })
+            .ok_or_else(|| anyhow!("KeyError: '{k}'"))
+    };
     Ok(format!("{}:{}", g("university")?, g("course_id")?))
 }
 
@@ -107,8 +143,15 @@ pub struct GoldenDatasetValidator {
 }
 
 impl GoldenDatasetValidator {
-    pub const VALIDATED_FIELDS: [&'static str; 7] =
-        ["course_id", "title", "credits", "department", "level", "description", "prerequisites_text"];
+    pub const VALIDATED_FIELDS: [&'static str; 7] = [
+        "course_id",
+        "title",
+        "credits",
+        "department",
+        "level",
+        "description",
+        "prerequisites_text",
+    ];
 
     pub fn new(path: &str) -> Result<Self> {
         if !Path::new(path).exists() {
@@ -142,16 +185,24 @@ impl GoldenDatasetValidator {
         out
     }
 
-    pub fn validate_dataset(&self, scraped_path: &str, university: Option<&str>) -> Result<ValidationReport> {
+    pub fn validate_dataset(
+        &self,
+        scraped_path: &str,
+        university: Option<&str>,
+    ) -> Result<ValidationReport> {
         let mut courses = load_courses(scraped_path)?;
         if let Some(u) = university {
             courses.retain(|c| c.get("university").and_then(Value::as_str) == Some(u));
         }
         let mut report = ValidationReport::new(university.unwrap_or("All"), courses.len());
-        let mut metrics: Vec<(&str, ValidationMetrics)> =
-            Self::VALIDATED_FIELDS.iter().map(|f| (*f, ValidationMetrics::default())).collect();
+        let mut metrics: Vec<(&str, ValidationMetrics)> = Self::VALIDATED_FIELDS
+            .iter()
+            .map(|f| (*f, ValidationMetrics::default()))
+            .collect();
         for course in &courses {
-            let Some(golden) = self.golden_data.get(&key_of(course)?) else { continue };
+            let Some(golden) = self.golden_data.get(&key_of(course)?) else {
+                continue;
+            };
             for (field, ok) in self.validate_course(course, golden) {
                 let m = &mut metrics.iter_mut().find(|(k, _)| *k == field).unwrap().1;
                 m.total += 1;
@@ -163,7 +214,10 @@ impl GoldenDatasetValidator {
                 } else {
                     m.incorrect += 1;
                     report.add_error(
-                        course.get("course_id").and_then(Value::as_str).unwrap_or(""),
+                        course
+                            .get("course_id")
+                            .and_then(Value::as_str)
+                            .unwrap_or(""),
                         field,
                         golden.get(field).cloned().unwrap_or(Value::Null),
                         actual.clone(),
@@ -180,7 +234,11 @@ impl GoldenDatasetValidator {
         Ok(report)
     }
 
-    pub fn generate_report(&self, scraped_path: &str, output: Option<&str>) -> Result<ValidationReport> {
+    pub fn generate_report(
+        &self,
+        scraped_path: &str,
+        output: Option<&str>,
+    ) -> Result<ValidationReport> {
         let r = self.validate_dataset(scraped_path, None)?;
         if let Some(o) = output {
             std::fs::write(o, crate::pyjson::dumps(&r.to_dict(), true, Some(2)))?;
@@ -190,15 +248,40 @@ impl GoldenDatasetValidator {
 
     pub fn format_report(report: &ValidationReport) -> String {
         let mut s = String::new();
-        s += &format!("\n{}\nValidation Report: {}\n{}\n\n", "=".repeat(60), report.university, "=".repeat(60));
-        s += &format!("Total Courses: {}\nOverall Accuracy: {:.2}%\n\n", report.total_courses, report.overall_accuracy());
+        s += &format!(
+            "\n{}\nValidation Report: {}\n{}\n\n",
+            "=".repeat(60),
+            report.university,
+            "=".repeat(60)
+        );
+        s += &format!(
+            "Total Courses: {}\nOverall Accuracy: {:.2}%\n\n",
+            report.total_courses,
+            report.overall_accuracy()
+        );
         s += "Field-by-Field Accuracy:\n";
-        s += &format!("{:<20} {:<12} {:<15} {}\n{}\n", "Field", "Accuracy", "Completeness", "Errors", "-".repeat(60));
+        s += &format!(
+            "{:<20} {:<12} {:<15} {}\n{}\n",
+            "Field",
+            "Accuracy",
+            "Completeness",
+            "Errors",
+            "-".repeat(60)
+        );
         for (f, m) in &report.field_metrics {
-            s += &format!("{:<20} {:>6.2}%     {:>6.2}%        {}\n", f, m.accuracy(), m.completeness(), m.incorrect);
+            s += &format!(
+                "{:<20} {:>6.2}%     {:>6.2}%        {}\n",
+                f,
+                m.accuracy(),
+                m.completeness(),
+                m.incorrect
+            );
         }
         if !report.errors.is_empty() {
-            s += &format!("\n\nTop Errors (showing {}):\n", report.errors.len().min(10));
+            s += &format!(
+                "\n\nTop Errors (showing {}):\n",
+                report.errors.len().min(10)
+            );
             for (i, e) in report.errors.iter().take(10).enumerate() {
                 s += &format!(
                     "\n{}. {} - {}\n   Expected: {}\n   Actual:   {}\n",
@@ -216,7 +299,12 @@ impl GoldenDatasetValidator {
 }
 
 /// Write a random sample of scraped courses for manual verification.
-pub fn create_golden_sample(input: &str, output: &str, sample_size: usize, university: Option<&str>) -> Result<usize> {
+pub fn create_golden_sample(
+    input: &str,
+    output: &str,
+    sample_size: usize,
+    university: Option<&str>,
+) -> Result<usize> {
     let mut courses = load_courses(input)?;
     if let Some(u) = university {
         courses.retain(|c| c.get("university").and_then(Value::as_str) == Some(u));
@@ -232,7 +320,10 @@ pub fn create_golden_sample(input: &str, output: &str, sample_size: usize, unive
         }
         courses.truncate(sample_size);
     }
-    std::fs::write(output, crate::pyjson::dumps(&Value::Array(courses.clone()), false, Some(2)))?;
+    std::fs::write(
+        output,
+        crate::pyjson::dumps(&Value::Array(courses.clone()), false, Some(2)),
+    )?;
     println!("Created golden dataset sample: {} courses", courses.len());
     println!("Saved to: {output}");
     println!("\nManually verify and correct each course, then use this as golden dataset.");
@@ -256,18 +347,31 @@ pub struct PerformanceMetrics {
 pub fn memory_usage_mb() -> f64 {
     std::fs::read_to_string("/proc/self/status")
         .ok()
-        .and_then(|s| s.lines().find(|l| l.starts_with("VmRSS:")).and_then(|l| l.split_whitespace().nth(1).and_then(|n| n.parse::<f64>().ok())))
+        .and_then(|s| {
+            s.lines().find(|l| l.starts_with("VmRSS:")).and_then(|l| {
+                l.split_whitespace()
+                    .nth(1)
+                    .and_then(|n| n.parse::<f64>().ok())
+            })
+        })
         .map(|kb| kb / 1024.0)
         .unwrap_or(0.0)
 }
 
 impl PerformanceMetrics {
     pub fn duration_seconds(&self) -> f64 {
-        self.end.unwrap_or_else(Instant::now).duration_since(self.start).as_secs_f64()
+        self.end
+            .unwrap_or_else(Instant::now)
+            .duration_since(self.start)
+            .as_secs_f64()
     }
     pub fn courses_per_second(&self) -> f64 {
         let d = self.duration_seconds();
-        if d == 0.0 { 0.0 } else { self.courses_scraped as f64 / d }
+        if d == 0.0 {
+            0.0
+        } else {
+            self.courses_scraped as f64 / d
+        }
     }
     pub fn to_dict(&self) -> Value {
         json!({
@@ -287,8 +391,13 @@ impl PerformanceMonitor {
     pub fn start_monitoring(&mut self, university: &str) {
         self.metrics.retain(|m| m.university != university);
         self.metrics.push(PerformanceMetrics {
-            university: university.into(), start: Instant::now(), end: None,
-            courses_scraped: 0, pages_fetched: 0, errors: 0, memory_peak_mb: 0.0,
+            university: university.into(),
+            start: Instant::now(),
+            end: None,
+            courses_scraped: 0,
+            pages_fetched: 0,
+            errors: 0,
+            memory_peak_mb: 0.0,
         });
     }
     pub fn update_metrics(&mut self, university: &str, courses: i64, pages: i64, errors: i64) {
@@ -308,15 +417,25 @@ impl PerformanceMonitor {
         self.metrics.iter().find(|m| m.university == university)
     }
     pub fn summary(&self, university: Option<&str>) -> String {
-        let selected: Vec<&PerformanceMetrics> = match university.and_then(|u| self.get_metrics(u)) {
+        let selected: Vec<&PerformanceMetrics> = match university.and_then(|u| self.get_metrics(u))
+        {
             Some(m) => vec![m],
             None => self.metrics.iter().collect(),
         };
-        let mut s = format!("\n{}\nPerformance Summary\n{}\n", "=".repeat(70), "=".repeat(70));
+        let mut s = format!(
+            "\n{}\nPerformance Summary\n{}\n",
+            "=".repeat(70),
+            "=".repeat(70)
+        );
         for m in selected {
             s += &format!(
                 "\n{}:\n  Duration: {:.2}s\n  Courses: {}\n  Pages: {}\n  Rate: {:.2} courses/sec\n  Memory Peak: {:.2} MB\n",
-                m.university, m.duration_seconds(), m.courses_scraped, m.pages_fetched, m.courses_per_second(), m.memory_peak_mb
+                m.university,
+                m.duration_seconds(),
+                m.courses_scraped,
+                m.pages_fetched,
+                m.courses_per_second(),
+                m.memory_peak_mb
             );
             if m.errors > 0 {
                 s += &format!("  Errors: {}\n", m.errors);
@@ -352,12 +471,33 @@ mod tests {
 
     #[test]
     fn metrics_and_report() {
-        let m = ValidationMetrics { total: 100, correct: 95, incorrect: 3, missing: 2 };
+        let m = ValidationMetrics {
+            total: 100,
+            correct: 95,
+            incorrect: 3,
+            missing: 2,
+        };
         assert_eq!(m.accuracy(), 95.0);
         assert_eq!(m.completeness(), 98.0);
         let mut r = ValidationReport::new("TestU", 50);
-        r.add_field_metric("course_id", ValidationMetrics { total: 50, correct: 50, incorrect: 0, missing: 0 });
-        r.add_field_metric("title", ValidationMetrics { total: 50, correct: 48, incorrect: 2, missing: 0 });
+        r.add_field_metric(
+            "course_id",
+            ValidationMetrics {
+                total: 50,
+                correct: 50,
+                incorrect: 0,
+                missing: 0,
+            },
+        );
+        r.add_field_metric(
+            "title",
+            ValidationMetrics {
+                total: 50,
+                correct: 48,
+                incorrect: 2,
+                missing: 0,
+            },
+        );
         assert_eq!(r.overall_accuracy(), 98.0);
         let d = r.to_dict();
         assert_eq!(d["university"], "TestU");
@@ -369,7 +509,11 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let g = dir.path().join("g.json");
         let s = dir.path().join("s.jsonl");
-        std::fs::write(&g, r#"[{"university":"U","course_id":"CS 101","title":"Intro","credits":3}]"#).unwrap();
+        std::fs::write(
+            &g,
+            r#"[{"university":"U","course_id":"CS 101","title":"Intro","credits":3}]"#,
+        )
+        .unwrap();
         std::fs::write(&s, "{\"university\":\"U\",\"course_id\":\"CS 101\",\"title\":\"intro \",\"credits\":3.0}\n").unwrap();
         let v = GoldenDatasetValidator::new(g.to_str().unwrap()).unwrap();
         let r = v.validate_dataset(s.to_str().unwrap(), None).unwrap();

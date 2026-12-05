@@ -30,22 +30,38 @@ struct SearchParams {
 }
 
 pub fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&#x27;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#x27;")
 }
 
 fn json_response(v: &Value) -> Response {
-    ([(header::CONTENT_TYPE, "application/json")], serde_json::to_string(v).unwrap()).into_response()
+    (
+        [(header::CONTENT_TYPE, "application/json")],
+        serde_json::to_string(v).unwrap(),
+    )
+        .into_response()
 }
 
 fn error(status: StatusCode, msg: impl ToString) -> Response {
-    (status, [(header::CONTENT_TYPE, "application/json")], json!({"detail": msg.to_string()}).to_string()).into_response()
+    (
+        status,
+        [(header::CONTENT_TYPE, "application/json")],
+        json!({"detail": msg.to_string()}).to_string(),
+    )
+        .into_response()
 }
 
 fn parse_limit(p: &SearchParams) -> Result<i64, Response> {
     match p.limit.as_deref() {
         None => Ok(25),
         Some(s) => s.trim().parse::<i64>().map_err(|_| {
-            error(StatusCode::UNPROCESSABLE_ENTITY, "Input should be a valid integer, unable to parse string as an integer")
+            error(
+                StatusCode::UNPROCESSABLE_ENTITY,
+                "Input should be a valid integer, unable to parse string as an integer",
+            )
         }),
     }
 }
@@ -57,9 +73,16 @@ async fn home(State(st): State<AppState>) -> Response {
     };
     let unis: BTreeMap<String, i64> = stats["by_university"]
         .as_object()
-        .map(|m| m.iter().map(|(k, v)| (k.clone(), v.as_i64().unwrap_or(0))).collect())
+        .map(|m| {
+            m.iter()
+                .map(|(k, v)| (k.clone(), v.as_i64().unwrap_or(0)))
+                .collect()
+        })
         .unwrap_or_default();
-    let rows: String = unis.iter().map(|(u, n)| format!("<tr><td>{}</td><td>{n}</td></tr>", esc(u))).collect();
+    let rows: String = unis
+        .iter()
+        .map(|(u, n)| format!("<tr><td>{}</td><td>{n}</td></tr>", esc(u)))
+        .collect();
     Html(format!(
         r#"<!doctype html>
 <html><head><title>Course Crusader</title>
@@ -86,16 +109,29 @@ async fn search_page(State(st): State<AppState>, Query(p): Query<SearchParams>) 
         Err(r) => return r,
     };
     let q = p.q.clone().unwrap_or_default();
-    let result = match CourseDatabase::open(&*st.db_path).and_then(|db| db.search_courses(&q, p.university.as_deref(), limit, 0)) {
+    let result = match CourseDatabase::open(&*st.db_path)
+        .and_then(|db| db.search_courses(&q, p.university.as_deref(), limit, 0))
+    {
         Ok(r) => r,
         Err(e) => return error(StatusCode::INTERNAL_SERVER_ERROR, e),
     };
     let items: String = result
         .rows
         .iter()
-        .map(|r| format!("<li><b>{} {}</b> — {}</li>", esc(&jstr(r, "university")), esc(&jstr(r, "course_id")), esc(&jstr(r, "title"))))
+        .map(|r| {
+            format!(
+                "<li><b>{} {}</b> — {}</li>",
+                esc(&jstr(r, "university")),
+                esc(&jstr(r, "course_id")),
+                esc(&jstr(r, "title"))
+            )
+        })
         .collect();
-    let items = if items.is_empty() { "<li>none</li>".to_string() } else { items };
+    let items = if items.is_empty() {
+        "<li>none</li>".to_string()
+    } else {
+        items
+    };
     Html(format!(
         r#"<!doctype html>
 <html><head><title>Search</title></head><body style="font-family:system-ui;margin:2rem">
@@ -124,7 +160,9 @@ async fn api_search(State(st): State<AppState>, Query(p): Query<SearchParams>) -
         Err(r) => return r,
     };
     let q = p.q.clone().unwrap_or_default();
-    match CourseDatabase::open(&*st.db_path).and_then(|db| db.search_courses(&q, p.university.as_deref(), limit, 0)) {
+    match CourseDatabase::open(&*st.db_path)
+        .and_then(|db| db.search_courses(&q, p.university.as_deref(), limit, 0))
+    {
         Ok(r) => json_response(&r.to_value()),
         Err(e) => error(StatusCode::INTERNAL_SERVER_ERROR, e),
     }
@@ -136,12 +174,16 @@ pub fn create_app(db_path: &str) -> Router {
         .route("/search", get(search_page))
         .route("/api/stats", get(api_stats))
         .route("/api/search", get(api_search))
-        .with_state(AppState { db_path: Arc::new(db_path.to_string()) })
+        .with_state(AppState {
+            db_path: Arc::new(db_path.to_string()),
+        })
 }
 
 /// Serve the explorer until Ctrl-C.
 pub fn serve(db_path: &str, host: &str, port: u16) -> anyhow::Result<()> {
-    let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()?;
     rt.block_on(async {
         let listener = tokio::net::TcpListener::bind((host, port)).await?;
         axum::serve(listener, create_app(db_path))

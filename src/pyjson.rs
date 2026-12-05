@@ -106,7 +106,11 @@ pub fn py_repr(v: &Value) -> String {
         Value::Bool(b) => if *b { "True" } else { "False" }.into(),
         Value::Number(n) => n.to_string(),
         Value::String(s) => {
-            let q = if s.contains('\'') && !s.contains('"') { '"' } else { '\'' };
+            let q = if s.contains('\'') && !s.contains('"') {
+                '"'
+            } else {
+                '\''
+            };
             let mut o = String::new();
             o.push(q);
             for c in s.chars() {
@@ -143,15 +147,27 @@ mod tests {
 
     #[test]
     fn default_separators() {
-        assert_eq!(dumps(&json!({"a": [1, 2], "b": "x"}), false, None), r#"{"a": [1, 2], "b": "x"}"#);
+        assert_eq!(
+            dumps(&json!({"a": [1, 2], "b": "x"}), false, None),
+            r#"{"a": [1, 2], "b": "x"}"#
+        );
     }
     #[test]
     fn ascii_escape_and_indent() {
-        assert_eq!(dumps(&json!("\u{e9}\u{1F600}"), true, None), "\"\\u00e9\\ud83d\\ude00\"");
-        assert_eq!(dumps(&json!({"a": [1], "b": {}}), true, Some(2)), "{\n  \"a\": [\n    1\n  ],\n  \"b\": {}\n}");
+        assert_eq!(
+            dumps(&json!("\u{e9}\u{1F600}"), true, None),
+            "\"\\u00e9\\ud83d\\ude00\""
+        );
+        assert_eq!(
+            dumps(&json!({"a": [1], "b": {}}), true, Some(2)),
+            "{\n  \"a\": [\n    1\n  ],\n  \"b\": {}\n}"
+        );
     }
     #[test]
     fn repr() {
-        assert_eq!(py_repr(&json!({"and": ["A", {"or": ["B"]}]})), "{'and': ['A', {'or': ['B']}]}");
+        assert_eq!(
+            py_repr(&json!({"and": ["A", {"or": ["B"]}]})),
+            "{'and': ['A', {'or': ['B']}]}"
+        );
     }
 }

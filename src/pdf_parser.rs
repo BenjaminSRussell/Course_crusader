@@ -18,7 +18,10 @@ static FIRST_LINE: LazyLock<Regex> = LazyLock::new(|| {
 static FIRST_LINE2: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\A(?:([A-Z]{2,6})\s+(\d{3,4}[A-Z]?)\.\s+(.+))").unwrap());
 static PREREQ: LazyLock<Regex> = LazyLock::new(|| {
-    RegexBuilder::new(r"(?:prerequisite|prereq)[s]?\s*:\s*([^.]+)").case_insensitive(true).build().unwrap()
+    RegexBuilder::new(r"(?:prerequisite|prereq)[s]?\s*:\s*([^.]+)")
+        .case_insensitive(true)
+        .build()
+        .unwrap()
 });
 
 pub const DEFAULT_COURSE_PATTERN: &str = r"([A-Z]{2,6})\s+(\d{3,4}[A-Z]?)\.\s+";
@@ -52,7 +55,8 @@ impl PdfCatalogParser {
     }
 
     pub fn parse_pdf_bytes(&self, bytes: &[u8]) -> Result<String> {
-        let doc = lopdf::Document::load_mem(bytes).map_err(|e| anyhow::anyhow!("invalid PDF: {e}"))?;
+        let doc =
+            lopdf::Document::load_mem(bytes).map_err(|e| anyhow::anyhow!("invalid PDF: {e}"))?;
         let mut parts = Vec::new();
         for (page_no, _) in doc.get_pages() {
             match doc.extract_text(&[page_no]) {
@@ -69,7 +73,11 @@ impl PdfCatalogParser {
     }
 
     /// Split catalog text at every course heading (`CSE 2100. `).
-    pub fn split_into_courses(&self, text: &str, course_pattern: Option<&str>) -> Result<Vec<String>> {
+    pub fn split_into_courses(
+        &self,
+        text: &str,
+        course_pattern: Option<&str>,
+    ) -> Result<Vec<String>> {
         let re = FRegex::new(course_pattern.unwrap_or(DEFAULT_COURSE_PATTERN))?;
         let mut starts = Vec::new();
         for m in re.find_iter(text) {
@@ -78,7 +86,11 @@ impl PdfCatalogParser {
         Ok(starts
             .iter()
             .enumerate()
-            .map(|(i, s)| text[*s..starts.get(i + 1).copied().unwrap_or(text.len())].trim().to_string())
+            .map(|(i, s)| {
+                text[*s..starts.get(i + 1).copied().unwrap_or(text.len())]
+                    .trim()
+                    .to_string()
+            })
             .collect())
     }
 
@@ -94,14 +106,23 @@ impl PdfCatalogParser {
         let number = caps[2].to_string();
         let title = caps[3].trim().trim_end_matches('.').to_string();
         let course_id = format!("{dept} {number}");
-        let mut credits: Option<Value> =
-            if has_credit_group { caps.get(4).map(|m| Value::String(m.as_str().to_string())) } else { None };
-        let full_desc = if lines.len() > 1 { lines[1..].join(" ") } else { String::new() };
+        let mut credits: Option<Value> = if has_credit_group {
+            caps.get(4).map(|m| Value::String(m.as_str().to_string()))
+        } else {
+            None
+        };
+        let full_desc = if lines.len() > 1 {
+            lines[1..].join(" ")
+        } else {
+            String::new()
+        };
         if credits.is_none() {
             credits = extract_credits(&full_desc);
         }
         let search_blob = format!("{first_line} {full_desc}");
-        let prereq = PREREQ.captures(&search_blob).map(|c| c[1].trim().to_string());
+        let prereq = PREREQ
+            .captures(&search_blob)
+            .map(|c| c[1].trim().to_string());
         if credits.is_none() {
             credits = extract_credits(&search_blob);
         }
@@ -121,7 +142,13 @@ impl PdfCatalogParser {
         }
         Some(ExtractedCourse {
             course_id,
-            title: title.split("Credits").next().unwrap_or("").trim().trim_end_matches('.').to_string(),
+            title: title
+                .split("Credits")
+                .next()
+                .unwrap_or("")
+                .trim()
+                .trim_end_matches('.')
+                .to_string(),
             description: desc,
             credits,
             prerequisites_text: prereq,
@@ -138,7 +165,11 @@ pub struct PdfCourseScraper {
 
 impl PdfCourseScraper {
     pub fn new(university: &str, department: &str) -> Self {
-        PdfCourseScraper { university: university.into(), department: department.into(), parser: PdfCatalogParser }
+        PdfCourseScraper {
+            university: university.into(),
+            department: department.into(),
+            parser: PdfCatalogParser,
+        }
     }
 
     /// Course dicts extracted from the PDF at `pdf_url`.
@@ -184,6 +215,10 @@ mod tests {
 
     #[test]
     fn invalid_pdf_errors() {
-        assert!(PdfCatalogParser::new().parse_pdf_bytes(b"not a pdf at all!!!").is_err());
+        assert!(
+            PdfCatalogParser::new()
+                .parse_pdf_bytes(b"not a pdf at all!!!")
+                .is_err()
+        );
     }
 }

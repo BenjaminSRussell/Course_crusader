@@ -11,14 +11,17 @@ static ID_SPLIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([A-Z]+)(\d)").
 static WS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
 static FIRST_NUM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\d+").unwrap());
 // Python's `$` also matches before a single trailing newline.
-static VALID_ID: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Z]{2,6}\s*\d{3,4}[A-Z]?\n?\z").unwrap());
+static VALID_ID: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^[A-Z]{2,6}\s*\d{3,4}[A-Z]?\n?\z").unwrap());
 static VALID_CREDITS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d+(-\d+)?\n?\z").unwrap());
 
 pub const VALID_LEVELS: [&str; 4] = ["Undergraduate", "Graduate", "Professional", "Unknown"];
 
 /// ISO-8601 UTC timestamp like Python's `datetime.utcnow().isoformat()` (no suffix).
 pub fn utcnow_iso() -> String {
-    chrono::Utc::now().format("%Y-%m-%dT%H:%M:%S%.6f").to_string()
+    chrono::Utc::now()
+        .format("%Y-%m-%dT%H:%M:%S%.6f")
+        .to_string()
 }
 
 /// Same with the trailing `Z` that `Course.last_updated` carries.
@@ -183,7 +186,10 @@ impl Course {
                 }
             }
             Value::Number(_) | Value::Bool(_) => {}
-            other => errors.push(format!("Credits must be number or string: {}", py_repr(other))),
+            other => errors.push(format!(
+                "Credits must be number or string: {}",
+                py_repr(other)
+            )),
         }
         (errors.is_empty(), errors)
     }
@@ -206,7 +212,11 @@ pub fn credits_to_py_str(v: &Value) -> String {
         Value::String(s) => s.clone(),
         Value::Number(n) => match n.as_f64() {
             Some(f) if n.is_f64() => {
-                if f.fract() == 0.0 && f.abs() < 1e16 { format!("{f:.1}") } else { format!("{f}") }
+                if f.fract() == 0.0 && f.abs() < 1e16 {
+                    format!("{f:.1}")
+                } else {
+                    format!("{f}")
+                }
             }
             _ => n.to_string(),
         },
@@ -229,14 +239,19 @@ pub struct CatalogMetadata {
 impl CatalogMetadata {
     pub fn success_rate(&self) -> f64 {
         let total = self.successful_parses + self.failed_parses;
-        if total == 0 { 0.0 } else { self.successful_parses as f64 / total as f64 * 100.0 }
+        if total == 0 {
+            0.0
+        } else {
+            self.successful_parses as f64 / total as f64 * 100.0
+        }
     }
 
     pub fn to_dict(&self) -> Value {
         let mut v = serde_json::to_value(self).expect("metadata serialises");
-        v.as_object_mut()
-            .unwrap()
-            .insert("success_rate".into(), serde_json::json!(self.success_rate()));
+        v.as_object_mut().unwrap().insert(
+            "success_rate".into(),
+            serde_json::json!(self.success_rate()),
+        );
         v
     }
 }
@@ -247,7 +262,15 @@ mod tests {
     use serde_json::json;
 
     fn c(id: &str) -> Course {
-        Course::new("UConn", id, "Data Structures", "Intro", json!(3), "Undergraduate", "CSE")
+        Course::new(
+            "UConn",
+            id,
+            "Data Structures",
+            "Intro",
+            json!(3),
+            "Undergraduate",
+            "CSE",
+        )
     }
 
     #[test]
@@ -265,9 +288,15 @@ mod tests {
     #[test]
     fn infer_level() {
         for (id, lvl) in [
-            ("CSE 1010", "Undergraduate"), ("CSE 2100", "Undergraduate"), ("CSE 4999", "Undergraduate"),
-            ("CSE 5100", "Graduate"), ("CSE 6000", "Graduate"), ("ABC", "Unknown"), ("", "Unknown"),
-            ("MATH 101", "Undergraduate"), ("CSE 9999", "Graduate"),
+            ("CSE 1010", "Undergraduate"),
+            ("CSE 2100", "Undergraduate"),
+            ("CSE 4999", "Undergraduate"),
+            ("CSE 5100", "Graduate"),
+            ("CSE 6000", "Graduate"),
+            ("ABC", "Unknown"),
+            ("", "Unknown"),
+            ("MATH 101", "Undergraduate"),
+            ("CSE 9999", "Graduate"),
         ] {
             assert_eq!(Course::infer_level(id), lvl, "{id}");
         }
@@ -304,11 +333,20 @@ mod tests {
     #[test]
     fn metadata() {
         let m = CatalogMetadata {
-            university: "UConn".into(), scrape_date: "x".into(), total_courses: 1000,
-            successful_parses: 900, failed_parses: 100, catalog_url: "u".into(), scraper_version: "0.1.0".into(),
+            university: "UConn".into(),
+            scrape_date: "x".into(),
+            total_courses: 1000,
+            successful_parses: 900,
+            failed_parses: 100,
+            catalog_url: "u".into(),
+            scraper_version: "0.1.0".into(),
         };
         assert_eq!(m.success_rate(), 90.0);
-        let z = CatalogMetadata { successful_parses: 0, failed_parses: 0, ..m };
+        let z = CatalogMetadata {
+            successful_parses: 0,
+            failed_parses: 0,
+            ..m
+        };
         assert_eq!(z.success_rate(), 0.0);
     }
 

@@ -6,19 +6,43 @@ use serde_json::{Map, Value, json};
 use std::sync::LazyLock;
 
 static COURSE_RE: LazyLock<Regex> = LazyLock::new(|| {
-    RegexBuilder::new(r"\b([A-Z]{2,6})[\s-]*(\d{3,4}[A-Z]?)\b").case_insensitive(true).build().unwrap()
+    RegexBuilder::new(r"\b([A-Z]{2,6})[\s-]*(\d{3,4}[A-Z]?)\b")
+        .case_insensitive(true)
+        .build()
+        .unwrap()
 });
 static PAREN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\(([^)]+)\)").unwrap());
 static COREQ: LazyLock<Regex> = LazyLock::new(|| {
-    RegexBuilder::new(r"corequisite[s]?\s*:?\s*(.+?)(?:[.;]|\n?\z)").case_insensitive(true).build().unwrap()
+    RegexBuilder::new(r"corequisite[s]?\s*:?\s*(.+?)(?:[.;]|\n?\z)")
+        .case_insensitive(true)
+        .build()
+        .unwrap()
 });
 
 pub const NON_COURSE_KEYWORDS: [&str; 23] = [
-    "permission of instructor", "instructor consent", "department consent", "instructor permission",
-    "junior standing", "senior standing", "sophomore standing", "freshman standing", "graduate standing",
-    "admission to", "minimum grade", "grade of", "gpa", "open only to", "restricted to", "majors only",
-    "concurrent enrollment", "consent required", "departmental approval", "by invitation",
-    "audition required", "portfolio review", "prerequisite waiver",
+    "permission of instructor",
+    "instructor consent",
+    "department consent",
+    "instructor permission",
+    "junior standing",
+    "senior standing",
+    "sophomore standing",
+    "freshman standing",
+    "graduate standing",
+    "admission to",
+    "minimum grade",
+    "grade of",
+    "gpa",
+    "open only to",
+    "restricted to",
+    "majors only",
+    "concurrent enrollment",
+    "consent required",
+    "departmental approval",
+    "by invitation",
+    "audition required",
+    "portfolio review",
+    "prerequisite waiver",
 ];
 
 fn op(key: &str, items: Vec<Value>) -> Value {
@@ -48,7 +72,11 @@ impl PrerequisiteParser {
         let non_course = self.extract_non_course_requirements(&text);
         let courses = self.extract_courses(&text);
         if courses.is_empty() {
-            return if non_course.is_empty() { (None, true) } else { (None, false) };
+            return if non_course.is_empty() {
+                (None, true)
+            } else {
+                (None, false)
+            };
         }
         let structure = self.determine_structure(&text, &courses);
         let ok = structure.is_some();
@@ -65,7 +93,11 @@ impl PrerequisiteParser {
 
     pub fn extract_non_course_requirements(&self, text: &str) -> Vec<String> {
         let lower = text.to_lowercase();
-        NON_COURSE_KEYWORDS.iter().filter(|k| lower.contains(**k)).map(|k| k.to_string()).collect()
+        NON_COURSE_KEYWORDS
+            .iter()
+            .filter(|k| lower.contains(**k))
+            .map(|k| k.to_string())
+            .collect()
     }
 
     fn determine_structure(&self, text: &str, courses: &[String]) -> Option<Value> {
@@ -131,7 +163,11 @@ impl PrerequisiteParser {
         }
         let c = COREQ.captures(text)?;
         let courses = self.extract_courses(&c[1]);
-        if courses.is_empty() { None } else { Some(courses) }
+        if courses.is_empty() {
+            None
+        } else {
+            Some(courses)
+        }
     }
 }
 
@@ -146,16 +182,28 @@ mod tests {
 
     #[test]
     fn simple_and_or_single() {
-        assert_eq!(p().parse("CSE 1010 and CSE 1729"), (Some(json!({"and": ["CSE 1010", "CSE 1729"]})), true));
-        assert_eq!(p().parse("MATH 1131Q or MATH 1151Q"), (Some(json!({"or": ["MATH 1131Q", "MATH 1151Q"]})), true));
-        assert_eq!(p().parse("CSE 1010"), (Some(json!({"and": ["CSE 1010"]})), true));
+        assert_eq!(
+            p().parse("CSE 1010 and CSE 1729"),
+            (Some(json!({"and": ["CSE 1010", "CSE 1729"]})), true)
+        );
+        assert_eq!(
+            p().parse("MATH 1131Q or MATH 1151Q"),
+            (Some(json!({"or": ["MATH 1131Q", "MATH 1151Q"]})), true)
+        );
+        assert_eq!(
+            p().parse("CSE 1010"),
+            (Some(json!({"and": ["CSE 1010"]})), true)
+        );
     }
 
     #[test]
     fn nested() {
         let (r, ok) = p().parse("CSE 2100 and (MATH 2210Q or MATH 2410Q)");
         assert!(ok);
-        assert_eq!(r.unwrap(), json!({"and": ["CSE 2100", {"or": ["MATH 2210Q", "MATH 2410Q"]}]}));
+        assert_eq!(
+            r.unwrap(),
+            json!({"and": ["CSE 2100", {"or": ["MATH 2210Q", "MATH 2410Q"]}]})
+        );
     }
 
     #[test]
@@ -163,7 +211,10 @@ mod tests {
         assert_eq!(p().parse(""), (None, true));
         let (r, ok) = p().parse("Permission of instructor required");
         assert!(!ok || r.is_none());
-        assert_eq!(p().parse("Permission of instructor required"), (None, false));
+        assert_eq!(
+            p().parse("Permission of instructor required"),
+            (None, false)
+        );
     }
 
     #[test]
@@ -178,14 +229,25 @@ mod tests {
 
     #[test]
     fn corequisites() {
-        assert!(p().extract_corequisites("Corequisite: CSE 1010").unwrap().contains(&"CSE 1010".to_string()));
-        let r = p().extract_corequisites("Corequisites: CSE 1010 and CSE 1729").unwrap();
+        assert!(
+            p().extract_corequisites("Corequisite: CSE 1010")
+                .unwrap()
+                .contains(&"CSE 1010".to_string())
+        );
+        let r = p()
+            .extract_corequisites("Corequisites: CSE 1010 and CSE 1729")
+            .unwrap();
         assert!(r.contains(&"CSE 1010".to_string()) && r.contains(&"CSE 1729".to_string()));
     }
 
     #[test]
     fn non_course_requirements() {
-        for t in ["Junior standing required", "Permission of instructor", "Minimum GPA of 3.0", "Open only to majors"] {
+        for t in [
+            "Junior standing required",
+            "Permission of instructor",
+            "Minimum GPA of 3.0",
+            "Open only to majors",
+        ] {
             assert!(!p().extract_non_course_requirements(t).is_empty(), "{t}");
         }
     }
@@ -194,6 +256,9 @@ mod tests {
     fn complex_does_not_crash() {
         let (r, ok) = p().parse("CSE 1010 and CSE 1729 or MATH 2210Q and junior standing");
         assert!(r.is_some() || !ok);
-        assert_eq!(p().parse("CSE 1010 and CSE 1729 or MATH 2210Q"), (None, false));
+        assert_eq!(
+            p().parse("CSE 1010 and CSE 1729 or MATH 2210Q"),
+            (None, false)
+        );
     }
 }
