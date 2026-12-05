@@ -636,3 +636,118 @@ fn parity_robots_vs_scrapy() {
         )
     );
 }
+
+#[test]
+fn parity_html_parsing_vs_lxml() {
+    // Every saved fixture page, plus malformed-HTML pages, is parsed by html5ever (Rust) and by
+    // lxml (Python/parsel, the golden); the extracted text nodes, attributes and match counts of a
+    // battery of selectors must be identical.
+    use coursecrusader::parsers_html::Sel;
+    use scraper::Html;
+    let g: Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("parity/golden/html.json")).unwrap(),
+    )
+    .unwrap();
+    let attrs = [
+        ("a", "href"),
+        ("*", "class"),
+        ("*", "id"),
+        ("input", "value"),
+        ("base", "href"),
+        ("option", "selected"),
+    ];
+    // Pages where html5ever (HTML5 spec tree builder) and libxml2 (lxml) build different trees for
+    // malformed/fragment input: whitespace between <html>/<head>/<body>, misnested formatting
+    // elements, text outside <body>, <noscript>, `&amp` without `;`, textarea's leading newline,
+    // bare boolean attributes. Pinned so the list cannot silently grow or go stale.
+    const KNOWN_DIVERGENT: [&str; 7] = [
+        "html/entities.html",
+        "html/forms_links.html",
+        "html/fragment.html",
+        "html/misnested.html",
+        "html/nested.html",
+        "html/scripts.html",
+        "html/whitespace.html",
+    ];
+    let mut mismatches: Vec<String> = vec![];
+    let mut diverging_pages = std::collections::BTreeSet::new();
+    let mut compared = 0;
+    for (page, want) in g.as_object().unwrap() {
+        let html = std::fs::read_to_string(root().join("parity/fixtures").join(page)).unwrap();
+        let doc = Html::parse_document(&html);
+        let root_sel = Sel::root(&doc);
+        for (key, expected) in want.as_object().unwrap() {
+            let got: Option<Value> = if let Some(q) = key.strip_suffix("::text") {
+                Some(json!(root_sel.css(q).text_all()))
+            } else if let Some(q) = key.strip_suffix("|count") {
+                Some(json!(root_sel.css(q).len()))
+            } else if key == "body_text_nodes" {
+                Some(json!(root_sel.css("body").all_text()))
+            } else if key == "first_title" {
+                Some(json!(root_sel.first_text("title")))
+            } else if key == "all_text_re" {
+                let texts = root_sel.css("body").all_text();
+                let res = [r"\d+", r"[A-Z]{2,5}\s+\d{3,4}[A-Z]?"];
+                Some(json!(
+                    res.iter()
+                        .map(|r| {
+                            let re = regex::Regex::new(r).unwrap();
+                            texts
+                                .iter()
+                                .flat_map(|t| coursecrusader::parsers_html::regex_findall(&re, t))
+                                .collect::<Vec<_>>()
+                        })
+                        .collect::<Vec<_>>()
+                ))
+            } else if let Some((q, a)) = attrs
+                .iter()
+                .find(|(q, a)| *key == format!("{q}::attr({a})"))
+            {
+                Some(json!(root_sel.css(q).attr_all(a)))
+            } else {
+                None
+            };
+            let got = got.unwrap_or_else(|| panic!("unhandled key {key}"));
+            // html5ever always synthesises <html><head><body>; libxml2 only creates what is present.
+            if key == "*|count" || key == "body|count" || key == "html|count" {
+                continue;
+            }
+            compared += 1;
+            if &got != expected {
+                if KNOWN_DIVERGENT.contains(&page.as_str()) {
+                    diverging_pages.insert(page.clone());
+                    continue;
+                }
+                mismatches.push(format!(
+                    "{page} [{key}]
+  html5ever: {got}
+  lxml:      {expected}"
+                ));
+            }
+        }
+    }
+    assert!(compared > 2000, "corpus too small: {compared}");
+    assert_eq!(
+        diverging_pages
+            .iter()
+            .map(String::as_str)
+            .collect::<Vec<_>>(),
+        KNOWN_DIVERGENT.to_vec(),
+        "known-divergent list is stale"
+    );
+    assert!(
+        mismatches.is_empty(),
+        "{} of {compared} extractions differ:
+{}",
+        mismatches.len(),
+        mismatches
+            .iter()
+            .take(40)
+            .cloned()
+            .collect::<Vec<_>>()
+            .join(
+                "
+"
+            )
+    );
+}

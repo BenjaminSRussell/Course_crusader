@@ -15,6 +15,19 @@ pub struct Sel<'a> {
     els: Vec<ElementRef<'a>>,
 }
 
+/// Deduplicate and sort elements into document order (XPath node-set semantics).
+fn document_order(els: Vec<ElementRef<'_>>) -> Vec<ElementRef<'_>> {
+    let Some(first) = els.first() else { return els };
+    let wanted: std::collections::HashSet<_> = els.iter().map(|e| e.id()).collect();
+    first
+        .tree()
+        .root()
+        .descendants()
+        .filter(|n| wanted.contains(&n.id()))
+        .filter_map(ElementRef::wrap)
+        .collect()
+}
+
 fn selector(q: &str) -> Selector {
     Selector::parse(q).unwrap_or_else(|e| panic!("invalid selector {q:?}: {e}"))
 }
@@ -49,6 +62,9 @@ impl<'a> Sel<'a> {
             }
             out.extend(el.select(&sel));
         }
+        if self.els.len() > 1 {
+            out = document_order(out);
+        }
         Sel { els: out }
     }
 
@@ -60,6 +76,19 @@ impl<'a> Sel<'a> {
     /// `X::text` then `.getall()`: direct text nodes of each matched element, in order.
     pub fn text_all(&self) -> Vec<String> {
         let mut out = Vec::new();
+        if self.els.len() > 1 {
+            // XPath yields a node-set in document order (nested matches interleave)
+            let ids: std::collections::HashSet<_> = self.els.iter().map(|e| e.id()).collect();
+            let root = self.els[0].tree().root();
+            for n in root.descendants() {
+                if let (Node::Text(t), Some(parent)) = (n.value(), n.parent()) {
+                    if ids.contains(&parent.id()) {
+                        out.push(t.to_string());
+                    }
+                }
+            }
+            return out;
+        }
         for el in &self.els {
             for n in el.children() {
                 if let Node::Text(t) = n.value() {
