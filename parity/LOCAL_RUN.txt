@@ -137,7 +137,7 @@ Rebuilt edges: 5 (cycles=0)
 
 (two-column catalog PDF: right-hand column must come after the left one)
 > coursecrusader ingest-pdf -u "Demo University" -f <repo>/parity/fixtures/pdf/two_column.pdf -d pdf.db -o pdf.jsonl
-Extracted 7 courses from C:\Users\Ben\Github\_wt\Course_crusader-rust\parity\fixtures\pdf\two_column.pdf
+Extracted 7 courses from <repo>\parity\fixtures\pdf\two_column.pdf
 Upserted into pdf.db
 Wrote pdf.jsonl
   CSE 2100: Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite:
