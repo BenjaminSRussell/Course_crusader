@@ -1,0 +1,179 @@
+Local run on Windows-10-10.0.26300-SP0 (AMD64), 2026-12-04
+Working dir: a fresh temp directory; web pages come from saved fixtures, never a live site.
+
+> coursecrusader --version
+coursecrusader, version 0.1.0
+[exit 0]
+
+> coursecrusader list
+Available University Scrapers:
+
+  key             status  university
+  --------------- ------  --------------------
+  asu             STUB    Arizona State University
+  berkeley        READY   University of California, Berkeley
+  boston_u        STUB    Boston University
+  brown           STUB    Brown University
+  caltech         STUB    California Institute of Technology
+  carnegie_mellon STUB    Carnegie Mellon University
+  case_western    READY   Case Western Reserve University
+  colorado        READY   University of Colorado Boulder
+  columbia        READY   Columbia University
+  cornell         READY   Cornell University
+  dartmouth       STUB    Dartmouth College
+  duke            STUB    Duke University
+  florida         READY   University of Florida
+  georgia_tech    STUB    Georgia Institute of Technology
+  harvard         READY   Harvard University
+  indiana         STUB    Indiana University Bloomington
+  maryland        STUB    University of Maryland College Park
+  minnesota       STUB    University of Minnesota Twin Cities
+  mit             READY   Massachusetts Institute of Technology
+  northwestern    STUB    Northwestern University
+  notre_dame      STUB    University of Notre Dame
+... (33 more lines)
+[exit 0]
+
+> coursecrusader scrape -s uconn -o out.jsonl -f jsonl -d c.db --fixtures <repo>/parity/fixtures/scrape/uconn
+🚀 Starting scrape for University of Connecticut
+📁 Output: out.jsonl (jsonl)
+🗄️  SQLite: c.db
+
+✅ Scraping complete! Output saved to: out.jsonl
+WARNING: Validation failed for CSE 2100: ["Missing required field: description"]
+WARNING: No course code or title found at https://catalog.uconn.edu/undergraduate/courses/cse/
+WARNING: Validation failed for CSE 3500: ["Invalid credits format: variable"]
+WARNING: Validation failed for CSE 5099: ["Missing required field: description"]
+INFO: Scraping Statistics for University of Connecticut: Courses Scraped: 7, Successfully Parsed: 7, Parse Failures: 0
+[exit 0]
+
+> coursecrusader db-stats -d c.db
+📊 Database Statistics:
+
+  Total courses: 6
+
+  By University:
+    University of Connecticut: 6
+
+  By Level:
+    Graduate: 1
+    Undergraduate: 5
+
+  Prerequisite Parse Rate: 125.0%
+[exit 0]
+
+> coursecrusader search algorithms -d c.db
+🔍 Found 1 matching courses (showing 1):
+
+1. University of Connecticut CSE 3500: Algorithms
+   Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.
+[exit 0]
+
+> coursecrusader export -d c.db -f json -o all.json
+Wrote JSON export to all.json
+[exit 0]
+
+> coursecrusader validate out.jsonl
+🔍 Validating: out.jsonl
+
+📊 Validation Results:
+  Total courses: 6
+  Valid courses: 3
+  Invalid courses: 3
+  Success rate: 50.0%
+
+⚠️  Validation Errors:
+
+  University of Connecticut CSE 2100:
+    - Missing required field: description
+
+  University of Connecticut CSE 3500:
+    - Invalid credits format: variable
+
+  University of Connecticut CSE 5099:
+    - Missing required field: description
+[exit 0]
+
+> coursecrusader graph -c "CSE 3500" -d c.db -u "University of Connecticut"
+Rebuilt edges: 5 (cycles=0)
+{
+  "course_id": "CSE 3500",
+  "edges": [
+    {
+      "from_course_id": "CSE 2100",
+      "to_course_id": "CSE 3500",
+      "edge_type": "prerequisite",
+      "university": "University of Connecticut"
+    },
+    {
+      "from_course_id": "MATH 1131Q",
+      "to_course_id": "MATH 2210Q",
+      "edge_type": "prerequisite",
+      "university": "University of Connecticut"
+    },
+    {
+      "from_course_id": "MATH 1151Q",
+      "to_course_id": "MATH 2210Q",
+      "edge_type": "prerequisite",
+      "university": "University of Connecticut"
+    },
+    {
+      "from_course_id": "MATH 2210Q",
+      "to_course_id": "CSE 3500",
+... (11 more lines)
+[exit 0]
+
+> coursecrusader import-db out.jsonl -d fresh.db
+📥 Importing out.jsonl into fresh.db...
+✅ Imported 6 courses into fresh.db
+[exit 0]
+
+> coursecrusader search algorithms -d fresh.db
+🔍 Found 1 matching courses (showing 1):
+
+1. University of Connecticut CSE 3500: Algorithms
+   Design of algorithms. Prerequisite: CSE 2100 and (MATH 2210Q or MATH 2410Q). Offered yearly.
+[exit 0]
+
+(two-column catalog PDF: right-hand column must come after the left one)
+> coursecrusader ingest-pdf -u "Demo University" -f <repo>/parity/fixtures/pdf/two_column.pdf -d pdf.db -o pdf.jsonl
+Extracted 7 courses from <repo>\parity\fixtures\pdf\two_column.pdf
+Upserted into pdf.db
+Wrote pdf.jsonl
+  CSE 2100: Data Structures. 3 credits. Arrays, lists, trees and graphs with analysis of algorithms. Prerequisite:
+  CSE 2200: Algorithms. 3 credits. Design and analysis of efficient algorithms. Prerequisite:
+  MATH 1131: Calculus I. 4 credits. Limits, derivatives and integrals of one variable
+  PHYS 1201: General Physics. 4 credits. Mechanics, heat and sound. Prerequisite:
+  CHEM 1127: General Chemistry. 3 credits. Atomic structure, bonding and the periodic table
+[exit 0]
+
+> coursecrusader search Physics -d pdf.db
+🔍 Found 1 matching courses (showing 1):
+
+1. Demo University PHYS 1201: General Physics. 4 credits. Mechanics, heat and sound. Prerequisite:
+   General Physics. 4 credits. Mechanics, heat and sound. Prerequisite:
+[exit 0]
+
+> automated_refresh --university uconn --force --test --fixtures <repo>/parity/fixtures/scrape/uconn
+2026-12-04 21:42:49 [INFO] ============================================================
+2026-12-04 21:42:49 [INFO] Starting automated course catalog refresh
+2026-12-04 21:42:49 [INFO] ============================================================
+2026-12-04 21:42:49 [INFO] Will attempt to refresh 1 universities
+2026-12-04 21:42:49 [INFO] Checking UConn...
+2026-12-04 21:42:49 [INFO] Refreshing UConn: First snapshot - needs scraping
+2026-12-04 21:42:49 [INFO] Scraped 6 courses from UConn
+2026-12-04 21:42:49 [INFO] Imported 6 courses to database
+2026-12-04 21:42:49 [INFO] ✅ Successfully refreshed UConn
+2026-12-04 21:42:49 [INFO] ============================================================
+2026-12-04 21:42:49 [INFO] Refresh Summary
+2026-12-04 21:42:49 [INFO] ============================================================
+2026-12-04 21:42:49 [INFO] Universities refreshed: 1/1
+2026-12-04 21:42:49 [INFO] Total courses: 6
+2026-12-04 21:42:49 [INFO] ✅ UConn: 6 courses - Success
+2026-12-04 21:42:49 [INFO] ============================================================
+WARNING: Validation failed for CSE 2100: ["Missing required field: description"]
+WARNING: No course code or title found at https://catalog.uconn.edu/undergraduate/courses/cse/
+WARNING: Validation failed for CSE 3500: ["Invalid credits format: variable"]
+WARNING: Validation failed for CSE 5099: ["Missing required field: description"]
+INFO: Scraping Statistics for University of Connecticut: Courses Scraped: 7, Successfully Parsed: 7, Parse Failures: 0
+[exit 0]

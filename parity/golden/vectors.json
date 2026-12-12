@@ -1,0 +1,1489 @@
+{
+ "texts": [
+  "",
+  " ",
+  "  Hello  &nbsp; world  ",
+  "a &amp; b &lt;c&gt;",
+  "sen-\ntence broken",
+  "line one\nline two",
+  "end.\nNext Sentence",
+  "x ,y ;z :w",
+  "tab\tseparated\r\nwindows",
+  " nbsp char",
+  "café — dash",
+  "multi\n\n\nblank",
+  "a-\n  b",
+  "trailing space .",
+  "3 credits",
+  "4 cr.",
+  "(3)",
+  "3.5 credits",
+  "1.5 cr",
+  "3-4 credits",
+  "variable credit",
+  "credits vary",
+  "no credits here",
+  "12 hours",
+  "3 CREDITS",
+  "Units: 3-0-9",
+  "0 credits",
+  "007 credits",
+  "5 Credit Hours",
+  "(1.5)",
+  "(abc)",
+  "varies by section",
+  "3 credit 4 credits",
+  "(3) 4 cr"
+ ],
+ "prereq": [
+  "",
+  "  ",
+  "CSE 1010",
+  "CSE 1010 and CSE 1729",
+  "MATH 1131Q or MATH 1151Q",
+  "CSE 2100 and (MATH 2210Q or MATH 2410Q)",
+  "(CSE 1010 or CSE 1020) and MATH 100",
+  "CSE 100 or (MATH 100 and PHYS 100)",
+  "(A 100) or (B 200)",
+  "(CSE 100 and CSE 200)",
+  "Permission of instructor required",
+  "Junior standing required",
+  "CSE 1010 and CSE 1729 or MATH 2210Q and junior standing",
+  "CSE 1010 and CSE 1729 or MATH 2210Q",
+  "CSE 1010, CSE 1729",
+  "cse 1010 AND math 2210q",
+  "CSE2100",
+  "CSE-2100 and MATH-1131Q",
+  "Prerequisite: CSE 1010; Minimum grade of C",
+  "CSE 1010 (with a B or better)",
+  "see advisor",
+  "ABCDEFG 1234",
+  "A 12",
+  "CSE 1010 and (MATH 1 or",
+  "(CSE 1010 and CSE 1729) or (MATH 2210Q and MATH 2410Q)",
+  "CSE 100\nand\nCSE 200",
+  "Corequisite: CSE 1010",
+  "Corequisites: CSE 1010 and CSE 1729",
+  "Corequisite CSE 1010; and more",
+  "no coreq here",
+  "prereq CSE 1010 coreq: MATH 100.",
+  "Co-requisite: CSE 1010",
+  "COREQUISITE: CSE 1010\n",
+  "Open only to majors",
+  "Minimum GPA of 3.0",
+  "CSE 1010 or CSE 1729 or CSE 1730",
+  "CSE 1010 and CSE 1729 and CSE 2100"
+ ],
+ "course_ids": [
+  "CSE2100",
+  "CSE 2100",
+  "CSE-2100",
+  "CSE  2100",
+  "MATH-2410Q",
+  "cse2100",
+  " cse 2100 ",
+  "6.001",
+  "EECS6006",
+  "A1",
+  "",
+  "ABC",
+  "CSE 1999",
+  "CSE 5000",
+  "CSE 4999",
+  "MATH 101",
+  "1.A05",
+  "X 99999",
+  "école 123"
+ ],
+ "clean_text": [
+  "",
+  "",
+  "Hello   world",
+  "a & b <c>",
+  "sen- tence broken",
+  "line one line two",
+  "end. Next Sentence",
+  "x,y;z:w",
+  "tab separated windows",
+  "nbsp char",
+  "café — dash",
+  "multi blank",
+  "a- b",
+  "trailing space.",
+  "3 credits",
+  "4 cr.",
+  "(3)",
+  "3.5 credits",
+  "1.5 cr",
+  "3-4 credits",
+  "variable credit",
+  "credits vary",
+  "no credits here",
+  "12 hours",
+  "3 CREDITS",
+  "Units: 3-0-9",
+  "0 credits",
+  "007 credits",
+  "5 Credit Hours",
+  "(1.5)",
+  "(abc)",
+  "varies by section",
+  "3 credit 4 credits",
+  "(3) 4 cr"
+ ],
+ "normalize_whitespace": [
+  "",
+  "",
+  "Hello &nbsp; world",
+  "a &amp; b &lt;c&gt;",
+  "sen- tence broken",
+  "line one line two",
+  "end. Next Sentence",
+  "x ,y ;z :w",
+  "tab separated windows",
+  "nbsp char",
+  "café — dash",
+  "multi blank",
+  "a- b",
+  "trailing space .",
+  "3 credits",
+  "4 cr.",
+  "(3)",
+  "3.5 credits",
+  "1.5 cr",
+  "3-4 credits",
+  "variable credit",
+  "credits vary",
+  "no credits here",
+  "12 hours",
+  "3 CREDITS",
+  "Units: 3-0-9",
+  "0 credits",
+  "007 credits",
+  "5 Credit Hours",
+  "(1.5)",
+  "(abc)",
+  "varies by section",
+  "3 credit 4 credits",
+  "(3) 4 cr"
+ ],
+ "fix_broken_lines": [
+  "",
+  " ",
+  "  Hello  &nbsp; world  ",
+  "a &amp; b &lt;c&gt;",
+  "sentence broken",
+  "line one line two",
+  "end.\nNext Sentence",
+  "x ,y ;z :w",
+  "tab\tseparated\r windows",
+  " nbsp char",
+  "café — dash",
+  "multi\n\n blank",
+  "ab",
+  "trailing space .",
+  "3 credits",
+  "4 cr.",
+  "(3)",
+  "3.5 credits",
+  "1.5 cr",
+  "3-4 credits",
+  "variable credit",
+  "credits vary",
+  "no credits here",
+  "12 hours",
+  "3 CREDITS",
+  "Units: 3-0-9",
+  "0 credits",
+  "007 credits",
+  "5 Credit Hours",
+  "(1.5)",
+  "(abc)",
+  "varies by section",
+  "3 credit 4 credits",
+  "(3) 4 cr"
+ ],
+ "extract_credits": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  3,
+  4,
+  3,
+  3.5,
+  1.5,
+  4,
+  "variable",
+  null,
+  null,
+  12,
+  3,
+  null,
+  0,
+  7,
+  5,
+  1.5,
+  null,
+  "variable",
+  3,
+  4
+ ],
+ "extract_credits_types": [
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "NoneType",
+  "int",
+  "int",
+  "int",
+  "float",
+  "float",
+  "int",
+  "str",
+  "NoneType",
+  "NoneType",
+  "int",
+  "int",
+  "NoneType",
+  "int",
+  "int",
+  "int",
+  "float",
+  "NoneType",
+  "str",
+  "int",
+  "int"
+ ],
+ "dept_inputs": [
+  [
+   "",
+   "CSE 2100"
+  ],
+  [
+   "",
+   "MATH 1131Q"
+  ],
+  [
+   "Department of Computer Science",
+   ""
+  ],
+  [
+   "Offered by: Mathematics.",
+   ""
+  ],
+  [
+   "nothing",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   "123"
+  ],
+  [
+   "Dept of X",
+   "ab 1"
+  ],
+  [
+   "",
+   "ABCDEFGH 1"
+  ]
+ ],
+ "extract_department": [
+  "CSE",
+  "MATH",
+  "Computer Science",
+  "Mathematics",
+  null,
+  null,
+  null,
+  null,
+  "ABCDEF"
+ ],
+ "prereq_parse": [
+  [
+   null,
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "CSE 1729"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "or": [
+     "MATH 1131Q",
+     "MATH 1151Q"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 2100",
+     {
+      "or": [
+       "MATH 2210Q",
+       "MATH 2410Q"
+      ]
+     }
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "MATH 100",
+     {
+      "or": [
+       "CSE 1010",
+       "CSE 1020"
+      ]
+     }
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 100",
+     {
+      "and": [
+       "MATH 100",
+       "PHYS 100"
+      ]
+     }
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   {
+    "and": [
+     {
+      "and": [
+       "CSE 100",
+       "CSE 200"
+      ]
+     }
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "CSE 1729"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "MATH 2210Q"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 2100"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 2100",
+     "MATH 1131Q"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "or": [
+     "CSE 1010",
+     {
+      "or": []
+     }
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   {
+    "and": [
+     "CSE 100",
+     "CSE 200"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "CSE 1729"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "MATH 100"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010"
+    ]
+   },
+   true
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   null,
+   false
+  ],
+  [
+   {
+    "or": [
+     "CSE 1010",
+     "CSE 1729",
+     "CSE 1730"
+    ]
+   },
+   true
+  ],
+  [
+   {
+    "and": [
+     "CSE 1010",
+     "CSE 1729",
+     "CSE 2100"
+    ]
+   },
+   true
+  ]
+ ],
+ "prereq_courses": [
+  [],
+  [],
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729"
+  ],
+  [
+   "MATH 1131Q",
+   "MATH 1151Q"
+  ],
+  [
+   "CSE 2100",
+   "MATH 2210Q",
+   "MATH 2410Q"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1020",
+   "MATH 100"
+  ],
+  [
+   "CSE 100",
+   "MATH 100",
+   "PHYS 100"
+  ],
+  [],
+  [
+   "CSE 100",
+   "CSE 200"
+  ],
+  [],
+  [],
+  [
+   "CSE 1010",
+   "CSE 1729",
+   "MATH 2210Q"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729",
+   "MATH 2210Q"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729"
+  ],
+  [
+   "CSE 1010",
+   "MATH 2210Q"
+  ],
+  [
+   "CSE 2100"
+  ],
+  [
+   "CSE 2100",
+   "MATH 1131Q"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [],
+  [],
+  [],
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729",
+   "MATH 2210Q",
+   "MATH 2410Q"
+  ],
+  [
+   "CSE 100",
+   "CSE 200"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [],
+  [
+   "CSE 1010",
+   "MATH 100"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010"
+  ],
+  [],
+  [],
+  [
+   "CSE 1010",
+   "CSE 1729",
+   "CSE 1730"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729",
+   "CSE 2100"
+  ]
+ ],
+ "prereq_noncourse": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "permission of instructor"
+  ],
+  [
+   "junior standing"
+  ],
+  [
+   "junior standing"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minimum grade",
+   "grade of"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "open only to"
+  ],
+  [
+   "gpa"
+  ],
+  [],
+  []
+ ],
+ "prereq_coreq": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  [
+   "CSE 1010"
+  ],
+  [
+   "CSE 1010",
+   "CSE 1729"
+  ],
+  [
+   "CSE 1010"
+  ],
+  null,
+  null,
+  null,
+  [
+   "CSE 1010"
+  ],
+  null,
+  null,
+  null,
+  null
+ ],
+ "normalize_course_id": [
+  "CSE 2100",
+  "CSE 2100",
+  "CSE 2100",
+  "CSE 2100",
+  "MATH 2410Q",
+  "CSE2100",
+  "CSE 2100",
+  "6.001",
+  "EECS 6006",
+  "A 1",
+  "",
+  "ABC",
+  "CSE 1999",
+  "CSE 5000",
+  "CSE 4999",
+  "MATH 101",
+  "1.A 05",
+  "X 99999",
+  "ÉCOLE 123"
+ ],
+ "infer_level": [
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Graduate",
+  "Undergraduate",
+  "Unknown",
+  "Unknown",
+  "Undergraduate",
+  "Graduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Undergraduate",
+  "Graduate",
+  "Undergraduate"
+ ],
+ "split_in": [
+  "a\n\nb\n  \n c",
+  "",
+  "\n\n",
+  "one"
+ ],
+ "split_course_entries": [
+  [
+   "a",
+   "b",
+   "c"
+  ],
+  [],
+  [],
+  [
+   "one"
+  ]
+ ],
+ "validate": [
+  {
+   "input": {},
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "university": ""
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: university"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "title": "  "
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: title"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "  ",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": 0
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: credits"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 0,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": 0.0
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: credits"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 0.0,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": ""
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: credits",
+    "Invalid credits format: "
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": "",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": null
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: credits",
+    "Credits must be number or string: None"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": "3-4"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": "3-4",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": "3-"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid credits format: 3-"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": "3-",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": "abc"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid credits format: abc"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": "abc",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": [
+     1
+    ]
+   },
+   "valid": false,
+   "errors": [
+    "Credits must be number or string: [1]"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": [
+     1
+    ],
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": 3.5
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3.5,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "credits": "3\n"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": "3\n",
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "Invalid-123"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid course_id format: INVALID 123"
+   ],
+   "course_id": "INVALID 123",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "INVALID 123",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "CSE2100"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "cse 2100"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "CS 1"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid course_id format: CS 1"
+   ],
+   "course_id": "CS 1",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CS 1",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "ABCDEFG 1234"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid course_id format: ABCDEFG 1234"
+   ],
+   "course_id": "ABCDEFG 1234",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "ABCDEFG 1234",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "CSE 12345"
+   },
+   "valid": false,
+   "errors": [
+    "Invalid course_id format: CSE 12345"
+   ],
+   "course_id": "CSE 12345",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 12345",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": "CSE 1234Z"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 1234Z",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 1234Z",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "level": "Weird"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Unknown",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Unknown",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "level": "Professional"
+   },
+   "valid": true,
+   "errors": [],
+   "course_id": "CSE 2100",
+   "level": "Professional",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Professional",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "department": ""
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: department"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "description": ""
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: description"
+   ],
+   "course_id": "CSE 2100",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "CSE 2100",
+    "title": "T",
+    "description": "",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  },
+  {
+   "input": {
+    "course_id": ""
+   },
+   "valid": false,
+   "errors": [
+    "Missing required field: course_id",
+    "Invalid course_id format: "
+   ],
+   "course_id": "",
+   "level": "Undergraduate",
+   "to_dict": {
+    "university": "U",
+    "course_id": "",
+    "title": "T",
+    "description": "D",
+    "credits": 3,
+    "level": "Undergraduate",
+    "department": "CSE",
+    "prerequisites_parsed": false
+   }
+  }
+ ],
+ "pdf_texts": [
+  "CSE 2100. Data Structures and Algorithms. 3 credits.\nIntroduction to structures.\nPrerequisite: CSE 1010 and (MATH 2210Q or MATH 2410Q).",
+  "CSE 2100. Data Structures. 3 credits. Intro to trees. Prerequisites: CSE 1010.",
+  "HIST 1000. World History Credits: 3. Survey of world civilizations.",
+  "CSE 3100. Systems 4.5 credits",
+  "CSE 3100. Systems Programming\nLow-level programming.\n4 credits",
+  "not a course",
+  "",
+  "AB 12. Too short number",
+  "ABC 123X. Letter suffix. 2 credits.\nDesc.",
+  "CHEM 101. General Chemistry I.",
+  "MATH 101. Calc. Prerequisite: none."
+ ],
+ "pdf_extract": [
+  {
+   "course_id": "CSE 2100",
+   "title": "Data Structures and Algorithms",
+   "description": "Introduction to structures. Prerequisite: CSE 1010 and (MATH 2210Q or MATH 2410Q).",
+   "credits": "3",
+   "prerequisites_text": "CSE 1010 and (MATH 2210Q or MATH 2410Q)"
+  },
+  {
+   "course_id": "CSE 2100",
+   "title": "Data Structures. 3 credits. Intro to trees. Prerequisites: CSE 1010",
+   "description": "Data Structures. 3 credits. Intro to trees. Prerequisites: CSE 1010",
+   "credits": 3,
+   "prerequisites_text": "CSE 1010"
+  },
+  {
+   "course_id": "HIST 1000",
+   "title": "World History",
+   "description": "World History Credits: 3. Survey of world civilizations",
+   "credits": null,
+   "prerequisites_text": null
+  },
+  {
+   "course_id": "CSE 3100",
+   "title": "Systems 4.5 credits",
+   "description": "Systems 4.5 credits",
+   "credits": 4.5,
+   "prerequisites_text": null
+  },
+  {
+   "course_id": "CSE 3100",
+   "title": "Systems Programming",
+   "description": "Low-level programming. 4 credits",
+   "credits": 4,
+   "prerequisites_text": null
+  },
+  null,
+  null,
+  null,
+  {
+   "course_id": "ABC 123X",
+   "title": "Letter suffix",
+   "description": "Desc.",
+   "credits": "2",
+   "prerequisites_text": null
+  },
+  {
+   "course_id": "CHEM 101",
+   "title": "General Chemistry I",
+   "description": "General Chemistry I",
+   "credits": null,
+   "prerequisites_text": null
+  },
+  {
+   "course_id": "MATH 101",
+   "title": "Calc. Prerequisite: none",
+   "description": "Calc. Prerequisite: none",
+   "credits": null,
+   "prerequisites_text": "none"
+  }
+ ],
+ "pdf_split_in": "CSE 2100. Data Structures and Algorithms. 3 credits.\nIntroduction to structures.\nPrerequisite: CSE 1010 and (MATH 2210Q or MATH 2410Q). CSE 2100. Data Structures. 3 credits. Intro to trees. Prerequisites: CSE 1010. HIST 1000. World History Credits: 3. Survey of world civilizations. CHEM 102. Next one. ",
+ "pdf_split": [
+  "CSE 2100. Data Structures and Algorithms. 3 credits.\nIntroduction to structures.\nPrerequisite: CSE 1010 and (MATH 2210Q or MATH 2410Q).",
+  "CSE 2100. Data Structures. 3 credits. Intro to trees. Prerequisites:",
+  "CSE 1010.",
+  "HIST 1000. World History Credits: 3. Survey of world civilizations.",
+  "CHEM 102. Next one."
+ ],
+ "pdf_split_custom": [
+  "Course A1: foo",
+  "Course B2: bar"
+ ],
+ "pdf_fixture_text": "CSE 2100. Data Structures and Algorithms Credits: 3. Introduction to trees, graphs, and hashing. Prerequisites: CSE 1010. HIST 1000. World History Credits: 3. Survey of world civilizations.",
+ "pdf_clean": [
+  "sentence",
+  "a b",
+  "x,y"
+ ]
+}

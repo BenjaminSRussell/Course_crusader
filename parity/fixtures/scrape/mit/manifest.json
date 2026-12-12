@@ -1,0 +1,7 @@
+{
+ "http://catalog.mit.edu/subjects/": "main.html",
+ "http://catalog.mit.edu/subjects/6/": "s6.html",
+ "http://catalog.mit.edu/subjects/18/": "s18.html",
+ "http://catalog.mit.edu/subjects/empty/": "empty.html",
+ "http://catalog.mit.edu/subjects/weird/": "weird.html"
+}

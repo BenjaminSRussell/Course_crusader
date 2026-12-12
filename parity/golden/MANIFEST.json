@@ -1,0 +1,10 @@
+{
+ "generated_from_python_commit": "d1266cf1f67eaadc83ff02f99d51b80008280fae",
+ "python": "3.11.9",
+ "files": {
+  "cli.json": "cfdc32a81c3d62f7ca11d879df8006f03a0e282a3f2f6af2985a50e550a16c0f",
+  "registry.json": "da7d92e44fb783696f91d1dc9e11e58440c53a149a3c98e0f4a0a5c4596da530",
+  "scrape.json": "5e042e8e5e1f17c93686e2f48d527217d5432b8efe8190bcefe3355bf85ec750",
+  "vectors.json": "100f39f879c6fbea4a5c64fd2aef4055165c6931e606e80f064a247f4852d4a3"
+ }
+}
