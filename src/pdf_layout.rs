@@ -68,7 +68,7 @@ fn num(o: &Object) -> Option<f64> {
     match o {
         Object::Integer(i) => Some(*i as f64),
         // lopdf stores reals as f32; recover the decimal the file actually contained
-        Object::Real(r) => format!("{r}").parse().ok(),
+        Object::Real(r) => format!("{r}").parse().ok().filter(|v: &f64| v.is_finite()),
         _ => None,
     }
 }
@@ -674,12 +674,19 @@ pub fn crop_chars(chars: &[Char], bbox: (f64, f64, f64, f64)) -> Vec<Char> {
         .collect()
 }
 
+/// `partial_cmp` for finite values (so `-0.0 == 0.0` as before); NaN sorts last instead of
+/// panicking. Coordinates can still overflow to inf/NaN in the matrix maths on a crafted PDF.
+fn cmp_f64(a: &f64, b: &f64) -> std::cmp::Ordering {
+    a.partial_cmp(b)
+        .unwrap_or_else(|| a.is_nan().cmp(&b.is_nan()))
+}
+
 const X_TOL: f64 = 3.0;
 const Y_TOL: f64 = 3.0;
 
 fn cluster_list(xs: &[f64], tol: f64) -> Vec<Vec<f64>> {
     let mut v: Vec<f64> = xs.to_vec();
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    v.sort_by(cmp_f64);
     if tol == 0.0 || v.len() < 2 {
         return v.into_iter().map(|x| vec![x]).collect();
     }
@@ -706,7 +713,7 @@ fn cluster_by<T: Clone>(
     preserve_order: bool,
 ) -> Vec<Vec<T>> {
     let mut uniq: Vec<f64> = items.iter().map(&key).collect();
-    uniq.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    uniq.sort_by(cmp_f64);
     uniq.dedup();
     let clusters = cluster_list(&uniq, tol);
     let index_of = |v: f64| {
@@ -763,7 +770,7 @@ pub fn extract_words(chars: &[Char]) -> Vec<Word> {
         let group = &chars[i..j];
         i = j;
         for mut line in cluster_by(group, |c| c.top, Y_TOL, false) {
-            line.sort_by(|a, b| a.x0.partial_cmp(&b.x0).unwrap());
+            line.sort_by(|a, b| cmp_f64(&a.x0, &b.x0));
             let mut cur: Vec<&Char> = Vec::new();
             let flush = |cur: &mut Vec<&Char>, words: &mut Vec<Word>| {
                 if cur.is_empty() {
@@ -818,7 +825,7 @@ pub fn is_multi_column(chars: &[Char]) -> bool {
         return false;
     }
     let mut xs: Vec<f64> = words.iter().map(|w| w.x0).collect();
-    xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    xs.sort_by(cmp_f64);
     xs.windows(2).any(|w| w[1] - w[0] > 50.0)
 }
 
@@ -840,4 +847,59 @@ pub fn page_text(page: &PageChars) -> String {
         }
     }
     extract_text(&page.chars)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ch(text: &str, x0: f64, top: f64) -> Char {
+        Char {
+            text: text.to_string(),
+            x0,
+            x1: x0 + 5.0,
+            top,
+            bottom: top + 10.0,
+            upright: true,
+        }
+    }
+
+    /// A crafted PDF can drive coordinates to inf/NaN (`inf * 0`); layout must not panic.
+    #[test]
+    fn non_finite_coordinates_do_not_panic() {
+        let mut chars = vec![
+            ch("A", f64::NAN, f64::NAN),
+            ch("B", 10.0, f64::NAN),
+            ch("C", f64::INFINITY, 20.0),
+            ch("D", 30.0, 20.0),
+        ];
+        for i in 0..25 {
+            chars.push(ch(
+                "w",
+                if i % 2 == 0 {
+                    f64::NAN
+                } else {
+                    i as f64 * 60.0
+                },
+                40.0,
+            ));
+            chars.push(ch(" ", 0.0, 40.0));
+        }
+        let page = PageChars {
+            chars: chars.clone(),
+            width: 612.0,
+            height: 792.0,
+            mediabox: (0.0, 0.0, 612.0, 792.0),
+        };
+        let _ = extract_text(&chars);
+        let _ = is_multi_column(&chars);
+        let _ = page_text(&page);
+    }
+
+    #[test]
+    fn num_rejects_non_finite_reals() {
+        assert_eq!(num(&Object::Real(f64::INFINITY)), None);
+        assert_eq!(num(&Object::Real(f64::NAN)), None);
+        assert_eq!(num(&Object::Real(1.5)), Some(1.5));
+    }
 }
